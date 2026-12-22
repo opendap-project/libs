@@ -15,9 +15,11 @@ repos:
     hooks:
       - id: reuse
   - repo: https://github.com/opendap-project/tools
-    rev: v0.3.0
+    rev: v0.4.0
     hooks:
       - id: no-stray-files
+      - id: docs-check
+      - id: requirement-ids
       - id: kicad-erc
         exclude: ^kicad/design-rules/(vendor/|[^/]+/test/)  # rule-set test boards fail by design
       - id: kicad-drc
