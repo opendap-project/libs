@@ -1,0 +1,19 @@
+{
+  "boxes": [
+    {
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.5,
+        1.5,
+        0.8
+      ]
+    }
+  ],
+  "library": "texas-instruments",
+  "name": "Texas_DSE0006A_WSON-6_1.5x1.5mm_P0.5mm",
+  "source": "envelope from DSE0006A outline (SBVS314B PDF p. 34, 4220552/B): 1.45-1.55 x 1.45-1.55, 0.8 MAX height, standoff 0.00-0.05"
+}

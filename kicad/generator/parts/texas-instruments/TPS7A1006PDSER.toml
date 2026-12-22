@@ -1,0 +1,136 @@
+# TPS7A1006PDSER - TI 200 mA LDO with bias input, 0.6 V fixed, DSE0006A (WSON-6, 1.5 x 1.5 mm)
+# Sources: SBVS314B (TPS7A10 datasheet, Mar 2018 rev. Oct 2018), p. 3 (DSE top view, Pin Functions table),
+# p. 24 (Figure 45, DSE recommended layout); mechanical drawing 4220552/B 01/2024: PDF p. 34 package
+# outline, p. 35 example board layout, p. 36 example stencil design (PDF page numbers of the cached
+# tps7a10.pdf). Read from 200 dpi renders; positions checked against the drawing's scale (0.7 mm = 219 px).
+
+[part]
+mpn = "TPS7A1006PDSER"
+manufacturer = "Texas Instruments"
+library = "texas-instruments"
+symbol = "TPS7A1006PDSER"
+reference = "U"
+description = "LDO regulator, 200 mA, 0.6 V fixed, with bias input, WSON-6 (DSE0006A) 1.5 x 1.5 mm"
+keywords = "LDO linear regulator bias LILO TPS7A10 WSON DSE"
+datasheet = "https://www.ti.com/lit/ds/symlink/tps7a10.pdf"
+datasheet_rev = "SBVS314B"
+notes = [
+  "Land pattern = TI example board layout DSE0006A (SBVS314B p. 35, 4220552/B): six pads 6X (0.25) high, 4X 0.5 pitch, (1.2) between the pad-column centres, (R0.05) TYP; pads 2-6 5X (0.7) long; pad 1 (0.8) long, sharing the outer edge of pads 2 and 3 and reaching 0.1 further towards the centre (the package's longer pin-1 terminal, 0.5-0.7 against 0.4-0.6, p. 34).",
+  "Pins 1-3 left top to bottom, 4-6 right bottom to top (top view, p. 3; p. 34 shows the bottom view).",
+  "Solder mask: the land pattern example (p. 35) draws all six pads with the mask opening outside the metal (non-solder-mask-defined, 0.05 MAX all around) and gives no metal size under the mask. Its solder mask details label pads 1-3 solder-mask-defined; without a copper size for that option the footprint draws the example as drawn: copper = the dimensioned metal, board default mask expansion.",
+  "Stencil (p. 36, 0.125 mm): apertures equal the pads, so every pad has paste.",
+  "Pin 2 has no row in the Pin Functions table (p. 3); Figure 45 (p. 24) labels it NC: a visible no_connect pin (CRAFT-125).",
+  "Body z = 0.8 mm is the maximum height (0.8 MAX, p. 34); x/y nominal (1.45-1.55 x 1.45-1.55); standoff 0.00-0.05.",
+]
+
+[[pins]]
+number = "6"
+name = "IN"
+type = "power_in"
+side = "left"
+
+[[pins]]
+number = "4"
+name = "BIAS"
+type = "power_in"
+side = "left"
+
+[[pins]]
+number = "3"
+name = "EN"
+type = "input"
+side = "left"
+
+[[pins]]
+number = "2"
+name = "NC"
+type = "no_connect"
+side = "left"
+not_in_sheet = "the Pin Functions table (p. 3) has no row for pin 2; Figure 45 (p. 24) labels it NC"
+
+[[pins]]
+number = "1"
+name = "OUT"
+type = "power_out"
+side = "right"
+
+[[pins]]
+number = "5"
+name = "GND"
+type = "power_in"
+side = "bottom"
+
+[footprint]
+name = "Texas_DSE0006A_WSON-6_1.5x1.5mm_P0.5mm"
+description = "Texas Instruments DSE0006A WSON-6, 1.5 x 1.5 mm body, 0.5 mm pitch, longer pin-1 land, TI example land pattern and stencil (drawing 4220552/B)"
+tags = "WSON SON DSE0006A DSE Texas LDO"
+attr = "smd"
+courtyard_class = "default"
+land_pattern = "manufacturer"
+land_pattern_cite = "DSE0006A example board layout and example stencil design, drawing 4220552/B 01/2024 (SBVS314B PDF pp. 35-36)"
+body = { x = 1.5, y = 1.5, z = 0.8, standoff = 0.0, cite = "DSE0006A outline (SBVS314B PDF p. 34, 4220552/B): 1.45-1.55 x 1.45-1.55, 0.8 MAX height, standoff 0.00-0.05" }
+body_offset = [0.0, 0.0]
+
+[[footprint.pads]]
+number = "1"
+at = [-0.55, -0.5]
+size = [0.8, 0.25]
+shape = "roundrect"
+rratio = 0.2
+type = "smd"
+cite = "SBVS314B p. 35: pad 1 (0.8) x (0.25), outer edge on pads 2-3's outer edge at -0.95 ((1.2)/2 + (0.7)/2), inner edge at -0.15; (R0.05) TYP (rratio 0.05/0.25)"
+
+[[footprint.rows]]
+first = 2
+count = 2
+step = 1
+start = [-0.6, 0.0]
+pitch = [0.0, 0.5]
+size = [0.7, 0.25]
+shape = "roundrect"
+rratio = 0.2
+type = "smd"
+cite = "SBVS314B p. 35: 5X (0.7) x 6X (0.25), 4X 0.5 pitch, column centres at +/-(1.2)/2 about PKG centre line; pins 2-3 left, top to bottom"
+
+[[footprint.rows]]
+first = 4
+count = 3
+step = 1
+start = [0.6, 0.5]
+pitch = [0.0, -0.5]
+size = [0.7, 0.25]
+shape = "roundrect"
+rratio = 0.2
+type = "smd"
+cite = "SBVS314B p. 35: pins 4-6 right, bottom to top"
+
+[[checks]]
+kind = "pitch"
+a = "2"
+b = "3"
+value = 0.5
+cite = "SBVS314B p. 35, 4X 0.5"
+
+[[checks]]
+kind = "dx"
+a = "2"
+b = "5"
+value = 1.2
+cite = "SBVS314B p. 35, (1.2)"
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [0.8, 0.25]
+cite = "SBVS314B p. 35, (0.8), 6X (0.25)"
+
+[[checks]]
+kind = "pad_size"
+a = "6"
+value = [0.7, 0.25]
+cite = "SBVS314B p. 35, 5X (0.7), 6X (0.25)"
+
+[[checks]]
+kind = "pad_count"
+value = 6
+cite = "SBVS314B p. 34: six terminals, no exposed pad"
