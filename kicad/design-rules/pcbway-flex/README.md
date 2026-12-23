@@ -43,7 +43,7 @@ KiCad checks the solder mask (here, the coverlay) in Board Setup, not through cu
 | Setting | Value | Source |
 |---|---|---|
 | Solder mask minimum web width (coverlay bridge) | 8 mil | P5, P13 |
-| Solder mask expansion (coverlay opening) | Not published: ask the fab (question 2 below) and record the answer as `coverlay_expansion_mm` in the project's `<project>.craft.toml`, which CRAFT-208 and the fab package check | — |
+| Solder mask expansion (coverlay opening) | Not published. A flex project records the fab's figure as `coverlay_expansion_mm` in its `<project>.craft.toml`; CRAFT-208 and the fab package require it | — |
 
 KiCad reports a web below the minimum as `solder_mask_bridge`; the test board checks this too. The DF40 receptacles (0.4 mm pitch, 0.20 mm lands, 0.20 mm gap) sit below the 8 mil bridge, so each row gets one coverlay opening, or LPI solder mask on flex (green or black [P5]) in that area.
 
@@ -67,25 +67,25 @@ Also keep the Board Setup minimums (Constraints page) at or below the rule value
 | Track/space | 2/2 mil (page); 0.06 mm (order form) | P5, P13 |
 | Mechanical hole | 4 mil | P5 |
 
-## Ask the fab
+## Not published
 
-PCBWay publishes none of these for flex; a fab order needs them. The rules keep copper to outline at the rigid figure, and the coverlay expansion stays unset, until PCBWay answers. The questions, as sent:
+The flex page does not state these, and a flex order depends on them. The rules keep copper to outline at the rigid figure, and a flex project's coverlay expansion stays unset, until the fab states them; each is **UNVERIFIED** here.
 
-1. **Copper to outline.** What is the minimum distance from copper (traces and planes) to the laser-cut outline on a flexible PCB, and from a contact finger to the outline at a connector tail?
-2. **Coverlay opening.** What opening beyond the pad (per side) do you apply to polyimide coverlay, what is its registration tolerance, and what is the minimum distance from an opening to an adjacent trace?
-3. **Coverlay bridge.** Is 8 mil the minimum coverlay web between two openings for both polyimide coverlay and LPI solder mask on flex? Below it, do you merge the openings or put the order on hold?
-4. **Thickness at a connector tail.** Can you hold 0.20 ± 0.03 mm total at a ZIF tail of a two-layer flex with a polyimide stiffener on the back, and 0.30 ± 0.05 mm at another? Which stiffener and adhesive thicknesses reach each, and how is it measured?
-5. **Stiffener adhesive.** Which adhesive bonds the polyimide, FR-4 and stainless-steel stiffeners, does it survive reflow when parts are soldered after bonding, and how thick is it?
-6. **Stiffener position.** What is the position tolerance of a stiffener against the outline, and the minimum distance from a stiffener edge to the outline?
-7. **Holes and rings.** What are the minimum hole to hole, hole to copper and annular ring on flex, for two and four layers?
-8. **Vias.** Do you build blind, buried or laser vias on flex? With which sizes?
-9. **Silkscreen on flex.** What are the minimum line width and text height on coverlay?
-10. **Impedance.** Do you control and test impedance on a two-layer adhesive flex (100 Ω differential microstrip over a solid plane, coverlay on top) with a TDR coupon on the panel? Which DK do you use for the adhesive and the coverlay, and which tolerance do you hold?
-11. **Contact finish.** Can the connector-tail fingers take hard gold (selective) while the SMT lands take ENIG, and what gold thickness do you reach on flex?
-12. **Assembly on flex.** Do you assemble 0.4 mm pitch board-to-board connectors and 0.5 mm pitch FPC connectors on a flex over an FR-4 or stainless-steel stiffener? Do you need a carrier or pallet, panel rails, fiducials, and which panel spacing?
-13. **Electrical test.** Do you test flex circuits by flying probe, and how is the flex held?
-14. **Files.** Do you accept the stiffeners and the bend lines as separate Gerber files (one per stiffener material and side), the coverlay as the solder-mask Gerbers, and a PDF drawing with the stiffener and bend table, or do you need another format?
-15. **Material declarations** (for release, not for a prototype). Can you supply the flame class (UL 94) and the RoHS and REACH declarations of the polyimide base, coverlay, adhesives, stiffeners and tapes?
+- Copper to the laser-cut outline, and contact finger to outline at a connector tail.
+- Coverlay opening per side, its registration tolerance, and opening to adjacent trace.
+- Whether 8 mil is the coverlay web for both polyimide coverlay and LPI mask on flex, and what happens below it.
+- Thickness tolerance at a ZIF tail with a polyimide stiffener (0.20 ± 0.03 mm and 0.30 ± 0.05 mm targets), and the stiffener and adhesive build that reaches it.
+- Stiffener adhesive: material, thickness, and whether it survives reflow after bonding.
+- Stiffener position tolerance against the outline, and stiffener edge to outline.
+- Hole to hole, hole to copper and annular ring on flex, for two and four layers.
+- Blind, buried or laser vias on flex, and their sizes.
+- Silkscreen line width and text height on coverlay.
+- Impedance control and test on a two-layer adhesive flex, with the DK of adhesive and coverlay and the tolerance.
+- Selective hard gold on tail fingers beside ENIG lands, and gold thickness on flex.
+- Assembly on flex: 0.4 mm board-to-board and 0.5 mm FPC connectors on FR-4 or steel stiffeners; carrier, rails, fiducials, panel spacing.
+- Flying-probe test of flex, and how the flex is held.
+- The file set for stiffeners, bend lines and coverlay (per-layer Gerbers and a drawing).
+- Flame class (UL 94), RoHS and REACH declarations of base, coverlay, adhesives, stiffeners and tapes (for release).
 
 ## Test board
 
