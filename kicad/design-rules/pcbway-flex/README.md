@@ -43,7 +43,7 @@ KiCad checks the solder mask (here, the coverlay) in Board Setup, not through cu
 | Setting | Value | Source |
 |---|---|---|
 | Solder mask minimum web width (coverlay bridge) | 8 mil | P5, P13 |
-| Solder mask expansion (coverlay opening) | **UNVERIFIED**: not published | — |
+| Solder mask expansion (coverlay opening) | Not published: ask the fab (question 2 below) and record the answer as `coverlay_expansion_mm` in the project's `<project>.craft.toml`, which CRAFT-208 and the fab package check | — |
 
 KiCad reports a web below the minimum as `solder_mask_bridge`; the test board checks this too. The DF40 receptacles (0.4 mm pitch, 0.20 mm lands, 0.20 mm gap) sit below the 8 mil bridge, so each row gets one coverlay opening, or LPI solder mask on flex (green or black [P5]) in that area.
 
@@ -53,8 +53,8 @@ Also keep the Board Setup minimums (Constraints page) at or below the rule value
 
 | Capability | Value | Source | How to check |
 |---|---|---|---|
-| Bend radius | Single layer 3–6 × thickness; two layers 7–10 ×; multilayer 10–15 × | P5 | Case drawing: bend radius against the flex thickness. Keep components, vias and stiffeners out of bend zones, with keep-out rule areas in the product |
-| Stiffeners | PI 0.05–0.25 mm; FR-4 0.2–1.5 mm; stainless steel 0.1–0.5 mm; aluminium 0.2–1.5 mm | P13 | Fab drawing; stiffened areas must not bend |
+| Bend radius | Single layer 3–6 × thickness; two layers 7–10 ×; multilayer 10–15 × | P5 | `odw craft check` (craft standard §14): bend zones `BEND*` with their radius against the flex thickness (CRAFT-206), nothing that stiffens inside them (CRAFT-205) |
+| Stiffeners | PI 0.05–0.25 mm; FR-4 0.2–1.5 mm; stainless steel 0.1–0.5 mm; aluminium 0.2–1.5 mm | P13 | Drawn on the stiffener layers with their thickness (CRAFT-201, CRAFT-202), parts only on them (CRAFT-203); the fab package exports one Gerber per stiffener layer and the flex table |
 | Thickness tolerance | ±1.2 mil for two layers ≤ 12 mil; ±8 % for 12–32 mil | P5 | Mechanical drawing (the FH35C tail needs 0.2 ± 0.03 mm) |
 | Outline tolerance | ±2 mil laser; ±2–6 mil punching | P5 | Mechanical drawing (FH35C outline 15.6 ± 0.05 mm) |
 | Impedance | ±4 Ω (≤ 50 Ω); ±7 % (> 50 Ω) | P5 | Stack-up and PCBWay's impedance calculator; the rules are geometry only |
@@ -67,17 +67,25 @@ Also keep the Board Setup minimums (Constraints page) at or below the rule value
 | Track/space | 2/2 mil (page); 0.06 mm (order form) | P5, P13 |
 | Mechanical hole | 4 mil | P5 |
 
-## UNVERIFIED
+## Ask the fab
 
-PCBWay does not publish these for flex. They stay out of the rules, except copper to outline, which keeps the rigid figure until PCBWay answers. Ask in PCBWay's DFM review:
+PCBWay publishes none of these for flex; a fab order needs them. The rules keep copper to outline at the rigid figure, and the coverlay expansion stays unset, until PCBWay answers. The questions, as sent:
 
-1. **Copper to outline on flex**: the rule uses the rigid 0.20 mm milled-edge figure [P1].
-2. **Coverlay opening** (expansion) rules.
-3. **Thickness tolerance with a PI stiffener**, at the FH35C mating area (target 0.2 ± 0.03 mm).
-4. **Hole to hole, hole to copper and annular ring** on flex.
-5. **Silkscreen** on flex (line width, height).
-6. **Blind, buried or laser vias** on flex.
-7. **Flex assembly limits** (fine pitch, connectors on a stiffened area, panelisation).
+1. **Copper to outline.** What is the minimum distance from copper (traces and planes) to the laser-cut outline on a flexible PCB, and from a contact finger to the outline at a connector tail?
+2. **Coverlay opening.** What opening beyond the pad (per side) do you apply to polyimide coverlay, what is its registration tolerance, and what is the minimum distance from an opening to an adjacent trace?
+3. **Coverlay bridge.** Is 8 mil the minimum coverlay web between two openings for both polyimide coverlay and LPI solder mask on flex? Below it, do you merge the openings or put the order on hold?
+4. **Thickness at a connector tail.** Can you hold 0.20 ± 0.03 mm total at a ZIF tail of a two-layer flex with a polyimide stiffener on the back, and 0.30 ± 0.05 mm at another? Which stiffener and adhesive thicknesses reach each, and how is it measured?
+5. **Stiffener adhesive.** Which adhesive bonds the polyimide, FR-4 and stainless-steel stiffeners, does it survive reflow when parts are soldered after bonding, and how thick is it?
+6. **Stiffener position.** What is the position tolerance of a stiffener against the outline, and the minimum distance from a stiffener edge to the outline?
+7. **Holes and rings.** What are the minimum hole to hole, hole to copper and annular ring on flex, for two and four layers?
+8. **Vias.** Do you build blind, buried or laser vias on flex? With which sizes?
+9. **Silkscreen on flex.** What are the minimum line width and text height on coverlay?
+10. **Impedance.** Do you control and test impedance on a two-layer adhesive flex (100 Ω differential microstrip over a solid plane, coverlay on top) with a TDR coupon on the panel? Which DK do you use for the adhesive and the coverlay, and which tolerance do you hold?
+11. **Contact finish.** Can the connector-tail fingers take hard gold (selective) while the SMT lands take ENIG, and what gold thickness do you reach on flex?
+12. **Assembly on flex.** Do you assemble 0.4 mm pitch board-to-board connectors and 0.5 mm pitch FPC connectors on a flex over an FR-4 or stainless-steel stiffener? Do you need a carrier or pallet, panel rails, fiducials, and which panel spacing?
+13. **Electrical test.** Do you test flex circuits by flying probe, and how is the flex held?
+14. **Files.** Do you accept the stiffeners and the bend lines as separate Gerber files (one per stiffener material and side), the coverlay as the solder-mask Gerbers, and a PDF drawing with the stiffener and bend table, or do you need another format?
+15. **Material declarations** (for release, not for a prototype). Can you supply the flame class (UL 94) and the RoHS and REACH declarations of the polyimide base, coverlay, adhesives, stiffeners and tapes?
 
 ## Test board
 

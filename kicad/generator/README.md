@@ -25,6 +25,15 @@ Python 3.11 or later (`tomllib`); KiCad 10 (`kicad-cli`) for the load and plot c
 
 Footprints reference their model as `${OPENDAP_KICAD_3DMODELS}/…`, a project text variable, so the library assumes nothing about where a consumer keeps it.
 
+## FPC tails (`fpctail.py`)
+
+`fpctail.py` writes `footprints/fpc-tail.pretty/`: the flex side of a connector, from one data file per tail, `tails/<key>/<name>.toml`, each dimension citing the catalogue page. A tail footprint carries the contact fingers (copper and mask, no paste), the tail outline on Edge.Cuts as an open path the flex outline continues, the coverlay opening on F.Mask, the stiffener as a closed shape on its stiffener layer with the text `<material> t=${Stiffener_t}` (the board sets the footprint field `Stiffener_t`), and a B.Cu keep-out named `TAIL-NO-BACK-COPPER` where the catalogue forbids back copper. Layers follow the flex role layers of the craft standard (§14). Tails today: Hirose FH35C-51S (two staggered rows) and FH12-6S and FH12-20S (bottom contact). `test_fpctail.py` checks that the files are current, the data's `[[checks]]` and the layer roles; `test_library.py` loads and plots the library with the others.
+
+```sh
+python3 generator/fpctail.py            # writes footprints/fpc-tail.pretty/
+python3 generator/test_fpctail.py
+```
+
 ## Checks (`test_library.py`)
 
 - the generated files are up to date with the data, and every footprint and every envelope (with its citation) has its STEP model; a malformed envelope entry is refused;

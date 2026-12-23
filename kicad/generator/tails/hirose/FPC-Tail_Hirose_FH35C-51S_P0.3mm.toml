@@ -1,0 +1,96 @@
+# Flex tail mating the Hirose FH35C-51S-0.3SHW(50): 51 fingers in two staggered rows, 0.3 mm contact pitch.
+# Source: FH35C cat. = Hirose FH35C Series catalog, edition 2013.11 (Aug. 1, 2019 stamp; the copy cached for
+#   FH35C-51S-0.3SHW, libs parts manifest), p. 5 "Recommended FPC Dimensions" (figure and table, n = 51: B 14.4,
+#   C 15, F 15.6), p. 2 (FPC thickness 0.2 +/- 0.03 at the mating area), p. 6 (no back copper in the mating area).
+#   Read from 130 and 400 dpi renders.
+# Geometry, tip at y = 0, the tail running toward +y:
+#   Outline width F = 15.6 +/- 0.05; tip corners MAX R0.2 (0.15 drawn, inside the maximum).
+#   Front row (the (n+1)/2 = 26 fingers nearest the tip): centres 0.3 +/- 0.07 from each side (span C = 15),
+#     pitch 0.6; full width 0.3 (+0.04/-0.03) from 0.2 +/- 0.1 to 0.75 +/- 0.1 from the tip (the figure narrows
+#     each finger to its trace by 0.85 +/- 0.1; the taper is left to the routing).
+#   Back row ((n-1)/2 = 25): centres 0.6 +/- 0.07 from each side (span B = 14.4), offset 0.3 from the front row;
+#     full width 0.3 from 0.85 +/- 0.1 to 2.1 +/- 0.1 (taper to the trace by 2.25 +/- 0.1). The finger top between
+#     the front fingers' tapers is drawn chamfered from about 0.75; the rectangle starts at 0.85.
+#   Coverlay edge 1.75 +/- 0.3 from the tip (the reference-geometry mark, (1.25) + (0.5)).
+#   Stiffener film on the back, 2.85 +/- 0.3 from the tip; coverlay to stiffener overlap N >= 0.5 (note 6).
+# UNVERIFIED: which edge each figure dimension measures is read from the figure; contact numbering (the KiCad
+#   2-row convention of the board footprint, contact 1 at +x) and the face the tail is inserted with: confirm
+#   against Hirose's drawing for approval before release.
+
+[tail]
+name = "FPC-Tail_Hirose_FH35C-51S_P0.3mm"
+mates = "FH35C-51S-0.3SHW(50)"
+description = "Flex tail for the Hirose FH35C-51S-0.3SHW: 51 fingers, two staggered rows, 0.3 mm contact pitch, PI stiffener on the back (FH35C catalog p. 5)"
+tags = "FPC tail fingers Hirose FH35C 0.3mm 51 flex"
+datasheet = "https://www.hirose.com/en/product/series/FH35C"
+width = 15.6
+corner_radius = 0.15
+length = 3.5
+coverlay_edge = 1.75
+back_copper_keepout = 2.85
+thickness = { value = 0.2, tolerance = 0.03, cite = "FH35C cat. p. 2" }
+stiffener = { material = "PI", side = "B", length = 2.85, cite = "FH35C cat. p. 5: stiffener film 2.85 +/- 0.3 from the tip; N >= 0.5 (note 6)" }
+
+[[tail.rows]]
+first = 1
+count = 26
+step = 2
+start = [7.5, 0.475]
+pitch = -0.6
+size = [0.3, 0.55]
+cite = "FH35C cat. p. 5: (n+1)/2 fingers 0.3 wide, 0.2 to 0.75 from the tip, centres 0.3 from the sides, C = 15"
+
+[[tail.rows]]
+first = 2
+count = 25
+step = 2
+start = [7.2, 1.475]
+pitch = -0.6
+size = [0.3, 1.25]
+cite = "FH35C cat. p. 5: (n-1)/2 fingers 0.3 wide, 0.85 to 2.1 from the tip, centres 0.6 from the sides, B = 14.4"
+
+[[checks]]
+kind = "pitch"
+a = "1"
+b = "3"
+value = -0.6
+cite = "FH35C cat. p. 5: 0.6 within a row"
+
+[[checks]]
+kind = "dx"
+a = "1"
+b = "51"
+value = -15.0
+cite = "FH35C cat. p. 5 table: C = 15 for 51 contacts"
+
+[[checks]]
+kind = "dx"
+a = "2"
+b = "50"
+value = -14.4
+cite = "FH35C cat. p. 5 table: B = 14.4 for 51 contacts"
+
+[[checks]]
+kind = "edge"
+a = "1"
+to = "centre"
+value = 0.3
+cite = "FH35C cat. p. 5: 0.3 +/- 0.07, front-row centre to the side"
+
+[[checks]]
+kind = "edge"
+a = "2"
+to = "centre"
+value = 0.6
+cite = "FH35C cat. p. 5: 0.6 +/- 0.07, back-row centre to the side"
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [0.3, 0.55]
+cite = "FH35C cat. p. 5: 0.3 wide; 0.75 - 0.2 long"
+
+[[checks]]
+kind = "pad_count"
+value = 51
+cite = "FH35C cat. p. 5: n = 51"
