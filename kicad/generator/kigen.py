@@ -437,6 +437,7 @@ def footprint(part):
     allb = union([pad_box(p) for p in cu] + [body])
     crt = (grid_out(allb[0] - crt_clr, up=False), grid_out(allb[1] - crt_clr, up=False),
            grid_out(allb[2] + crt_clr), grid_out(allb[3] + crt_clr))
+    base = crt
     tri = pin1_triangle(pads, body, pin1_number(part), crt) if not mark else triangle(mark["at"], mark["direction"])
     if tri:  # the courtyard covers the pin-1 mark too, so a neighbour's silk never meets it (CRAFT-13)
         crt = cover(crt, tri_box(tri))
@@ -467,6 +468,10 @@ def footprint(part):
     if mating:
         k = {"left": 0, "top": 1, "right": 2, "bottom": 3}[mating]   # index in the (x0, y0, x1, y1) box
         sb[k] = body[k] + (SILK_EDGE_CLR + SILK_W / 2) * (1 if k in (0, 1) else -1)
+    # the outline stays inside the courtyard (KLC F5.3 bounds the part with it): on a small-class
+    # part (0.15 mm) whose body passes its pads, the outline moves in and the pads then clip it
+    h = SILK_W / 2
+    sb = [max(sb[0], base[0] + h), max(sb[1], base[1] + h), min(sb[2], base[2] - h), min(sb[3], base[3] - h)]
     corners = [(sb[0], sb[1]), (sb[2], sb[1]), (sb[2], sb[3]), (sb[0], sb[3])]
     # paste-only apertures keep silk away too: KiCad measures silk clearance to every pad
     keep = [pad_box(p, SILK_PAD_CLR + SILK_W / 2) for p in pads]
