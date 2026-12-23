@@ -153,6 +153,37 @@ def main():
             odd_copper(x, y, tb._net())
     tb.add_row("Exempt: rule area BGA_ESCAPE (CRAFT-40, -41, -43, -47)", exempt_area)
 
+    # --- Flex (§14): bend zones. The failing object sits in a BEND rule area, the passing one
+    # outside it; a rule area named otherwise must raise nothing.
+    def courtyard(fp, x1, y1, x2, y2):
+        s = pcbnew.PCB_SHAPE(fp)
+        s.SetShape(pcbnew.SHAPE_T_RECT)
+        s.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(x1), pcbnew.FromMM(y1)))
+        s.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(x2), pcbnew.FromMM(y2)))
+        s.SetWidth(pcbnew.FromMM(0.05))
+        s.SetLayer(pcbnew.F_CrtYd)
+        fp.Add(s)
+
+    def bend(builder):
+        def build(x, y, fail):
+            tb._rule_area("BEND1_R1.7_A180_S" if fail else "FLEX_ZONE", x - 1, y - 1.5, x + 4, y + 1.5)
+            builder(x + 1, y)
+        return build
+
+    tb.add_row(rule("CRAFT-205", "via"), bend(lambda x, y: tb._via(x, y, 0.2, 0.46)), rule("CRAFT-205", "via"))
+
+    def pad(x, y):
+        fp = tb._footprint(x, y, pcbnew.FP_SMD)
+        tb._pad(fp, x, y, 0.5)
+    tb.add_row(rule("CRAFT-205", "pad"), bend(pad), rule("CRAFT-205", "pad"))
+
+    def overhang(x, y):
+        # the pad lies outside the zone; only the courtyard reaches into it
+        fp = tb._footprint(x + 4.5, y, pcbnew.FP_SMD)
+        tb._pad(fp, x + 4.5, y, 0.5)
+        courtyard(fp, x + 2.5, y - 0.5, x + 5.0, y + 0.5)
+    tb.add_row(rule("CRAFT-205", "footprint"), bend(overhang), rule("CRAFT-205", "footprint"))
+
     print(tb.save(HERE, ignore_checks=TEST_BOARD_IGNORED_CHECKS))
 
 

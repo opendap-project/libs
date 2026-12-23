@@ -150,6 +150,76 @@
 	)
 	(footprint ""
 		(layer "F.Cu")
+		(uuid "3d41817d-c609-46f3-8d4b-5f99a4cc4850")
+		(at 45.5 71)
+		(property "Reference" "T5"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "17fdf903-96bd-4cf3-8265-ee977a9ee837")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "test"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dc69056f-f9d0-4a3f-aa2d-afce5f1d22dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "35e2b350-898b-4a3c-a95a-94e4b965aad0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5873ee93-6dd9-4c8b-b64a-1b2fdd6ef630")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2 -0.5)
+			(end 0.5 0.5)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "8bffcc0d-6940-4004-a4d0-916b70dcb90c")
+		)
+		(pad "1" smd rect
+			(at 0 0)
+			(size 0.5 0.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(thermal_bridge_angle 45)
+			(uuid "f4bab5c9-cc36-4e96-9213-ae9c6ab1520c")
+		)
+		(embedded_fonts no)
+	)
+	(footprint ""
+		(layer "F.Cu")
 		(uuid "7135c4b1-4d27-497e-83a7-076a80cb648a")
 		(at 54 25.5)
 		(property "Reference" "T2"
@@ -204,6 +274,194 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(thermal_bridge_angle 45)
 			(uuid "4c9da723-2b04-43e4-9432-b1ce1e5ea960")
+		)
+		(embedded_fonts no)
+	)
+	(footprint ""
+		(layer "F.Cu")
+		(uuid "ba8bd763-d51b-454b-b2e2-697cee56bd2a")
+		(at 41 67.5)
+		(property "Reference" "T3"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9d17b49a-2c86-4b06-a52c-af8c9660b673")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "test"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "db391aed-b649-4fce-8c1d-32eb0cf24d5e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78911665-3bfd-449b-9a5f-98f6ccc7eb08")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c75b882c-d792-455a-a721-57207de21914")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" smd rect
+			(at 0 0)
+			(size 0.5 0.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(thermal_bridge_angle 45)
+			(uuid "2b8c9422-cc95-44b1-b213-738126234103")
+		)
+		(embedded_fonts no)
+	)
+	(footprint ""
+		(layer "F.Cu")
+		(uuid "d4581a00-b99f-45de-a3e3-0cfaa9ed41c9")
+		(at 59.5 71)
+		(property "Reference" "T6"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "51916760-0233-4441-95e0-49f95da80e15")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "test"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4acce9a-6db2-4228-ae3d-2fd45053a135")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1b4b2093-4899-496a-9c9a-c9a082360259")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e3861b49-8d99-4bb3-a9b5-3a9679fb8fb2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2 -0.5)
+			(end 0.5 0.5)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "e1104dc1-a61b-46ca-bfe1-b3b2f30989e6")
+		)
+		(pad "1" smd rect
+			(at 0 0)
+			(size 0.5 0.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(thermal_bridge_angle 45)
+			(uuid "246d01c0-e41a-4113-a874-badb12145609")
+		)
+		(embedded_fonts no)
+	)
+	(footprint ""
+		(layer "F.Cu")
+		(uuid "e2d6bdd3-a129-4d55-ab48-d8039a75da78")
+		(at 55 67.5)
+		(property "Reference" "T4"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b8321b2d-c5eb-4a1a-891e-02553495c980")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "test"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "59028921-1b92-4ce2-abc8-3acf01f4cc88")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52a94058-7fdc-4e48-9ee2-aaf0e00fc65a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9ae1fe94-549f-42e5-9e22-fbe0673bd23d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" smd rect
+			(at 0 0)
+			(size 0.5 0.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(thermal_bridge_angle 45)
+			(uuid "408440d8-9644-4d06-a2ca-c7e734df39f7")
 		)
 		(embedded_fonts no)
 	)
@@ -289,14 +547,14 @@
 	)
 	(gr_rect
 		(start 0 0)
-		(end 66 66)
+		(end 66 76.5)
 		(stroke
 			(width 0.05)
 			(type default)
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "b6e88431-00dd-46ee-96b5-b3a3f7059b93")
+		(uuid "2e864edd-689d-4101-9938-9b52e7d3a243")
 	)
 	(gr_text "AB"
 		(at 40 32.5 0)
@@ -611,6 +869,42 @@
 			(justify left)
 		)
 	)
+	(gr_text "OpenDAP CRAFT-205 [Q1]: No via in a bend zone"
+		(at 2 64 0)
+		(layer "Cmts.User")
+		(uuid "b6e88431-00dd-46ee-96b5-b3a3f7059b93")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "OpenDAP CRAFT-205 [Q1]: No pad in a bend zone"
+		(at 2 67.5 0)
+		(layer "Cmts.User")
+		(uuid "fcbd3ef3-0eea-49ec-8dd2-808e8f401934")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "OpenDAP CRAFT-205 [Q1]: No footprint in a bend zone"
+		(at 2 71 0)
+		(layer "Cmts.User")
+		(uuid "83b6ba75-4660-426e-8c62-dd8b275da658")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+			(justify left)
+		)
+	)
 	(gr_text "FAIL"
 		(at 40 4 0)
 		(layer "Cmts.User")
@@ -819,6 +1113,177 @@
 		(net "N15")
 		(uuid "b202a442-be17-4618-ac65-04ce69e2ac24")
 	)
+	(via
+		(at 41 64)
+		(size 0.46)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "N16")
+		(uuid "dc6a6743-3394-4353-afd3-e2108af85eba")
+	)
+	(via
+		(at 55 64)
+		(size 0.46)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "N17")
+		(uuid "83549203-b879-436d-9827-ff3bd0bc82ba")
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "10cb5086-13fd-42d6-8937-c0ec7012909f")
+		(name "BEND1_R1.7_A180_S")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 39 62.5) (xy 44 62.5) (xy 44 65.5) (xy 39 65.5)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "5ba68205-70c2-4475-bd2c-aef245e318f6")
+		(name "FLEX_ZONE")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 53 66) (xy 58 66) (xy 58 69) (xy 53 69)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "9074d7ad-9e14-4066-b37c-29eb6afaaf93")
+		(name "FLEX_ZONE")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 53 69.5) (xy 58 69.5) (xy 58 72.5) (xy 53 72.5)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "992d65ea-3577-4c02-94ae-3da4f95125ed")
+		(name "BEND1_R1.7_A180_S")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 39 66) (xy 44 66) (xy 44 69) (xy 39 69)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "bf9e66e8-150e-482a-aeb8-95ee7c0de3af")
+		(name "FLEX_ZONE")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 53 62.5) (xy 58 62.5) (xy 58 65.5) (xy 53 65.5)
+			)
+		)
+	)
 	(zone
 		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
 		(uuid "ced852ab-91a0-4f76-a7c4-d143a344dc21")
@@ -847,6 +1312,37 @@
 		(polygon
 			(pts
 				(xy 39.5 59.5) (xy 43.6 59.5) (xy 43.6 62.5) (xy 39.5 62.5)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "e64871cc-53b4-4a93-afde-2449b0046420")
+		(name "BEND1_R1.7_A180_S")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 39 69.5) (xy 44 69.5) (xy 44 72.5) (xy 39 72.5)
 			)
 		)
 	)

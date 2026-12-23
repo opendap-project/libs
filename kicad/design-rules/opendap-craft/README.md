@@ -2,7 +2,7 @@
 
 KiCad 10 design rules for the part of the [OpenDAP PCB craft standard](../../docs/specs/pcb-craft-standard.md) that DRC can check. Fab-independent: every OpenDAP board composes it after its fab rule set and before its product rules.
 
-- Rules: [`opendap-craft.kicad_dru`](opendap-craft.kicad_dru), 13 rules for 12 CRAFT IDs.
+- Rules: [`opendap-craft.kicad_dru`](opendap-craft.kicad_dru), 16 rules for 13 CRAFT IDs.
 - Test board: [`test/`](test/), one failing and one passing object per rule, and two rows of exempt objects that must raise nothing.
 - The rest of the standard: `odapkit craft check` ([tools/electronics](https://github.com/opendap-project/tools/tree/main/electronics)) and review.
 
@@ -27,6 +27,9 @@ Each rule name carries its CRAFT ID and its quality level ([RFC 0010](https://gi
 | CRAFT-43 Track width from the series | Q2 | assertion on `Width` | 0.08 … 5.0 mm series; > 5 mm unchecked |
 | CRAFT-45 Via from the set | Q2 | assertion on `Hole`, `Diameter` | 0.10/0.25, 0.20/0.46, 0.30/0.60 mm |
 | CRAFT-47 No track segment shorter than 0.1 mm | Q4 | `track_segment_length` | min 0.1 mm |
+| CRAFT-205 No via in a bend zone | Q1 | `disallow` vias in a rule area named `BEND*` | — |
+| CRAFT-205 No pad in a bend zone | Q1 | `disallow pad` in a `BEND*` area | — |
+| CRAFT-205 No footprint in a bend zone | Q1 | `disallow footprint` (its courtyard) in a `BEND*` area | — |
 
 Exemptions, built into the conditions: impedance-controlled net classes named `<name>_<ohms>D` or `<name>_<ohms>SE` (CRAFT-40, CRAFT-43), and rule areas named `CRAFT-EXEMPT*` or containing `ESCAPE` (CRAFT-40, -41, -43, -47). The standard's [§2](../../docs/specs/pcb-craft-standard.md#2-how-the-standard-is-applied) explains them.
 
@@ -55,6 +58,8 @@ Each property and constraint was tested with kicad-cli 10.0.7 before use, on a f
 | `connection_width` reported nothing for a filled zone with a 1 mm neck against a 2 mm minimum, with and without `--refill-zones`. | Copper slivers are controlled by the zone's minimum width (CRAFT-50, `odapkit craft check`). |
 | Net-class and rule-area names accept `*` and `?` wildcards (`A.NetClass == '*_??D'`, `A.intersectsArea('*ESCAPE*')`). | The exemptions use them. |
 | Every matching assertion is applied: a later rule cannot relax an earlier assertion. | Exemptions are built into the craft rules' conditions. |
+| `disallow footprint` with `A.intersectsArea(...)` fires when only the footprint's courtyard reaches into the area. | CRAFT-205 catches a part whose body overhangs a bend zone. |
+| Custom rules raise nothing for graphics on user layers: an assertion that always fails, on a stiffener shape on User.11, reported nothing, by its canonical or its user name. | Stiffeners in a bend zone, the 1.0 mm margin around it and width changes stay in `odapkit craft check` (CRAFT-205). |
 
 ## Test board
 

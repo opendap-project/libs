@@ -298,6 +298,13 @@ Boards:
 | Q3 | CRAFT-41 | CRAFT-12, -22, -32, -33, -36, -42, -44, -46, -48, -50, -51 | CRAFT-26, -37, -70 |
 | Q4 | CRAFT-47 | — | CRAFT-52 |
 
+Flex circuits (§14):
+
+| Level | DRC (`opendap-craft.kicad_dru`) | CHK (`odapkit craft check`) | Review |
+|---|---|---|---|
+| Q1 | CRAFT-205 (inside the zone) | CRAFT-200, -201, -202, -203, -204, -205, -206, -208, -212 | CRAFT-209 |
+| Q2 | — | CRAFT-207, -211 | CRAFT-210, -213 |
+
 Schematics and symbols (§9):
 
 | Level | ERC (project severities) | CHK (`odapkit craft check`) | Review |
@@ -398,12 +405,12 @@ A flexible printed circuit or a rigid-flex board follows §3 to §13 and this se
 | CRAFT-202 | Q1 | Each stiffener is a closed shape on its layer with its thickness as text inside it, `t=<mm>`; a footprint's stiffener reads its `Stiffener_t` field. | Closed shape; `t=` in mm | The fab draws and laminates from the Gerber; the thickness sets the connector's mating thickness | [RFC-0023] §1; [HRS-FH35C] p. 5; [HRS-FH12] p. 10 | CHK |
 | CRAFT-203 | Q1 | Parts only on stiffened areas: every footprint with pads (an FPC tail excepted) has its courtyard inside a stiffener shape, on either side. | Courtyard inside a stiffener | Solder joints on a bending area crack; a connector on an FPC needs a reinforcing board | [HRS-FH35C] p. 12; [JLC-FLEX] | CHK |
 | CRAFT-204 | Q1 | Bend zones are rule areas named `BEND<n>_R<inside radius mm>_A<angle deg>_S` (static) or `..._D` (dynamic); every bend line on `Bend.Lines` lies inside one. | For example `BEND1_R1.7_A180_S` | The radius, angle and type are what the bend drawing and the checks read; KiCad rule areas carry only a name | [RFC-0023] §1 | CHK |
-| CRAFT-205 | Q1 | Nothing that stiffens or concentrates strain in a bend zone or within the margin around it: no pad, via, courtyard or stiffener; a net's tracks keep one width there. | Margin 1.0 mm | Vias, pads and width changes crack under bending; the margin is the OpenDAP flexes' value (FFX-32, HFC-26), **UNVERIFIED** against IPC-2223 | [JLC-FLEX] (no vias or pads in the bend); [IPC-2223] 5.2.3 (title only) | CHK |
+| CRAFT-205 | Q1 | Nothing that stiffens or concentrates strain in a bend zone or within the margin around it: no pad, via, courtyard or stiffener; a net's tracks keep one width there. | Margin 1.0 mm | Vias, pads and width changes crack under bending; the margin is the OpenDAP flexes' value (FFX-32, HFC-26), **UNVERIFIED** against IPC-2223 | [JLC-FLEX] (no vias or pads in the bend); [IPC-2223] 5.2.3 (title only) | DRC (via, pad or footprint inside the zone); CHK (margin, widths, stiffeners) |
 | CRAFT-206 | Q1 | Inside bend radius at least the ratio times the flex thickness in the zone (`thickness_mm` in the craft configuration): the stricter of the two published fab figures. | One copper layer 6 ×; two or more 10 ×; dynamic 15 × | Copper fatigue; 6 × and 10 × are the higher of the prototype fab's and the second fab's minimums, 15 × the upper end of both dynamic figures | [RES] (flex: 3–6, 7–10, 10–15 ×); [JLC-FLEX] (≥ 6 ×, ≥ 10 ×, dynamic 10–15 ×) | CHK |
 | CRAFT-207 | Q2 | Tracks cross a bend line at right angles. | 90° ± 5° | An oblique track bends over a longer, twisted length; the tolerance is OpenDAP's choice | [IPC-2223] Figure 5-8 (title only) | CHK |
 | CRAFT-208 | Q1 | Coverlay drawn on the solder-mask layers. Board Setup: minimum web at least the fab's coverlay bridge (narrower webs merge into one opening per row) and mask expansion equal to the fab's coverlay expansion, `coverlay_expansion_mm` in the craft configuration. | Web ≥ 8 mil (0.2032 mm) at the prototype fab (`coverlay_bridge_mm` overrides); expansion from the fab | KiCad has no coverlay layer; a web below the fab's bridge is removed at fab, so the design states the merged opening | [RES] (coverlay bridge 8 mil); [JLC-FLEX] | CHK |
 | CRAFT-209 | Q1 | A tail that mates a connector uses the connector's footprint from the libs `fpc-tail` library: fingers, outline, coverlay opening, stiffener and back-copper keep-out from the catalogue. | `fpc-tail:FPC-Tail_<maker>_<series>` | Transcribed tails drift from the catalogue; the generated one cites each dimension | [HRS-FH35C] p. 5; [HRS-FH12] p. 10 | Review |
 | CRAFT-210 | Q2 | Teardrops on every pad and via junction of a flex. | KiCad teardrops on | Strain concentrates where a track meets a land | [IPC-2223] 9.1.9 (title only) | Review |
-| CRAFT-211 | Q2 | No track over another on adjacent layers through a bend (no I-beaming): stagger them. | — | Stacked conductors stiffen the bend and fatigue first | [IPC-2223] Figure 5-16 (title only) | Review |
+| CRAFT-211 | Q2 | No track over another on adjacent layers through a bend (no I-beaming): stagger them. | Inside a bend zone, tracks on adjacent copper layers overlap in plan view over no more than the wider track's width (a crossing) | Stacked conductors stiffen the bend and fatigue first; the crossing allowance is OpenDAP's choice | [IPC-2223] Figure 5-16 (title only) | CHK |
 | CRAFT-212 | Q1 | The fabrication notes of a flex name its base material, adhesive or adhesiveless build, coverlay, each stiffener and the thickness at each connector tail. | Terms present: polyimide, adhesive, coverlay, stiffener, thickness | A flex order cannot be quoted or built without them | [RFC-0023] §4 | CHK |
 | CRAFT-213 | Q2 | Inside corners of a flex outline radiused; a slit ends in a drilled tear stop. | Values **UNVERIFIED** | Polyimide tears from a sharp inside corner | [IPC-2223] 5.2.1, Figures 5-3, 5-5 (titles only) | Review |

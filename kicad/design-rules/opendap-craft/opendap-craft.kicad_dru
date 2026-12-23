@@ -158,3 +158,23 @@
 	(condition "A.Type == 'Track' && !A.intersectsArea('CRAFT-EXEMPT*') && !A.intersectsArea('*ESCAPE*')")
 	(constraint track_segment_length (min 0.1mm))
 )
+
+# CRAFT-205 (flex, §14): nothing that stiffens a bend. Bend zones are rule areas
+# named BEND<n>_R<mm>_A<deg>_<S|D>; on a rigid board there are none, so these
+# rules raise nothing. DRC sees what lies inside the zone; the 1.0 mm margin
+# around it, a net's width change and stiffener shapes (user layers, which
+# KiCad 10.0.7's custom rules do not evaluate) are checked by odw craft check.
+(rule "OpenDAP CRAFT-205 [Q1]: No via in a bend zone"
+	(condition "A.intersectsArea('BEND*')")
+	(constraint disallow through_via micro_via blind_via buried_via)
+)
+
+(rule "OpenDAP CRAFT-205 [Q1]: No pad in a bend zone"
+	(condition "A.intersectsArea('BEND*')")
+	(constraint disallow pad)
+)
+
+(rule "OpenDAP CRAFT-205 [Q1]: No footprint in a bend zone"
+	(condition "A.intersectsArea('BEND*')")
+	(constraint disallow footprint)
+)
