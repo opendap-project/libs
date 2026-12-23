@@ -17,7 +17,8 @@ stock footprints without a KiCad 10 model, project lands of OpenDAP boards).
 
 Conventions (kicad-lib docs/specs/pcb-craft-standard.md and the KiCad Library Conventions, KLC):
 SMD anchor at the body centroid, THT anchor at pin 1 (CRAFT-15); silk 0.15 mm stroke (CRAFT-05),
-0.15 mm clear of pads (CRAFT-07), reference 1.0 x 0.15 mm (CRAFT-02); filled pin-1 triangle without
+0.15 mm clear of pads and paste apertures (CRAFT-07), none on the mating face of an edge
+connector (`mating_side`) and none within 0.5 mm of it (CRAFT-08), reference 1.0 x 0.15 mm (CRAFT-02); filled pin-1 triangle without
 stroke, outside the body (CRAFT-13); fab body outline 0.10 mm with a pin-1 chamfer and
 ${REFERENCE} (KLC F5.2, CRAFT-11); courtyard 0.05 mm on a 0.01 mm grid, clearance by class
 (KLC F5.3), grown to cover the pin-1 mark.
@@ -50,6 +51,8 @@ MODEL_PATH = "${OPENDAP_KICAD_3DMODELS}/%s.3dshapes/%s.step"
 SILK_W = 0.15          # CRAFT-05
 SILK_PAD_CLR = 0.15    # CRAFT-07
 SILK_BODY_OFFSET = 0.1  # silk outline outside the fab outline
+SILK_EDGE_CLR = 0.5    # CRAFT-08: silk to the board edge, kept from the mating face of an edge part
+SIDES = {"top": 0, "right": 1, "bottom": 2, "left": 3}  # silk outline segments, corners TL TR BR BL
 FAB_W = 0.10           # KLC F5.2
 CRT_W = 0.05           # KLC F5.3
 CRT_CLASS = {"small": 0.15, "default": 0.25, "connector": 0.5, "bga": 1.0}  # KLC F5.3
@@ -455,11 +458,21 @@ def footprint(part):
     n.append(S("duplicate_pad_numbers_are_jumpers", Sym("no")))
 
     # silk: body outline outside the fab outline, clipped clear of every pad (CRAFT-07)
+    # An edge connector's mating face (`mating_side`, data frame) stands at the board edge: no silk
+    # on it, and the outline stops SILK_EDGE_CLR inside the face, so the silk keeps CRAFT-08's
+    # 0.5 mm from an edge the face reaches.
     o = SILK_BODY_OFFSET + SILK_W / 2
-    sb = (body[0] - o, body[1] - o, body[2] + o, body[3] + o)
+    sb = [body[0] - o, body[1] - o, body[2] + o, body[3] + o]
+    mating = fp.get("mating_side")
+    if mating:
+        k = {"left": 0, "top": 1, "right": 2, "bottom": 3}[mating]   # index in the (x0, y0, x1, y1) box
+        sb[k] = body[k] + (SILK_EDGE_CLR + SILK_W / 2) * (1 if k in (0, 1) else -1)
     corners = [(sb[0], sb[1]), (sb[2], sb[1]), (sb[2], sb[3]), (sb[0], sb[3])]
-    keep = [pad_box(p, SILK_PAD_CLR + SILK_W / 2) for p in cu]
+    # paste-only apertures keep silk away too: KiCad measures silk clearance to every pad
+    keep = [pad_box(p, SILK_PAD_CLR + SILK_W / 2) for p in pads]
     for i in range(4):
+        if mating and i == SIDES[mating]:
+            continue
         for a, b in clip_segment(corners[i], corners[(i + 1) % 4], keep):
             n.append(line(a, b, "F.SilkS", SILK_W))
     if tri:

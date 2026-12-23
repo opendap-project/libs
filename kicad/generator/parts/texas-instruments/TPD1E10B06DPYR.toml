@@ -1,0 +1,88 @@
+# TPD1E10B06DPYR - TI single-channel bidirectional ESD protection diode, DPY0002A (X1SON-2)
+# Sources: SLLSEB1G (TPD1E10B06 datasheet, Feb 2012 rev. Aug 2024), p. 3 (Table 4-1 pin functions),
+# p. 19 (DPY0002A outline 4224561/C 07/2024), p. 20 (example board layout, scale 60X), p. 21 (example
+# stencil design, 0.1 mm stencil). Top view, pads along x: pin 1 left, pin 2 right.
+
+[part]
+mpn = "TPD1E10B06DPYR"
+manufacturer = "Texas Instruments"
+library = "texas-instruments"
+symbol = "TPD1E10B06DPYR"
+reference = "D"
+description = "ESD protection diode, single channel, bidirectional, X1SON-2 1.0 x 0.6 mm (DPY0002A)"
+keywords = "ESD TVS protection diode bidirectional TPD1E10B06 X1SON DPY"
+datasheet = "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf"
+datasheet_rev = "SLLSEB1G"
+notes = [
+  "Land pattern = TI example board layout DPY0002A (SLLSEB1G p. 20, drawing 4224561/C): two pads 2X (0.3) x 2X (0.5), (0.7) between pad centres, (R0.05) TYP; solder-mask-defined marked PREFERRED (0.07 MIN metal under the mask) and non-solder-mask-defined (0.07 MAX opening) also given. The drawing does not size the copper under the mask, so the footprint draws the NSMD option with the generator's default mask expansion.",
+  "Stencil (p. 21, 0.1 mm thick): apertures 2X (0.3) x 2X (0.5), (0) offset from the pad metal: equal to the pads (paste = true).",
+  "Table 4-1 lists pins 1 and 2 as I/O with one description ('ESD Protected I/O. Connect other pin ground.'): the diode is bidirectional, so the pins are interchangeable; the pin-1 mark is drawn as the generator draws it (CRAFT-13) and marks pin 1.",
+  "Body = the outline's nominal values: 1.0 (0.9-1.1) along the pads, 0.6 (0.5-0.7) across, 0.45 MAX height, standoff 0.00-0.05.",
+  "Box symbol: the generator draws rectangular bodies only; pin 1 left, pin 2 right.",
+]
+lifecycle = { status = "Active", source = "SLLSEB1G Packaging Information, TPD1E10B06DPYR", read = "2026-12-22" }
+
+[[pins]]
+number = "1"
+name = "IO1"
+sheet_name = "I/O"
+type = "passive"
+side = "left"
+
+[[pins]]
+number = "2"
+name = "IO2"
+sheet_name = "I/O"
+type = "passive"
+side = "right"
+
+[footprint]
+name = "Texas_DPY0002A_X1SON-2_1.0x0.6mm_P0.65mm"
+description = "Texas Instruments DPY0002A X1SON-2, 1.0 x 0.6 mm body, 0.65 mm terminal pitch, TI example land pattern (drawing 4224561/C)"
+tags = "X1SON-2 DPY0002A DPY Texas ESD"
+datasheet = "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf"
+attr = "smd"
+courtyard_class = "default"
+land_pattern = "manufacturer"
+land_pattern_cite = "DPY0002A example board layout, drawing 4224561/C 07/2024 (SLLSEB1G p. 20); stencil p. 21"
+body = { x = 1.0, y = 0.6, z = 0.45, standoff = 0.0, cite = "SLLSEB1G p. 19, DPY0002A outline 4224561/C: 0.9-1.1 (x), 0.5-0.7 (y), 0.45 MAX height (0.30-0.45), standoff 0.00-0.05" }
+body_offset = [0.0, 0.0]
+pin1 = "1"
+
+[[footprint.pads]]
+number = "1"
+at = [-0.35, 0.0]
+size = [0.3, 0.5]
+shape = "roundrect"
+rratio = 0.167
+type = "smd"
+paste = true
+cite = "SLLSEB1G p. 20: 2X (0.3) x 2X (0.5), (0.7) between centres, (R0.05) TYP (rratio 0.05/0.3)"
+
+[[footprint.pads]]
+number = "2"
+at = [0.35, 0.0]
+size = [0.3, 0.5]
+shape = "roundrect"
+rratio = 0.167
+type = "smd"
+paste = true
+cite = "SLLSEB1G p. 20"
+
+[[checks]]
+kind = "dx"
+a = "1"
+b = "2"
+value = 0.7
+cite = "SLLSEB1G p. 20, (0.7)"
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [0.3, 0.5]
+cite = "SLLSEB1G p. 20, 2X (0.3) x 2X (0.5)"
+
+[[checks]]
+kind = "pad_count"
+value = 2
+cite = "SLLSEB1G p. 19, two terminals"

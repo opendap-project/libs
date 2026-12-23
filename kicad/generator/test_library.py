@@ -545,8 +545,15 @@ class Footprints(unittest.TestCase):
                     self.assertAlmostEqual(w, 0.15, places=4)
                     a = (float(one(l, "start")[1]), float(one(l, "start")[2]))
                     b = (float(one(l, "end")[1]), float(one(l, "end")[2]))
-                    for p in lands:
+                    for p in pads:   # paste-only apertures too: KiCad measures silk to every pad
                         self.assertGreaterEqual(seg_rect_dist(a, b, rect_of(p)) - w / 2, 0.15 - EPS, "silk near pad %s" % p["number"])
+                    # an edge connector's silk stops 0.5 mm inside its mating face (CRAFT-08)
+                    side = part["footprint"].get("mating_side")
+                    if side:
+                        k = {"left": 0, "top": 1, "right": 2, "bottom": 3}[side]
+                        for x, y in (a, b):
+                            d = ((x, y)[k % 2] - body[k]) * (1 if k < 2 else -1)
+                            self.assertGreaterEqual(d - w / 2, kigen.SILK_EDGE_CLR - EPS, "silk near the mating face")
                 # pin-1 mark (CRAFT-13): a filled silk polygon next to pin 1 (next_to_pin1)
                 marks = [pl for pl in find(n, "fp_poly") if one(pl, "layer")[1] == "F.SilkS" and one(pl, "fill")[1] == "yes"]
                 first = kigen.pin1_number(part)

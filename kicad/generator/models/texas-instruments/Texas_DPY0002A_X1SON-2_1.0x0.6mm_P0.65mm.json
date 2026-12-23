@@ -1,0 +1,19 @@
+{
+  "boxes": [
+    {
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        0.6,
+        0.45
+      ]
+    }
+  ],
+  "library": "texas-instruments",
+  "name": "Texas_DPY0002A_X1SON-2_1.0x0.6mm_P0.65mm",
+  "source": "envelope from SLLSEB1G p. 19, DPY0002A outline 4224561/C: 0.9-1.1 (x), 0.5-0.7 (y), 0.45 MAX height (0.30-0.45), standoff 0.00-0.05"
+}

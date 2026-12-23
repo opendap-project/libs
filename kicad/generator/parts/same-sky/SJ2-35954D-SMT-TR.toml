@@ -91,6 +91,7 @@ land_pattern = "manufacturer"
 land_pattern_cite = "SJ2-3595X-SMT rev 1.05 p. 2, Recommended PCB Layout, Top View"
 body = { x = 14.0, y = 6.3, z = 4.0, standoff = 0.0, cite = "SJ2-3595X-SMT rev 1.05 p. 2: side view 14.0 overall incl. 2.00 nose; front view 6.3 wide, 4.00 +/-0.2 high" }
 body_offset = [0.0, 0.0]
+mating_side = "left"   # the drawing frame above: plug axis horizontal, nose (mating side) to the left; the jack sits at the board edge (CRAFT-08)
 
 [[footprint.pads]]
 number = "4"

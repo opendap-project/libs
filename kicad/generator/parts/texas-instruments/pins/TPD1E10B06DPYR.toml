@@ -1,0 +1,9 @@
+# TPD1E10B06DPYR: the datasheet's pin table, transcribed as printed (a second reading for
+# test_library.py test_pins_match_datasheet; the symbol's pins come from ../TPD1E10B06DPYR.toml).
+
+datasheet_rev = "SLLSEB1G"
+cite = "SLLSEB1G p. 3, Table 4-1 Pin Functions (the PIN column numbers both pins; the I/O column reads I/O for both)"
+
+[pins]
+"1" = "I/O"
+"2" = "I/O"
