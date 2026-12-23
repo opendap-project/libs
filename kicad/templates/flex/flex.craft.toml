@@ -1,0 +1,8 @@
+# Craft check configuration of a flex project (odw craft check; craft standard §14, RFC 0023).
+version = 1
+target = "Q1"
+process = "flex"
+thickness_mm = 0.156            # the flex in the bend zones: the stack-up's thickness (CRAFT-206)
+coverlay_bridge_mm = 0.2032       # the fab's minimum coverlay bridge, 8 mil (CRAFT-208)
+# coverlay_expansion_mm = ?      # the fab's coverlay opening per side: not published; record the fab's figure
+#                                # here before the fab package (CRAFT-208)

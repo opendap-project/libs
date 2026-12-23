@@ -11,7 +11,7 @@ OpenDAP's own KiCad library: symbols, footprints, 3D models and fab design rules
 - `drawing-sheets/` — the OpenDAP drawing sheet (`.kicad_wks`)
 - `colour-themes/` — the OpenDAP schematic colour theme
 - `stackups/` — the prototype fab's standard flex stack-ups as `odw stackup` format v2 files ([README](stackups/README.md))
-- `templates/` — the feature-block sheet template and the generator of the schematic files ([README](templates/README.md))
+- `templates/` — the feature-block sheet template, the generator of the schematic files and the flex project template ([README](templates/README.md))
 - `examples/` — an example project that passes every schematic check
 - `docs/` — requirements, decisions and the [PCB craft standard](docs/specs/pcb-craft-standard.md) (layout, schematics and symbols)
 

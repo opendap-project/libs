@@ -1,0 +1,9 @@
+# Rule sources of a flex project, in composition order: fab flex rules, craft rules, then the
+# project's own rules (add hardware/rules/<project>.kicad_dru when it has them). Paths are relative to
+# the repository root, with this library as the submodule hardware/lib/opendap. `odw dru compose`
+# writes <project>.kicad_dru from this file; `odw dru check` fails when that file is stale.
+version = 1
+sources = [
+  "hardware/lib/opendap/kicad/design-rules/pcbway-flex/pcbway-flex.kicad_dru",
+  "hardware/lib/opendap/kicad/design-rules/opendap-craft/opendap-craft.kicad_dru",
+]

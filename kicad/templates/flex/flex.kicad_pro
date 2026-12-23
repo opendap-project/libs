@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "filename": "flex.kicad_pro",
+    "version": 3
+  },
+  "text_variables": {
+    "OPENDAP_PROJECT": "<project>",
+    "OPENDAP_BOARD": "<flex circuit>",
+    "OPENDAP_LICENCE": "CERN-OHL-S-2.0",
+    "OPENDAP_SOURCE": "github.com/opendap-project/<repository>"
+  },
+  "sheets": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  }
+}
