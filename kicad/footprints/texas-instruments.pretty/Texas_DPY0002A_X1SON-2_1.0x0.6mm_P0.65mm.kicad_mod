@@ -5,7 +5,7 @@
 	(descr "Texas Instruments DPY0002A X1SON-2, 1.0 x 0.6 mm body, 0.65 mm terminal pitch, TI example land pattern (drawing 4224561/C)")
 	(tags "X1SON-2 DPY0002A DPY Texas ESD")
 	(property "Reference" "REF**"
-		(at 0 -1.25 0)
+		(at 0 -1.15 0)
 		(layer "F.SilkS")
 		(effects
 			(font
@@ -15,7 +15,7 @@
 		)
 	)
 	(property "Value" "Texas_DPY0002A_X1SON-2_1.0x0.6mm_P0.65mm"
-		(at 0 1.25 0)
+		(at 0 1.15 0)
 		(layer "F.Fab")
 		(effects
 			(font
@@ -95,8 +95,8 @@
 		(layer "F.Fab")
 	)
 	(fp_rect
-		(start -1.25 -0.55)
-		(end 0.75 0.55)
+		(start -1.25 -0.45)
+		(end 0.65 0.45)
 		(stroke
 			(width 0.05)
 			(type solid)

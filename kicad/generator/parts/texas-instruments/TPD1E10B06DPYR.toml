@@ -42,7 +42,7 @@ description = "Texas Instruments DPY0002A X1SON-2, 1.0 x 0.6 mm body, 0.65 mm te
 tags = "X1SON-2 DPY0002A DPY Texas ESD"
 datasheet = "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf"
 attr = "smd"
-courtyard_class = "default"
+courtyard_class = "small"   # KLC F5.3: 0.15 mm for bodies smaller than 0603; this body is 1.0 x 0.6 mm (0402 size)
 land_pattern = "manufacturer"
 land_pattern_cite = "DPY0002A example board layout, drawing 4224561/C 07/2024 (SLLSEB1G p. 20); stencil p. 21"
 body = { x = 1.0, y = 0.6, z = 0.45, standoff = 0.0, cite = "SLLSEB1G p. 19, DPY0002A outline 4224561/C: 0.9-1.1 (x), 0.5-0.7 (y), 0.45 MAX height (0.30-0.45), standoff 0.00-0.05" }
