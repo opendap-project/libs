@@ -1,0 +1,19 @@
+{
+  "boxes": [
+    {
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        11.52,
+        1.85,
+        1.14
+      ]
+    }
+  ],
+  "library": "hirose",
+  "name": "Hirose_DF40C-50DP-0.4V_2x25-1MP_P0.4mm_Vertical",
+  "source": "envelope from DF40 cat. p. 10: A = 11.52 +/- 0.2 (table, 50DP), 1.85 +/- 0.2, height 1.14 +/- 0.15"
+}

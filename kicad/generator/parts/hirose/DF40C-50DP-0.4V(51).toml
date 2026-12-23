@@ -1,0 +1,484 @@
+# DF40C-50DP-0.4V(51): Hirose DF40 header, 50 contacts, 0.4 mm pitch, double row, vertical SMT, 1.5 mm stacking height
+# with DF40C-50DS-0.4V(51) (the HAT flat cable's header). HRS No. 684-4014-0 51.
+# Source: DF40 cat. = Hirose DF40 Series catalog, edition Aug. 1, 2019 (the copy cached for DF40C-50DS-0.4V(51), sha256
+#   b806e4a9...e19f), p. 10, "Header" and "Recommended PCB layout", with its table [PDF page 10]. Read from a 150 dpi render.
+#   No header drawing for 50 contacts is cached; DF40C-100DP-0.4V(51) was cross-checked against drawing EDC3-311351-00 rev. 7,
+#   whose pattern is the same as p. 10's.
+# Geometry (the layout of DF40C-100DP-0.4V(51); only the span changes):
+#   Signal lands 0.23 +/- 0.02 wide at P = 0.4 +/- 0.02; outer edge to edge 3.37 (+0.05/0), inner 2.05 (0/-0.05)
+#     -> land length (3.37 - 2.05)/2 = 0.66, land centre y = +/-(3.37 + 2.05)/4 = +/-1.355 (row centres 2.71 apart).
+#   Signal span B = 9.6 +/- 0.02 (table, 50 contacts) = 24 x 0.4 -> 25 lands per row, x = -4.8 ... +4.8.
+#   Corner metal-fitting lands, one per row end, outside the span: 0.35 +/- 0.02 wide, 0.3 / 0.65 +/- 0.02 from the last
+#     contact centre to the land's inner and outer edges -> centre 0.475 out, x = +/-(4.8 + 0.475) = +/-5.275 (note 3: the four
+#     corner contacts are metal fittings, not signal or power contacts).
+#   Body: A = 11.52 +/- 0.2 (table) = 9.6 + 2 x 0.4 + 2 x 0.56, the same chain as the 100-contact header; 1.85 +/- 0.2 housing
+#     width, 2.97 +/- 0.2 over leads, 1.14 +/- 0.15 height.
+# Orientation: as drawn (long axis horizontal, triangle mark at the left end); origin at the land-pattern centre.
+
+[part]
+mpn = "DF40C-50DP-0.4V(51)"
+manufacturer = "Hirose"
+library = "hirose"
+symbol = "DF40C-50DP-0.4V(51)"
+reference = "J"
+description = "DF40 board-to-FPC header, 50 contacts, 0.4 mm pitch, 2 rows, 1.5 mm stack with DF40C-50DS, vertical SMT, 4 corner metal fittings"
+keywords = "connector board-to-board board-to-FPC header DF40 DF40C 50DP 0.4mm Hirose"
+datasheet = "https://www.hirose.com/en/product/document?clcode=&productname=&series=DF40&documenttype=Catalog&lang=en&documentid=en_DF40_CAT"
+datasheet_rev = "DF40 catalog 2019-08-01 (p. 10)"
+sheet_pins = "none: the sheet lists no per-contact table; contacts numbered 1-50 in the odd/even convention of the footprint (UNVERIFIED against a Hirose numbering), checked by pad_count"
+notes = [
+  "Contact numbering is not given in the DF40 catalog: UNVERIFIED. The footprint uses the KiCad 2-row convention of DF40C-100DP-0.4V(51), odd contacts on the upper row and even on the lower row, 1/2 at the end carrying the moulded triangle mark. Header and receptacle face each other when mated: map the nets through the mating, not by number, until Hirose's numbering is confirmed.",
+  "Corner metal-fitting lands are unnumbered (no net); cat. p. 10 note 3 says not to use them as signal or power contacts. The DF40C-50DS-0.4V(51) data says its corner contacts 1, 2, 49, 50 mate these fittings, while p. 10 draws the fittings outside the 9.6 mm contact span: which receptacle contacts the fittings meet is UNVERIFIED until a mated drawing is read.",
+  "One unit of 50 pins (CRAFT-126 allows 64 per unit).",
+  "Land pattern from the catalog only (no 50-contact header drawing cached). Stencil: the 100-contact header's drawing recommends a 120 um mask at 80 % opening; not encoded (generator default 1:1).",
+  "The connector is not polarized (cat. p. 10 note 5).",
+]
+
+[[pins]]
+number = "1"
+name = "Pin_1"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "2"
+name = "Pin_2"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "3"
+name = "Pin_3"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "4"
+name = "Pin_4"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "5"
+name = "Pin_5"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "6"
+name = "Pin_6"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "7"
+name = "Pin_7"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "8"
+name = "Pin_8"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "9"
+name = "Pin_9"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "10"
+name = "Pin_10"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "11"
+name = "Pin_11"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "12"
+name = "Pin_12"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "13"
+name = "Pin_13"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "14"
+name = "Pin_14"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "15"
+name = "Pin_15"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "16"
+name = "Pin_16"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "17"
+name = "Pin_17"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "18"
+name = "Pin_18"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "19"
+name = "Pin_19"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "20"
+name = "Pin_20"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "21"
+name = "Pin_21"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "22"
+name = "Pin_22"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "23"
+name = "Pin_23"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "24"
+name = "Pin_24"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "25"
+name = "Pin_25"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "26"
+name = "Pin_26"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "27"
+name = "Pin_27"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "28"
+name = "Pin_28"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "29"
+name = "Pin_29"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "30"
+name = "Pin_30"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "31"
+name = "Pin_31"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "32"
+name = "Pin_32"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "33"
+name = "Pin_33"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "34"
+name = "Pin_34"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "35"
+name = "Pin_35"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "36"
+name = "Pin_36"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "37"
+name = "Pin_37"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "38"
+name = "Pin_38"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "39"
+name = "Pin_39"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "40"
+name = "Pin_40"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "41"
+name = "Pin_41"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "42"
+name = "Pin_42"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "43"
+name = "Pin_43"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "44"
+name = "Pin_44"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "45"
+name = "Pin_45"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "46"
+name = "Pin_46"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "47"
+name = "Pin_47"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "48"
+name = "Pin_48"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "49"
+name = "Pin_49"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "50"
+name = "Pin_50"
+type = "passive"
+side = "right"
+gap = false
+
+[footprint]
+name = "Hirose_DF40C-50DP-0.4V_2x25-1MP_P0.4mm_Vertical"
+description = "Hirose DF40C-50DP-0.4V(51) header, 2 x 25 contacts, 0.4 mm pitch, 4 corner metal fittings, 1.5 mm stack (DF40 catalog p. 10)"
+tags = "connector Hirose DF40 DF40C header board-to-board 0.4mm 50"
+attr = "smd"
+courtyard_class = "connector"
+land_pattern = "manufacturer"
+land_pattern_cite = "DF40 cat. p. 10, Recommended PCB layout (table: B = 9.6 for DF40C-50DP-0.4V(51))"
+body = { x = 11.52, y = 1.85, z = 1.14, standoff = 0.0, cite = "DF40 cat. p. 10: A = 11.52 +/- 0.2 (table, 50DP), 1.85 +/- 0.2, height 1.14 +/- 0.15" }
+body_offset = [0.0, 0.0]
+
+[[footprint.rows]]
+first = 1
+count = 25
+step = 2
+start = [-4.8, -1.355]
+pitch = [0.4, 0.0]
+size = [0.23, 0.66]
+shape = "rect"
+cite = "DF40 cat. p. 10, Recommended PCB layout: 0.23 +/- 0.02 wide, P 0.4, span B = 9.6 (50DP), 3.37 / 2.05 row edges"
+
+[[footprint.rows]]
+first = 2
+count = 25
+step = 2
+start = [-4.8, 1.355]
+pitch = [0.4, 0.0]
+size = [0.23, 0.66]
+shape = "rect"
+cite = "DF40 cat. p. 10, Recommended PCB layout: 0.23 +/- 0.02 wide, P 0.4, span B = 9.6 (50DP), 3.37 / 2.05 row edges"
+
+[[footprint.pads]]
+number = ""
+at = [-5.275, -1.355]
+size = [0.35, 0.66]
+shape = "rect"
+type = "smd"
+paste = true
+cite = "DF40 cat. p. 10, Recommended PCB layout: corner metal-fitting land 0.35 +/- 0.02 wide, 0.3 / 0.65 +/- 0.02 from the last contact centre to its edges (centre 0.475); note 3"
+
+[[footprint.pads]]
+number = ""
+at = [-5.275, 1.355]
+size = [0.35, 0.66]
+shape = "rect"
+type = "smd"
+paste = true
+cite = "DF40 cat. p. 10, Recommended PCB layout: corner metal-fitting land 0.35 +/- 0.02 wide, 0.3 / 0.65 +/- 0.02 from the last contact centre to its edges (centre 0.475); note 3"
+
+[[footprint.pads]]
+number = ""
+at = [5.275, -1.355]
+size = [0.35, 0.66]
+shape = "rect"
+type = "smd"
+paste = true
+cite = "DF40 cat. p. 10, Recommended PCB layout: corner metal-fitting land 0.35 +/- 0.02 wide, 0.3 / 0.65 +/- 0.02 from the last contact centre to its edges (centre 0.475); note 3"
+
+[[footprint.pads]]
+number = ""
+at = [5.275, 1.355]
+size = [0.35, 0.66]
+shape = "rect"
+type = "smd"
+paste = true
+cite = "DF40 cat. p. 10, Recommended PCB layout: corner metal-fitting land 0.35 +/- 0.02 wide, 0.3 / 0.65 +/- 0.02 from the last contact centre to its edges (centre 0.475); note 3"
+
+[[checks]]
+kind = "pitch"
+a = "1"
+b = "3"
+value = 0.4
+cite = "DF40 cat. p. 10, Recommended PCB layout: P = 0.4 +/- 0.02"
+
+[[checks]]
+kind = "dx"
+a = "1"
+b = "49"
+value = 9.6
+cite = "DF40 cat. p. 10, Recommended PCB layout: B +/- 0.02, table B = 9.6 for DF40C-50DP-0.4V(51)"
+
+[[checks]]
+kind = "dy"
+a = "1"
+b = "2"
+value = 2.71
+cite = "DF40 cat. p. 10, Recommended PCB layout: (3.37 + 2.05)/2 between row centres"
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [0.23, 0.66]
+cite = "DF40 cat. p. 10, Recommended PCB layout: 0.23 +/- 0.02 wide; (3.37 - 2.05)/2 = 0.66 long"
+
+[[checks]]
+kind = "pad_count"
+value = 50
+cite = "DF40 cat. p. 10, DF40C-50DP-0.4V(51): 50 contacts (corner metal-fitting lands are unnumbered)"

@@ -14,6 +14,8 @@ Written from PCBWay's published capabilities as recorded in [`pcbway-capabilitie
 
 The values are PCBWay's normal values. Tighter published limits are listed in each README as floors, for a product to apply in its own product rules, in a named area or net class. KiCad checks the solder mask in Board Setup, not in custom rules: each README gives the Board Setup values to set.
 
+A second flex fab's published figures are recorded in [`jlcpcb-capabilities.md`](jlcpcb-capabilities.md) (page fetched 2026-12-22); no rule set is written from them yet.
+
 ## Craft rules
 
 Fab-independent: the part of the [PCB craft standard](../docs/specs/pcb-craft-standard.md) that DRC can check, with the same folder layout and test board. Rule names carry the CRAFT ID and the quality level (RFC 0010).

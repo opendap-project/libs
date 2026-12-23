@@ -1,0 +1,145 @@
+# FH12-6S-0.5SH: Hirose FH12 FPC/FFC connector, 6 contacts, 0.5 mm pitch, bottom contact, flip-lock actuator, horizontal SMT,
+# 2.0 mm high. Ordered as FH12-6S-0.5SH(55) (HRS No. 586-0582-5 55); mpn kept without the packaging suffix.
+# Source: FH12 cat. = Hirose FH12 Series catalog, Jan. 1, 2021 stamp (the copy cached for FH12-20S-0.5SH, sha256
+#   24e27edd...a9cf): p. 4 "0.5mm Pitch Bottom Contact Type" (outline and table) and p. 10 "Recommended FPC/FFC dimensions
+#   and Land/Metal Mask dimensions", 0.5 mm pitch bottom contact type (land table). Read from 160 and 450 dpi renders.
+# Land pattern (p. 10, n = 6: A 2.5, B 8.1, C 4.5):
+#   Contact lands 0.3 +/- 0.03 wide (metal mask 0.25 +/- 0.03), 1.3 +/- 0.1 long, pitch 0.5 +/- 0.05, span A = 2.5 +/- 0.05.
+#   Fitting lands, one per end: outer edges B = 8.1 +/- 0.1 apart, inner edges C = 4.5 +/- 0.1 apart -> 1.8 wide, centre
+#     x = +/-(B + C)/4 = +/-3.15; 2.2 +/- 0.1 tall.
+#   Vertical chain: fitting 2.2, gap 1.5 +/- 0.1 between the fitting's lower edge and the contact land's upper edge,
+#     contact land 1.3 -> 5.0 overall. Origin at the centre of that chain: fittings y -2.5 ... -0.3 (centre -1.4),
+#     contact lands y 1.2 ... 2.5 (centre 1.85).
+#   Metal mask 0.15 mm thick (p. 10); not encoded (no per-row paste field).
+# Body (p. 4): housing B = 6.1, overall C = 7.1 with the fitting tabs, depth 4.6 (5.6 over the contact tails), height 2.0
+#   (note 5: standard type 2 mm). The body's position against the lands is not dimensioned on one view: centred on the land
+#   pattern, UNVERIFIED.
+# Numbering: contact 1 at the end carrying the polarizing mark (p. 4 top view, left); p. 10 marks "No. 1 contact" only for
+#   the vertical type: UNVERIFIED for the bottom contact type.
+# Orientation: as drawn on p. 10 (fittings above the contact lands); origin at the land-pattern centre.
+
+[part]
+mpn = "FH12-6S-0.5SH"
+manufacturer = "Hirose"
+library = "hirose"
+symbol = "FH12-6S-0.5SH"
+reference = "J"
+description = "FH12 FPC/FFC connector, 6 contacts, 0.5 mm pitch, bottom contact, flip-lock, horizontal SMT, 2.0 mm high"
+keywords = "connector FPC FFC FH12 0.5mm 6 bottom contact flip-lock Hirose"
+datasheet = "https://www.hirose.com/en/product/series/FH12"
+datasheet_rev = "FH12 catalog, Jan. 1, 2021 stamp (pp. 4, 10)"
+sheet_pins = "none: the catalog lists no per-contact table; contacts numbered 1-6 from the polarizing-mark end (UNVERIFIED), checked by pad_count"
+notes = [
+  "Orderable code FH12-6S-0.5SH(55) (HRS No. 586-0582-5 55, embossed tape); the design's BOM names the ordered code.",
+  "Contact 1 position UNVERIFIED for the bottom contact type: placed at -x, the polarizing-mark end of the p. 4 top view. Confirm against Hirose's drawing before release.",
+  "Body position against the lands UNVERIFIED (centred); size from p. 4 (B 6.1 x 4.6 x 2.0).",
+  "Mating FPC (p. 10, bottom contact type): t = 0.3 +/- 0.05 (p. 2), contacts 0.35 +/- 0.03 wide (FPC) at 0.5 +/- 0.05, A = 2.5 +/- 0.05, outline B = 3.5 +/- 0.07, exposed length 3.5 min, stiffener 0.188 mm min. Not part of this footprint.",
+  "Fitting lands are unnumbered (no net).",
+]
+
+[[pins]]
+number = "1"
+name = "Pin_1"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "2"
+name = "Pin_2"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "3"
+name = "Pin_3"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "4"
+name = "Pin_4"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "5"
+name = "Pin_5"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "6"
+name = "Pin_6"
+type = "passive"
+side = "left"
+gap = false
+
+[footprint]
+name = "Hirose_FH12-6S-0.5SH_1x06-1MP_P0.50mm_Horizontal"
+description = "Hirose FH12-6S-0.5SH FPC/FFC connector, 6 contacts, 0.5 mm pitch, bottom contact, horizontal (FH12 catalog pp. 4, 10)"
+tags = "connector Hirose FH12 FPC FFC 0.5mm 6 bottom contact horizontal"
+attr = "smd"
+courtyard_class = "connector"
+land_pattern = "manufacturer"
+land_pattern_cite = "FH12 cat. p. 10, Recommended Land / Metal Mask dimensions, 0.5 mm pitch bottom contact type (n = 6: A 2.5, B 8.1, C 4.5)"
+body = { x = 6.1, y = 4.6, z = 2.0, standoff = 0.0, cite = "FH12 cat. p. 4: B = 6.1 (n = 6), depth 4.6, height 2 (note 5); position UNVERIFIED" }
+body_offset = [0.0, 0.0]
+
+[[footprint.rows]]
+first = 1
+count = 6
+step = 1
+start = [-1.25, 1.85]
+pitch = [0.5, 0.0]
+size = [0.3, 1.3]
+shape = "rect"
+type = "smd"
+cite = "FH12 cat. p. 10, Recommended Land / Metal Mask dimensions, 0.5 mm pitch bottom contact type: 0.3 +/- 0.03 x 1.3 +/- 0.1, pitch 0.5 +/- 0.05, span A = 2.5"
+
+[[footprint.pads]]
+number = ""
+at = [-3.15, -1.4]
+size = [1.8, 2.2]
+shape = "rect"
+type = "smd"
+paste = true
+cite = "FH12 cat. p. 10, Recommended Land / Metal Mask dimensions, 0.5 mm pitch bottom contact type: fitting land (B - C)/2 = (8.1 - 4.5)/2 = 1.8 wide, 2.2 +/- 0.1 tall, centre x = (B + C)/4"
+
+[[footprint.pads]]
+number = ""
+at = [3.15, -1.4]
+size = [1.8, 2.2]
+shape = "rect"
+type = "smd"
+paste = true
+cite = "FH12 cat. p. 10, Recommended Land / Metal Mask dimensions, 0.5 mm pitch bottom contact type: fitting land (B - C)/2 = (8.1 - 4.5)/2 = 1.8 wide, 2.2 +/- 0.1 tall, centre x = (B + C)/4"
+
+[[checks]]
+kind = "pitch"
+a = "1"
+b = "2"
+value = 0.5
+cite = "FH12 cat. p. 10, Recommended Land / Metal Mask dimensions, 0.5 mm pitch bottom contact type: 0.5 +/- 0.05"
+
+[[checks]]
+kind = "dx"
+a = "1"
+b = "6"
+value = 2.5
+cite = "FH12 cat. p. 10, Recommended Land / Metal Mask dimensions, 0.5 mm pitch bottom contact type: A = 2.5 +/- 0.05 for 6 contacts"
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [0.3, 1.3]
+cite = "FH12 cat. p. 10, Recommended Land / Metal Mask dimensions, 0.5 mm pitch bottom contact type: 0.3 +/- 0.03 (land) x 1.3 +/- 0.1"
+
+[[checks]]
+kind = "pad_count"
+value = 6
+cite = "FH12 cat. p. 4: FH12-6S-0.5SH, 6 contacts (fitting lands unnumbered)"

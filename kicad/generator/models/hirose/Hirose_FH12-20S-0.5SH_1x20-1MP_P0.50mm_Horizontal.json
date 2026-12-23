@@ -1,0 +1,19 @@
+{
+  "boxes": [
+    {
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        13.1,
+        4.6,
+        2.0
+      ]
+    }
+  ],
+  "library": "hirose",
+  "name": "Hirose_FH12-20S-0.5SH_1x20-1MP_P0.50mm_Horizontal",
+  "source": "envelope from FH12 cat. p. 4: B = 13.1 (n = 20), depth 4.6, height 2 (note 5); position UNVERIFIED"
+}
