@@ -1,0 +1,53 @@
+# Prototype fab standard 2-layer FPC stack-up, 104 um as published (P14 stack-up D1), in odw stackup
+# format v2 (tools electronics/pcb/stackup/docs/stackup-method.md, section 8). Layers top to bottom as the page
+# lists them; an adhesive row of 0 um is left out. Copper: base_um is the page's copper, thickness_um the
+# finished copper where the page states it (the inner layers: base). The page's total counts base copper.
+# Dk: polyimide 3.3 [P14: 3.3 to 3.5, 3.3 without adhesive]; adhesive and bonding sheet ("pure gum") 3.5 and
+# the coverlay's mean (PI and adhesive by thickness) are assumptions: the page publishes no adhesive Dk
+# (UNVERIFIED). Stiffeners (PI 0.05-0.25 mm, FR-4 0.2-1.5 mm, steel 0.1-0.5 mm [P13]) and their bonding
+# tape (not published) are added by the project as stiffener layers in a [[region]].
+# Sources: P13, P14 in ../design-rules/pcbway-capabilities.md; P14 fetched 2026-12-22.
+version = 2
+name = "prototype fab FPC 2L 104 um (D1)"
+build = "2-layer FPC"
+material = "Prototype fab standard FPC stack-up D1, Stack-up for FPC page [P14], fetched 2026-12-22"
+
+[library]
+source = "P14"
+stackup = "D1"
+published_total_um = 104
+
+[[layer]]
+name = "Coverlay top"
+type = "coverlay"
+thickness_um = 27.5
+er = 3.41
+material = "PI 12.5 um + adhesive 15 um; Dk the mean of 3.3 and 3.5 (assumed)"
+
+[[layer]]
+name = "L1"
+type = "copper"
+thickness_um = 18
+base_um = 12
+material = "12 um base, 18 um finished"
+
+[[layer]]
+name = "PI 1"
+type = "dielectric"
+thickness_um = 25
+er = 3.3
+material = "polyimide"
+
+[[layer]]
+name = "L2"
+type = "copper"
+thickness_um = 18
+base_um = 12
+material = "12 um base, 18 um finished"
+
+[[layer]]
+name = "Coverlay bottom"
+type = "coverlay"
+thickness_um = 27.5
+er = 3.41
+material = "PI 12.5 um + adhesive 15 um; Dk the mean of 3.3 and 3.5 (assumed)"

@@ -8,7 +8,7 @@ KiCad 10 design rules for PCBWay's flexible PCB (FPC) process. For any OpenDAP f
 ## Process and stackup assumptions
 
 - PCBWay FPC, adhesiveless polyimide, ENIG, coverlay, 1–12 layers on the capability page (16 on the order form) [P5, P13].
-- Starting point: 2 layers for the faceplate cable (FH35C tail 0.2 mm with a PI stiffener) and 4 layers for the HAT flat cable (0.2–0.33 mm, air-gap stack-up as an option) [P14]. These layer counts are proposals.
+- Starting point: 2 layers for the faceplate cable (FH35C tail 0.2 mm with a PI stiffener) and 4 layers for the HAT flat cable (0.2–0.33 mm, air-gap stack-up as an option) [P14]. These layer counts are proposals. The standard stack-ups are `odw stackup` files in [`../../stackups/`](../../stackups/README.md).
 - Finished copper: outer 9–88 µm, inner 12, 18 or 35 µm [P13]. PCBWay publishes one track/space figure for every flex layer and copper, so every rule applies to all copper layers.
 - Coverlay is drawn on the solder-mask layers.
 
