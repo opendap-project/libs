@@ -20,7 +20,7 @@ notes = [
   "Pad order read from the p. 43 drawing: pins 1-6 down the left side, 7-12 along the bottom, 13-18 up the right side, 19-24 along the top (24 top left).",
   "Exposed pad 25: Table 5-1 (p. 4) gives no net for it; tying it to GND is the usual practice and is UNVERIFIED for this part. Visible passive pin.",
   "INT is open drain (Table 5-1): open_collector. Ports P00-P17 are push-pull I/O, input at power-on: bidirectional, on the right.",
-  "Pins P00-P07: sheet_name P0-P7 is how the kicad-lib sheet reader expands the sheet row '1–8 | P00–P07' (it drops the leading zero); the sheet and Table 5-1 name them P00-P07, as the symbol does.",
+  "Pins P00-P07: sheet_name P0-P7 is how the kicad/ sheet reader expands the sheet row '1–8 | P00–P07' (it drops the leading zero); the sheet and Table 5-1 name them P00-P07, as the symbol does.",
   "Body z = 0.8 mm is the maximum height (0.8 MAX, p. 42); x/y nominal (3.85-4.15 square).",
 ]
 

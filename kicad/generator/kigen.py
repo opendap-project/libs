@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate kicad-lib symbols, footprints and 3D envelope models from part data files.
+"""Generate the kicad/ library's symbols, footprints and 3D envelope models from part data files.
 
 Usage:
     kigen.py [--check] [--out DIR] [PART.toml ...]
@@ -15,7 +15,7 @@ writes:
 and, from generator/envelopes.toml, the envelope boxes of lands the library does not draw (KiCad
 stock footprints without a KiCad 10 model, project lands of OpenDAP boards).
 
-Conventions (kicad-lib docs/specs/pcb-craft-standard.md and the KiCad Library Conventions, KLC):
+Conventions (kicad/docs/specs/pcb-craft-standard.md and the KiCad Library Conventions, KLC):
 SMD anchor at the body centroid, THT anchor at pin 1 (CRAFT-15); silk 0.15 mm stroke (CRAFT-05),
 0.15 mm clear of pads and paste apertures (CRAFT-07), none on the mating face of an edge
 connector (`mating_side`) and none within 0.5 mm of it (CRAFT-08), reference 1.0 x 0.15 mm (CRAFT-02); filled pin-1 triangle without

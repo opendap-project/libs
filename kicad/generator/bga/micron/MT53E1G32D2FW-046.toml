@@ -1,7 +1,7 @@
 # MT53E1G32D2FW-046 LPDDR4X SDRAM, 200-ball TFBGA 10 x 14.5 mm (package code FW). Read by
 # generator/bga.py; checked by generator/test_bga.py. Every number cites its source. DS = Micron
 # z42n "LPDDR4X/LPDDR4 SDRAM" data sheet (MT53E1G16D1, MT53E1G32D2, ...), Rev. C 02/2023, 314 pages,
-# design revision :C (parts-lib manifest.toml, sha256 da659aad...cff17e39; distributor copy, not
+# design revision :C (parts/manifest.toml, sha256 da659aad...cff17e39; distributor copy, not
 # redistributable, fetched into the local cache). Page numbers are the printed ones; the PDF's
 # physical page is one lower from p. 4 on. The CXMT CXDB5CBAM-MA-B fits the same land
 # (CXMT = CXMT "4GB LPDDR4X SDRAM
@@ -55,7 +55,7 @@ first_y = -6.825
 # p. 10). 0.30 mm is 25 % under the Micron package pad, in line with the ~20 % reduction IPC-7351B
 # applies to collapsing balls (the IPC table was not retrieved: UNVERIFIED), and equal to the CXMT
 # ball. Neither maker publishes a PCB land pattern in these datasheets. 0.30 mm is above the prototype fab's
-# 0.25 mm BGA pad minimum (kicad-lib design-rules/pcbway-capabilities.md).
+# 0.25 mm BGA pad minimum (kicad/design-rules/pcbway-capabilities.md).
 [land]
 type = "NSMD"
 pad = 0.30

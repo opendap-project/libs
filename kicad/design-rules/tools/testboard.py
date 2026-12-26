@@ -1,4 +1,4 @@
-"""Build a DRC test board for a kicad-lib rule set.
+"""Build a DRC test board for a kicad/ rule set.
 
 Shared by every `design-rules/<set>/test/make_test_board.py`. It reads the
 rule set's `.kicad_dru`, takes each rule's value from it, and places one

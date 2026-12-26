@@ -558,7 +558,7 @@ date = "2024-09-12"
 sha256 = "58121365a7d044f178d71f8f6929277f63375dd0e188f2abeec4fb6cc9053cb9"
 # SJ2-3595X-SMT series datasheet (4 pages; covers SJ2-35954A/B/D-SMT), copy downloaded 2026-10-25.
 # The server stamps every download with a new PDF modification date, so a fresh download reports a
-# hash mismatch although the content is rev 1.05 (two downloads on 2026-10-25 and kicad-lib's copy
+# hash mismatch although the content is rev 1.05 (two downloads on 2026-10-25 and the kicad/ library's copy
 # of 2026-10-24 all differ); check the revision on p. 4 instead. Was sj2-3595xd-smt.pdf (HTTP 404).
 redistributable = false
 

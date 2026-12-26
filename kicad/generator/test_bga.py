@@ -18,7 +18,7 @@ against the other transcriptions of the same datasheet:
   the pad name's functions; Reference, Value, Footprint, Datasheet, Description, Manufacturer and
   MPN fields filled, the Footprint field naming a footprint that exists;
 - the land against the prototype fab's limits (BGA pad >= 0.25 mm, mask web >= 3 mil, copper gap >= 0.065 mm,
-  kicad-lib design-rules/pcbway-capabilities.md);
+  kicad/design-rules/pcbway-capabilities.md);
 - the pin list re-extracted from the datasheet PDF itself when it is in the local parts cache and
   pdfplumber (or pdftotext) is installed ([check] pdf with pdf_pages, pdf_ballout_page or
   pdf_table_page); skipped otherwise;

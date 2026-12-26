@@ -12,7 +12,7 @@ python3 generator/test_bga.py       # the second reading below
 python3 generator/bga.py --check    # exits 1 if a generated file is stale
 ```
 
-Python 3.11 or later (`tomllib`). Optional: `pdfplumber` and the datasheets in the local parts cache (`~/.cache/opendap/parts/`, parts-lib `manifest.toml`) for the PDF re-extraction; KiCad 10 for the load check.
+Python 3.11 or later (`tomllib`). Optional: `pdfplumber` and the datasheets in the local parts cache (`~/.cache/opendap/parts/`, parts/manifest.toml) for the PDF re-extraction; KiCad 10 for the load check.
 
 ## Files per part
 

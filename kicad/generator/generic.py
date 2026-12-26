@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate kicad-lib's generic symbols: parts that are not one orderable MPN, drawn to the craft
+"""Generate the kicad/ library's generic symbols: parts that are not one orderable MPN, drawn to the craft
 standard where KiCad's stock symbol fails it.
 
 Usage:

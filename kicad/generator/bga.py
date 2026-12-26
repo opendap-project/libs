@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate kicad-lib's BGA parts (symbol, footprint, 3D model data) from transcribed datasheet data.
+"""Generate the kicad/ library's BGA parts (symbol, footprint, 3D model data) from transcribed datasheet data.
 
 Usage:
     python3 generator/bga.py [--check] [PART.toml ...]      (Python 3.11 or later)
@@ -13,7 +13,7 @@ part under generator/bga/ is built. The script writes:
     footprints/<key>.pretty/<footprint>.kicad_mod
     generator/bga/<key>/<footprint>.model.json      body and balls for generator/bga_model.py (STEP)
 
-Conventions, shared with generator/kigen.py: the KiCad Library Conventions (KLC) and kicad-lib's
+Conventions, shared with generator/kigen.py: the KiCad Library Conventions (KLC) and the kicad/ library's
 PCB craft standard. Anchor at the body centre and ball A1 top left (CRAFT-15); silk 0.15 mm
 (CRAFT-05) and clear of pads; filled pin-1 triangle outside the body (CRAFT-13); fab outline
 0.10 mm with a pin-1 chamfer and ${REFERENCE} (KLC F5.2); courtyard 0.05 mm, 1.0 mm from the body

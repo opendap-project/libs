@@ -190,7 +190,7 @@ Title block, field by field. Per-sheet values live in each sheet's title block (
 
 ### 9.3 Symbols
 
-kicad-lib's symbols, and any project symbol, follow KLC; where OpenDAP differs, the rule says so.
+The kicad/ library's symbols, and any project symbol, follow KLC; where OpenDAP differs, the rule says so.
 
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
@@ -319,7 +319,7 @@ Rules checked partly by a tool and partly by review are listed under the tool.
 
 - **CRAFT-70:** the production mask, silk and finish: the maintainers' decision.
 - **CRAFT-23:** whether to seek OSHWA certification.
-- **The OpenDAP mark as a footprint:** kicad-lib has no `OpenDAP_Mark` footprint yet; it is to be generated from the brand's flat SVGs (blackbird-ui `brand/`), with the print minimum sizes, which the brand marks **UNVERIFIED** until a first print run.
+- **The OpenDAP mark as a footprint:** kicad/ has no `OpenDAP_Mark` footprint yet; it is to be generated from the brand's flat SVGs (blackbird-ui `brand/`), with the print minimum sizes, which the brand marks **UNVERIFIED** until a first print run.
 - **Underfill** under the BGAs: a reliability decision after drop testing.
 - **Pick-and-place convention per fab** (CRAFT-15): the prototype fab's convention is not published on its capability pages (**UNVERIFIED**).
 - **Title-block typeface** (CRAFT-102): **decided (maintainers, 2026-10-24):** KiCad's stroke font now; IBM Plex Sans at Q4, once KiCad documents that fonts embedded in a schematic serve its drawing sheet.

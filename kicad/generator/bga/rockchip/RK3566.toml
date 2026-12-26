@@ -1,5 +1,5 @@
 # RK3566 application processor, FCCSP565L. Read by generator/bga.py; checked by generator/test_bga.py.
-# Every number cites its source. DS = Rockchip RK3566 Datasheet Rev 1.1, 2021-03-05 (parts-lib
+# Every number cites its source. DS = Rockchip RK3566 Datasheet Rev 1.1, 2021-03-05 (parts/
 # manifest.toml, sha256 1bc4aa39...7451280; not redistributable, fetched into the local cache).
 
 [part]

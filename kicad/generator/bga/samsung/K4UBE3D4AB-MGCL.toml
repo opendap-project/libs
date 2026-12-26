@@ -1,6 +1,6 @@
 # K4UBE3D4AB-MGCL LPDDR4X SDRAM, 200FBGA 10 x 15 mm. Read by generator/bga.py; checked by
 # generator/test_bga.py. Every number cites its source. DS = Samsung K4UBE3D4AB-MGCL datasheet,
-# Rev. 1.0, Aug. 2021, 108 pages (parts-lib manifest.toml, sha256 7bb0223d...25641e1d2dccd2df;
+# Rev. 1.0, Aug. 2021, 108 pages (parts/manifest.toml, sha256 7bb0223d...25641e1d2dccd2df;
 # distributor copy from LCSC, not redistributable, fetched into the local cache). Samsung's
 # product page lists the part as discontinued (read 2026-10-24).
 
@@ -44,7 +44,7 @@ first_y = -6.825
 
 # Land: NSMD copper 0.25 mm, mask opening 0.35 mm (0.05 mm per side, the prototype fab's normal expansion;
 # web 0.30 mm at the 0.65 mm pitch). IPC-7351B's ~20 % reduction of the 0.30 mm ball gives
-# 0.24 mm, under the prototype fab's 0.25 mm BGA pad (kicad-lib design-rules/pcbway-capabilities.md), so
+# 0.24 mm, under the prototype fab's 0.25 mm BGA pad (kicad/design-rules/pcbway-capabilities.md), so
 # the pad is set at that minimum. The IPC-7351B table itself was not retrieved: UNVERIFIED.
 [land]
 type = "NSMD"
