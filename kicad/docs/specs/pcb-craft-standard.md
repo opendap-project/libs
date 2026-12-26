@@ -6,7 +6,7 @@ The craft standard for OpenDAP boards: layout (§3–§8) and, since 2026-10-24,
 - **Date:** 2026-10-25
 - **Applies to:** every OpenDAP board: main boards, faceplates, HATs and their reference designs, and any later device.
 - **Levels:** each rule carries the lowest quality level at which it is mandatory ([RFC 0010](https://github.com/opendap-project/rfcs/blob/main/text/0010-quality-levels.md)): Q0 bench-safe, Q1 prototype, Q2 pre-compliance, Q3 compliant product, Q4 reference. A build passes every rule at or below its target level; the rest is debt, listed, never dropped.
-- **Enforcement:** **DRC**, the rule set [`design-rules/opendap-craft/`](../../design-rules/opendap-craft/); **CHK**, `odapkit craft check` in [tools/electronics](https://github.com/opendap-project/tools/tree/main/electronics) (`tools/pcb-craft-check.py` for boards, `tools/sch-craft-check.py` for schematics and symbol libraries); **ERC**, the project's KiCad ERC with the severities of CRAFT-158, folded into the same report; **Review**, the design review, by a person, against this document.
+- **Enforcement:** **DRC**, the rule set [`design-rules/opendap-craft/`](../../design-rules/opendap-craft/); **CHK**, `odw craft check` in [tools/electronics](https://github.com/opendap-project/tools/tree/main/electronics) (`tools/pcb-craft-check.py` for boards, `tools/sch-craft-check.py` for schematics and symbol libraries); **ERC**, the project's KiCad ERC with the severities of CRAFT-158, folded into the same report; **Review**, the design review, by a person, against this document.
 
 ## Contents
 
@@ -35,12 +35,12 @@ Andy Hertzfeld records Steve Jobs, in July 1981, rejecting a Macintosh board lay
 
 ## 2. How the standard is applied
 
-- **Composition.** A board's `<project>.kicad_dru` is composed by `odapkit dru compose` from its `<project>.dru.toml` manifest, in this order: the fab rule set (for example [`pcbway-hdi`](../../design-rules/pcbway-hdi/)), then [`opendap-craft`](../../design-rules/opendap-craft/), then the product's own rules. The craft rules use only constraints the fab sets do not (assertions, `silk_clearance`, `track_angle`, `track_segment_length`), so they never relax a fab limit; KiCad applies every matching assertion, so product rules cannot relax them either.
+- **Composition.** A board's `<project>.kicad_dru` is composed by `odw dru compose` from its `<project>.dru.toml` manifest, in this order: the fab rule set (for example [`pcbway-hdi`](../../design-rules/pcbway-hdi/)), then [`opendap-craft`](../../design-rules/opendap-craft/), then the product's own rules. The craft rules use only constraints the fab sets do not (assertions, `silk_clearance`, `track_angle`, `track_segment_length`), so they never relax a fab limit; KiCad applies every matching assertion, so product rules cannot relax them either.
 - **Exemptions** are built into the rules and are the only ones:
   - impedance-controlled net classes, named `<name>_<ohms>D` (differential, for example `USB3_90D`) or `<name>_<ohms>SE` (single-ended), take their widths and geometry from the stackup: exempt from CRAFT-40, CRAFT-42 and CRAFT-43;
   - rule areas named `CRAFT-EXEMPT*` or containing `ESCAPE` (a BGA escape, where the fab floors apply) exempt the copper inside them from CRAFT-40, CRAFT-41, CRAFT-43 and CRAFT-47;
   - a footprint field `Craft_Exempt` = `"CRAFT-30 CRAFT-31: <reason>"` exempts that footprint from the CHK rules it names; the report lists every exemption with its reason. Use it for parts placed from a mechanical datum (connectors, buttons, mounting holes).
-- **The check.** `odapkit craft check <board>.kicad_pcb` runs the CHK rules, runs the board's DRC and folds every rule tagged `[Qn]` into the same report, groups results by level, and prints the level the board reaches. A `<project>.craft.toml` next to the board names its target level and its mirrored blocks (CRAFT-34).
+- **The check.** `odw craft check <board>.kicad_pcb` runs the CHK rules, runs the board's DRC and folds every rule tagged `[Qn]` into the same report, groups results by level, and prints the level the board reaches. A `<project>.craft.toml` next to the board names its target level and its mirrored blocks (CRAFT-34).
 - **Ratchet.** A level reached is kept (RFC 0010). A change that makes a passing rule fail is a regression, whatever the rule's level.
 
 ## 3. Silkscreen and footprints
@@ -235,8 +235,8 @@ The kicad/ library's symbols, and any project symbol, follow KLC; where OpenDAP 
 | CRAFT-144 | Q3 | A second source, where one exists, in `Manufacturer_2` and `MPN_2` together. | — | Sourcing resilience (workspace parts rule); GSG `Substitution`, Glasgow `MPN_Alt` | [BENCH] | CHK (pairs); Review |
 | CRAFT-145 | Q1 | Block equals the block of the sheet the part sits on. | — | RFC 0011: the variant tool resolves parts by block | RFC 0011 | CHK |
 | CRAFT-146 | Q3 | Constraints holds only constraint IDs, space-separated. | — | The layout check finds the parts a constraint binds | Board PCB design constraints | CHK |
-| CRAFT-147 | Q1 | Variants are data (RFC 0011 rule 7): the base design fits every part (the full variant); DNP in the base design only on the unused footprint of an alternate pair, which carries `Alternate`. Other variants are KiCad 10 design variants written by `odapkit variant sync` from the variant files, never edited by hand. | — | KiCad 10 stores per-variant DNP and field overrides per instance [K10]; hand edits would drift from the variant files | RFC 0011; [KICAD-SCH] | CHK |
-| CRAFT-148 | Q3 | Simulation fields reference models inside the project (`${KIPRJMOD}`), never an absolute path; parts without a model on a simulated sheet are excluded from simulation. | — | `odapkit sim` runs anywhere | — | CHK |
+| CRAFT-147 | Q1 | Variants are data (RFC 0011 rule 7): the base design fits every part (the full variant); DNP in the base design only on the unused footprint of an alternate pair, which carries `Alternate`. Other variants are KiCad 10 design variants written by `odw variant sync` from the variant files, never edited by hand. | — | KiCad 10 stores per-variant DNP and field overrides per instance [K10]; hand edits would drift from the variant files | RFC 0011; [KICAD-SCH] | CHK |
+| CRAFT-148 | Q3 | Simulation fields reference models inside the project (`${KIPRJMOD}`), never an absolute path; parts without a model on a simulated sheet are excluded from simulation. | — | `odw sim` runs anywhere | — | CHK |
 
 ### 9.5 Nets, labels and connections
 
@@ -279,7 +279,7 @@ The kicad/ library's symbols, and any project symbol, follow KLC; where OpenDAP 
 
 ### 9.8 How the schematic check runs
 
-`odapkit craft check <project>.kicad_sch` (the root sheet) reads the hierarchy's S-expressions and the `.kicad_pro`, runs the CHK rules of §9, checks every embedded library symbol against §9.3, runs the project's ERC (kicad-cli) and the netlist, and reports by level as for boards: ERC violations of a type tied to a CRAFT rule count against that rule; other ERC errors count at Q0. `odapkit craft check <library>.kicad_sym` runs the symbol rules on a library. Configuration in `<project>.craft.toml`, `[schematic]` table: the power tree's rail names, the path of `netclasses.toml`, and each block's interface. KiCad 10 has no schematic Python API outside the GUI [K10], so the check parses the files itself.
+`odw craft check <project>.kicad_sch` (the root sheet) reads the hierarchy's S-expressions and the `.kicad_pro`, runs the CHK rules of §9, checks every embedded library symbol against §9.3, runs the project's ERC (kicad-cli) and the netlist, and reports by level as for boards: ERC violations of a type tied to a CRAFT rule count against that rule; other ERC errors count at Q0. `odw craft check <library>.kicad_sym` runs the symbol rules on a library. Configuration in `<project>.craft.toml`, `[schematic]` table: the power tree's rail names, the path of `netclasses.toml`, and each block's interface. KiCad 10 has no schematic Python API outside the GUI [K10], so the check parses the files itself.
 
 ## 10. Decisions taken
 
@@ -291,7 +291,7 @@ The kicad/ library's symbols, and any project symbol, follow KLC; where OpenDAP 
 
 Boards:
 
-| Level | DRC (`opendap-craft.kicad_dru`) | CHK (`odapkit craft check`) | Review |
+| Level | DRC (`opendap-craft.kicad_dru`) | CHK (`odw craft check`) | Review |
 |---|---|---|---|
 | Q1 | CRAFT-04, CRAFT-06 (Board Setup) | CRAFT-13, -14, -20, -23 | CRAFT-15, -25, -39 |
 | Q2 | CRAFT-01, -02, -03, -05, -07, -09, -40, -43, -45 | CRAFT-08, -10, -11, -21, -24, -30, -31, -34, -49, -60, -61, -62, -71 | CRAFT-35, -38, -63, -72 |
@@ -300,14 +300,14 @@ Boards:
 
 Flex circuits (§14):
 
-| Level | DRC (`opendap-craft.kicad_dru`) | CHK (`odapkit craft check`) | Review |
+| Level | DRC (`opendap-craft.kicad_dru`) | CHK (`odw craft check`) | Review |
 |---|---|---|---|
 | Q1 | CRAFT-205 (inside the zone) | CRAFT-200, -201, -202, -203, -204, -205, -206, -208, -212 | CRAFT-209 |
 | Q2 | — | CRAFT-207, -211 | CRAFT-210, -213 |
 
 Schematics and symbols (§9):
 
-| Level | ERC (project severities) | CHK (`odapkit craft check`) | Review |
+| Level | ERC (project severities) | CHK (`odw craft check`) | Review |
 |---|---|---|---|
 | Q1 | CRAFT-152; also -84, -85, -101, -112, -155 | CRAFT-80, -82, -84, -85, -100, -112, -122, -124, -125, -130, -140, -145, -147, -150, -158 | CRAFT-120 |
 | Q2 | CRAFT-86, -153 | CRAFT-81, -86, -101, -102, -103, -110, -113, -115, -121, -123, -126, -128, -129, -133, -141, -143, -151, -153, -154, -155, -173, -176 | CRAFT-83, -132, -142, -156, -170, -171, -174, -175 |

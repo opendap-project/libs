@@ -4,11 +4,11 @@ KiCad 10 design rules for the part of the [OpenDAP PCB craft standard](../../doc
 
 - Rules: [`opendap-craft.kicad_dru`](opendap-craft.kicad_dru), 16 rules for 13 CRAFT IDs.
 - Test board: [`test/`](test/), one failing and one passing object per rule, and two rows of exempt objects that must raise nothing.
-- The rest of the standard: `odapkit craft check` ([tools/electronics](https://github.com/opendap-project/tools/tree/main/electronics)) and review.
+- The rest of the standard: `odw craft check` ([tools/electronics](https://github.com/opendap-project/tools/tree/main/electronics)) and review.
 
 ## Levels
 
-Each rule name carries its CRAFT ID and its quality level ([RFC 0010](https://github.com/opendap-project/rfcs/blob/main/text/0010-quality-levels.md)): `OpenDAP CRAFT-40 [Q2]: …`. Q0–Q1 rules report as errors, Q2–Q4 rules as warnings (`(severity warning)`); `check_drc.py` verifies the severity against the tag. `odapkit craft check` folds these violations into its report by level.
+Each rule name carries its CRAFT ID and its quality level ([RFC 0010](https://github.com/opendap-project/rfcs/blob/main/text/0010-quality-levels.md)): `OpenDAP CRAFT-40 [Q2]: …`. Q0–Q1 rules report as errors, Q2–Q4 rules as warnings (`(severity warning)`); `check_drc.py` verifies the severity against the tag. `odw craft check` folds these violations into its report by level.
 
 ## Rules
 
@@ -52,14 +52,14 @@ Each property and constraint was tested with kicad-cli 10.0.7 before use, on a f
 | An assertion on a property KiCad does not know (`Text_Height`, `Text_Width`) fails on every object, with no error. | Every assertion here has a failing and a passing test object. |
 | `track_angle` takes bare degrees, `(min 135)`; `(min 135deg)` makes KiCad drop the whole rules file without an error. It measures the angle between connected segments and reports each corner once per segment. | CRAFT-41 expects two violations per corner. |
 | `silk_clearance` measures silk to a via's hole, not its land; silk to pads is measured to the copper and reported as `silk_over_copper`. | CRAFT-07 for vias uses 0.30 mm to the hole. |
-| `silk_clearance` against Edge.Cuts skips silk lines and gave 0.8 to 3.0 mm for the same text-to-cutout geometry. | CRAFT-08 is checked by `odapkit craft check`. |
+| `silk_clearance` against Edge.Cuts skips silk lines and gave 0.8 to 3.0 mm for the same text-to-cutout geometry. | CRAFT-08 is checked by `odw craft check`. |
 | Silk text is measured through a polygon approximation: the same text-to-line gap read up to about 0.08 mm apart at two positions. | CRAFT-09's test objects sit 0.10 mm inside and 0.25 mm outside the limit, not 0.01 mm. |
-| Arcs report `Type == 'Track'` and expose no arc-only property. | CRAFT-42 (arcs only on impedance classes) is checked by `odapkit craft check`. |
-| `connection_width` reported nothing for a filled zone with a 1 mm neck against a 2 mm minimum, with and without `--refill-zones`. | Copper slivers are controlled by the zone's minimum width (CRAFT-50, `odapkit craft check`). |
+| Arcs report `Type == 'Track'` and expose no arc-only property. | CRAFT-42 (arcs only on impedance classes) is checked by `odw craft check`. |
+| `connection_width` reported nothing for a filled zone with a 1 mm neck against a 2 mm minimum, with and without `--refill-zones`. | Copper slivers are controlled by the zone's minimum width (CRAFT-50, `odw craft check`). |
 | Net-class and rule-area names accept `*` and `?` wildcards (`A.NetClass == '*_??D'`, `A.intersectsArea('*ESCAPE*')`). | The exemptions use them. |
 | Every matching assertion is applied: a later rule cannot relax an earlier assertion. | Exemptions are built into the craft rules' conditions. |
 | `disallow footprint` with `A.intersectsArea(...)` fires when only the footprint's courtyard reaches into the area. | CRAFT-205 catches a part whose body overhangs a bend zone. |
-| Custom rules raise nothing for graphics on user layers: an assertion that always fails, on a stiffener shape on User.11, reported nothing, by its canonical or its user name. | Stiffeners in a bend zone, the 1.0 mm margin around it and width changes stay in `odapkit craft check` (CRAFT-205). |
+| Custom rules raise nothing for graphics on user layers: an assertion that always fails, on a stiffener shape on User.11, reported nothing, by its canonical or its user name. | Stiffeners in a bend zone, the 1.0 mm margin around it and width changes stay in `odw craft check` (CRAFT-205). |
 
 ## Test board
 

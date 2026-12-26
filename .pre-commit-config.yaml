@@ -45,14 +45,14 @@ repos:
         pass_filenames: false
         files: ^kicad/generator/(lands/|lands\.py|kigen\.py|test_lands\.py)
       - id: requirements-current-freecad
-        name: freecad requirements README rendered (odapkit req render --check)
-        entry: odapkit req render freecad/docs/requirements/requirements.toml --check
+        name: freecad requirements README rendered (odw req render --check)
+        entry: odw req render freecad/docs/requirements/requirements.toml --check
         language: system
         pass_filenames: false
         files: ^freecad/docs/requirements/
       - id: requirements-current-blender
-        name: blender requirements README rendered (odapkit req render --check)
-        entry: odapkit req render blender/docs/requirements/requirements.toml --check
+        name: blender requirements README rendered (odw req render --check)
+        entry: odw req render blender/docs/requirements/requirements.toml --check
         language: system
         pass_filenames: false
         files: ^blender/docs/requirements/

@@ -4,10 +4,10 @@
 # Standard: docs/specs/pcb-craft-standard.md (CRAFT-xx IDs). Every rule name
 # carries its CRAFT ID and its quality level (RFC 0010): Q0-Q1 rules are
 # errors, Q2-Q4 rules are warnings. The rest of the standard is checked by
-# `odapkit craft check` (toolkit-hardware) or by review.
+# `odw craft check` (toolkit-hardware) or by review.
 #
 # Composition: these rules sit after a fab rule set and before the product
-# rules in a board's <project>.dru.toml (odapkit dru compose). They only use
+# rules in a board's <project>.dru.toml (odw dru compose). They only use
 # constraints the fab sets do not use (assertion, silk_clearance, track_angle,
 # track_segment_length), so they never relax a fab limit. KiCad applies every
 # matching assertion, so a product rule cannot relax them either: the
@@ -26,7 +26,7 @@
 # every object instead of reporting an error. track_angle takes bare degrees:
 # "135deg" makes KiCad drop the whole rules file without an error.
 #
-# Use: compose it with odapkit dru, or copy it next to the KiCad project as
+# Use: compose it with odw dru, or copy it next to the KiCad project as
 # <project>.kicad_dru.
 
 
@@ -97,7 +97,7 @@
 # CRAFT-08 (silk 0.5 mm from the board edge) is not here: in kicad-cli
 # 10.0.7, silk_clearance against Edge.Cuts skips silk lines and reports
 # inconsistent distances for text (0.8 to 3.0 mm for the same text-to-cutout
-# geometry). odapkit craft check measures it instead.
+# geometry). odw craft check measures it instead.
 
 # CRAFT-09: silk text keeps 0.15 mm from any other silk, so every character
 # stands alone. KiCad measures text through a polygon approximation: expect
@@ -116,7 +116,7 @@
 # BAT_SENSE are not taken for impedance classes.
 
 # CRAFT-40: every straight segment at a multiple of 45 degrees (0.001 mm
-# tolerance on the coordinates). Arcs are checked by odapkit craft check
+# tolerance on the coordinates). Arcs are checked by odw craft check
 # (CRAFT-42): KiCad DRC gives arcs no property of their own.
 (rule "OpenDAP CRAFT-40 [Q2]: Track segments at multiples of 45 degrees"
 	(severity warning)
