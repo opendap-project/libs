@@ -38,6 +38,7 @@ import tempfile
 import tomllib
 
 import custom_pads
+import lands
 import symlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -195,7 +196,7 @@ def frame(part):
     body = (cx - b["x"] / 2, cy - b["y"] / 2, cx + b["x"] / 2, cy + b["y"] / 2)
     outline = [[x + dx, y + dy] for x, y in fp.get("fab_outline", [])]
     boxes = []
-    for m in fp.get("model", []):
+    for m in (fp["model"] if isinstance(fp.get("model"), list) else []):
         boxes.append({"size": m["size"], "at": [m["at"][0] + dx, m["at"][1] + dy, m["at"][2]]})
     if not boxes:
         boxes = [{"size": [b["x"], b["y"], b["z"] - b.get("standoff", 0.0)],
@@ -297,7 +298,7 @@ def pin1_number(part):
     if fp.get("pin1"):
         return fp["pin1"]
     nums = [str(p["number"]) for p in part["pins"]]
-    return "1" if "1" in nums else nums[0]
+    return "1" if "1" in nums or not nums else nums[0]
 
 
 def pin1_triangle(pads, body, first="1", crt=None):
@@ -439,6 +440,8 @@ def footprint(part):
            grid_out(allb[2] + crt_clr), grid_out(allb[3] + crt_clr))
     base = crt
     tri = pin1_triangle(pads, body, pin1_number(part), crt) if not mark else triangle(mark["at"], mark["direction"])
+    if fp.get("polarised") is False:  # a land of a non-polarised part (lands.py): no pin-1 mark (CRAFT-13)
+        tri = None
     if tri:  # the courtyard covers the pin-1 mark too, so a neighbour's silk never meets it (CRAFT-13)
         crt = cover(crt, tri_box(tri))
 
@@ -475,8 +478,8 @@ def footprint(part):
     corners = [(sb[0], sb[1]), (sb[2], sb[1]), (sb[2], sb[3]), (sb[0], sb[3])]
     # paste-only apertures keep silk away too: KiCad measures silk clearance to every pad
     keep = [pad_box(p, SILK_PAD_CLR + SILK_W / 2) for p in pads]
-    for i in range(4):
-        if mating and i == SIDES[mating]:
+    for i in range(4 if fp.get("silk_outline", True) else 0):  # silk_outline = false: a land meant to stand
+        if mating and i == SIDES[mating]:                        # against a board edge (lands.py)
             continue
         for a, b in clip_segment(corners[i], corners[(i + 1) % 4], keep):
             n.append(line(a, b, "F.SilkS", SILK_W))
@@ -503,8 +506,9 @@ def footprint(part):
     for p in sorted(pads, key=key):
         n.append(pad_node(p))
     n.append(S("embedded_fonts", Sym("no")))
-    n.append(S("model", MODEL_PATH % (lib, fp["name"]), S("offset", S("xyz", 0, 0, 0)),
-               S("scale", S("xyz", 1, 1, 1)), S("rotate", S("xyz", 0, 0, 0))))
+    if fp.get("model", True):  # a land may use an envelopes.toml model (`envelope`) or have none (lands.py)
+        n.append(S("model", MODEL_PATH % (lib, fp.get("envelope", fp["name"])), S("offset", S("xyz", 0, 0, 0)),
+                   S("scale", S("xyz", 1, 1, 1)), S("rotate", S("xyz", 0, 0, 0))))
     model = {"name": fp["name"], "library": lib, "boxes": boxes,
              "source": "envelope from %s" % fp["body"].get("cite", "")}
     return dump(n) + "\n", model
@@ -702,6 +706,7 @@ def build(out, parts, envelopes=None):
                 json.dump(model, fh, indent=2, sort_keys=True)
                 fh.write("\n")
             written.append(path)
+    written += lands.build(out, footprint)
     return written
 
 

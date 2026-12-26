@@ -1,0 +1,48 @@
+# R_Vishay_WSL2010_7m-500m: Vishay WSL2010, 0.007 to 0.5 Ohm metal-strip resistor; land per doc 30100 (Rev. 23-Nov-2023) p. 2: a 1.4, b 3.05, l 3.3 mm
+# Sources: Vishay WSL, doc 30100 (Rev. 23-Nov-2023) p. 2 (Solder pad dimensions; Typical sensing traces)
+
+[land]
+datasheet = "https://www.vishay.com/docs/30100/wsl.pdf"
+polarised = false
+notes = ["WSL2010, 0.007 to 0.5 Ohm: a = 1.4 (pad length along the part), b = 3.05 (pad width), l = 3.3 mm (gap between the pads); body L 5.08 x W 2.54 mm (p. 2).", "The sense traces leave each pad's inner edge (p. 2, Typical sensing traces). Non-polarised: no pin-1 mark."]
+
+[footprint]
+name = "R_Vishay_WSL2010_7m-500m"
+description = "Vishay WSL2010, 0.007 to 0.5 Ohm metal-strip resistor; land per doc 30100 (Rev. 23-Nov-2023) p. 2: a 1.4, b 3.05, l 3.3 mm"
+tags = "resistor shunt current sense Vishay WSL"
+attr = "smd"
+courtyard_class = "default"
+land_pattern = "manufacturer"
+land_pattern_cite = "Vishay WSL, doc 30100 (Rev. 23-Nov-2023) p. 2 (Solder pad dimensions; Typical sensing traces)"
+body = { x = 5.08, y = 2.54, z = 0.889, standoff = 0.0, cite = "Vishay WSL, doc 30100 (Rev. 23-Nov-2023) p. 2 (Solder pad dimensions; Typical sensing traces)" }
+envelope = "R_Vishay_WSL2010"
+
+[[footprint.pads]]
+number = "1"
+at = [-2.35, 0.0]
+size = [1.4, 3.05]
+shape = "rect"
+type = "smd"
+
+[[footprint.pads]]
+number = "2"
+at = [2.35, 0.0]
+size = [1.4, 3.05]
+shape = "rect"
+type = "smd"
+
+[[checks]]
+kind = "pad_count"
+value = 2
+
+[[checks]]
+kind = "dx"
+a = "1"
+b = "2"
+value = 4.7
+# l 3.3 + a 1.4 = 4.7 mm between pad centres
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [1.4, 3.05]

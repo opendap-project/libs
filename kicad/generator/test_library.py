@@ -561,6 +561,9 @@ class Footprints(unittest.TestCase):
                     # one land (a spring contact, a test pad): nothing to tell apart, so no mark (CRAFT-13
                     # covers polarised parts) and no courtyard grown for one
                     self.assertFalse(marks, "a one-land part carries a pin-1 mark")
+                elif part["footprint"].get("polarised") is False:
+                    # a land of a non-polarised part (lands.py: an inductor, a shunt, a switch): no mark
+                    self.assertFalse(marks, "a non-polarised land carries a pin-1 mark")
                 elif any(p["number"] == first for p in lands):
                     self.assertTrue(marks, "no pin-1 mark")
                     pts = [(float(x[1]), float(x[2])) for x in find(one(marks[0], "pts"), "xy")]

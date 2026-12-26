@@ -1,0 +1,48 @@
+# L_Murata_DFE201610E: Murata DFE201610E power inductor, 2.0 x 1.6 mm; land per J(E)TE243A-0001 p. 5
+# Sources: Murata J(E)TE243A-0001 p. 5 (Recommended PCB pattern)
+
+[land]
+datasheet = "https://www.murata.com/en-us/products/productdetail?partno=DFE201610E-2R2M%3DP2"
+polarised = false
+notes = ["Two pads 0.8 x 1.8 mm, 0.8 mm apart, 2.4 mm overall (p. 5); body 2.0 x 1.6 mm, height code E = 1.0 mm max.", "Non-polarised: no pin-1 mark."]
+
+[footprint]
+name = "L_Murata_DFE201610E"
+description = "Murata DFE201610E power inductor, 2.0 x 1.6 mm; land per J(E)TE243A-0001 p. 5"
+tags = "inductor Murata DFE201610E"
+attr = "smd"
+courtyard_class = "default"
+land_pattern = "manufacturer"
+land_pattern_cite = "Murata J(E)TE243A-0001 p. 5 (Recommended PCB pattern)"
+body = { x = 2.0, y = 1.6, z = 1.0, standoff = 0.0, cite = "Murata J(E)TE243A-0001 p. 5 (Recommended PCB pattern)" }
+envelope = "L_Murata_DFE201610E"
+
+[[footprint.pads]]
+number = "1"
+at = [-0.8, 0.0]
+size = [0.8, 1.8]
+shape = "rect"
+type = "smd"
+
+[[footprint.pads]]
+number = "2"
+at = [0.8, 0.0]
+size = [0.8, 1.8]
+shape = "rect"
+type = "smd"
+
+[[checks]]
+kind = "pad_count"
+value = 2
+
+[[checks]]
+kind = "dx"
+a = "1"
+b = "2"
+value = 1.6
+# 0.8 mm gap + 0.8 mm pad = 1.6 mm between pad centres
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [0.8, 1.8]

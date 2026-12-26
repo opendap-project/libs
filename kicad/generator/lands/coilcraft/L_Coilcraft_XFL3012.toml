@@ -1,0 +1,48 @@
+# L_Coilcraft_XFL3012: Coilcraft XFL3012 shielded power inductor, 3.0 x 3.0 x 1.3 mm max; land per Document 747-1 (03/10/26); pad 1 = start lead (dot)
+# Sources: Coilcraft XFL3012, Document 747-1 (revised 03/10/26), Recommended Land Pattern and dimensions
+
+[land]
+datasheet = "https://www.coilcraft.com/getmedia/f76a3c9b-4fff-4397-8028-ef8e043eb200/xfl3012.pdf"
+polarised = true
+notes = ["Two pads 1.0 x 2.90 mm with 2.03 mm between them, 4.03 mm overall; body 3.0 x 3.0 mm, 1.3 mm max (same page).", "Polarised: pad 1 is the start lead (the dot; 'Connect high dv/dt here for lowest EMI'), marked by the pin-1 triangle."]
+
+[footprint]
+name = "L_Coilcraft_XFL3012"
+description = "Coilcraft XFL3012 shielded power inductor, 3.0 x 3.0 x 1.3 mm max; land per Document 747-1 (03/10/26); pad 1 = start lead (dot)"
+tags = "inductor Coilcraft XFL3012"
+attr = "smd"
+courtyard_class = "default"
+land_pattern = "manufacturer"
+land_pattern_cite = "Coilcraft XFL3012, Document 747-1 (revised 03/10/26), Recommended Land Pattern and dimensions"
+body = { x = 3.0, y = 3.0, z = 1.3, standoff = 0.0, cite = "Coilcraft XFL3012, Document 747-1 (revised 03/10/26), Recommended Land Pattern and dimensions" }
+envelope = "L_Coilcraft_XFL3012"
+
+[[footprint.pads]]
+number = "1"
+at = [-1.515, 0.0]
+size = [1.0, 2.9]
+shape = "rect"
+type = "smd"
+
+[[footprint.pads]]
+number = "2"
+at = [1.515, 0.0]
+size = [1.0, 2.9]
+shape = "rect"
+type = "smd"
+
+[[checks]]
+kind = "pad_count"
+value = 2
+
+[[checks]]
+kind = "dx"
+a = "1"
+b = "2"
+value = 3.03
+# 2.03 mm gap + 1.0 mm pad = 3.03 mm between pad centres
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [1.0, 2.9]

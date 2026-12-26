@@ -1,0 +1,31 @@
+# TestPoint_Pad_D0.8mm: round SMD test pad, 0.8 mm
+# Source: KiCad's TestPoint_Pad_D1.0mm (a bare pad with a mask opening and no paste), at 0.8 mm
+
+[land]
+datasheet = "~"
+polarised = false
+notes = [
+  "A bare copper pad, 0.8 mm, mask opening, no paste; excluded from the BOM and the position files.",
+  "One land: no pin-1 mark (CRAFT-13); no 3D model.",
+]
+
+[footprint]
+name = "TestPoint_Pad_D0.8mm"
+description = "SMD pad as test point, diameter 0.8 mm"
+tags = "test point SMD pad"
+attr = "exclude_from_pos_files exclude_from_bom"
+courtyard_class = "connector"
+land_pattern = "drawing"
+land_pattern_cite = "KiCad TestPoint_Pad_D1.0mm geometry at 0.8 mm"
+body = { x = 0.8, y = 0.8, z = 0.035, standoff = 0.0, cite = "the pad itself" }
+model = false
+pads = [{ number = "1", at = [0.0, 0.0], size = [0.8, 0.8], shape = "circle", type = "smd", paste = false }]
+
+[[checks]]
+kind = "pad_count"
+value = 1
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [0.8, 0.8]

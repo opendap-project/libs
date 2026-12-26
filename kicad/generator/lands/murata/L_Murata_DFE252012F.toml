@@ -1,0 +1,48 @@
+# L_Murata_DFE252012F: Murata DFE252012F power inductor, 2.5 x 2.0 mm; land per J(E)TE243A-0017B-01 p. 5; no vias or copper under the body
+# Sources: Murata J(E)TE243A-0017B-01 p. 5 (recommended land); p. 7 notice 2
+
+[land]
+datasheet = "https://www.murata.com/en-us/products/productdetail?partno=DFE252012F-R47M%3DP2"
+polarised = false
+notes = ["Two pads 0.8 x 2.0 mm, 1.2 mm apart, 2.8 mm overall (p. 5); no copper or vias under the body (p. 7, notice 2).", "Non-polarised: no pin-1 mark."]
+
+[footprint]
+name = "L_Murata_DFE252012F"
+description = "Murata DFE252012F power inductor, 2.5 x 2.0 mm; land per J(E)TE243A-0017B-01 p. 5; no vias or copper under the body"
+tags = "inductor Murata DFE252012F"
+attr = "smd"
+courtyard_class = "default"
+land_pattern = "manufacturer"
+land_pattern_cite = "Murata J(E)TE243A-0017B-01 p. 5 (recommended land); p. 7 notice 2"
+body = { x = 2.5, y = 2.0, z = 1.2, standoff = 0.0, cite = "Murata J(E)TE243A-0017B-01 p. 5 (recommended land); p. 7 notice 2" }
+envelope = "L_Murata_DFE252012F"
+
+[[footprint.pads]]
+number = "1"
+at = [-1.0, 0.0]
+size = [0.8, 2.0]
+shape = "rect"
+type = "smd"
+
+[[footprint.pads]]
+number = "2"
+at = [1.0, 0.0]
+size = [0.8, 2.0]
+shape = "rect"
+type = "smd"
+
+[[checks]]
+kind = "pad_count"
+value = 2
+
+[[checks]]
+kind = "dx"
+a = "1"
+b = "2"
+value = 2.0
+# 1.2 mm gap + 0.8 mm pad = 2.0 mm between pad centres
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [0.8, 2.0]
