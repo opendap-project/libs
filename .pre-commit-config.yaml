@@ -38,6 +38,12 @@ repos:
         language: system
         files: ^kicad/colour-themes/
         pass_filenames: false
+      - id: kigen-lands
+        name: kigen lands and check (kigen.py --check, test_lands)
+        entry: sh -c 'cd kicad/generator && python3 kigen.py --check && python3 -m unittest test_lands'
+        language: system
+        pass_filenames: false
+        files: ^kicad/generator/(lands/|lands\.py|kigen\.py|test_lands\.py)
       - id: requirements-current-freecad
         name: freecad requirements README rendered (odapkit req render --check)
         entry: odapkit req render freecad/docs/requirements/requirements.toml --check
