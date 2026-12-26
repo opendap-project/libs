@@ -7,7 +7,7 @@ Writes, relative to the repository root:
                                          a page corner, so one file serves both sizes)
 - templates/feature-block/feature-block.kicad_sch   the sheet template for one feature block
 - examples/load-switch/                  a complete example project that passes every check of
-                                         `odapkit craft check` (toolkit-hardware)
+                                         `odw craft check` (the Developer Toolkit)
 
 Run from anywhere with Python 3.9 or later: python3 templates/generate.py
 Then normalise the files with KiCad's own writer: the script calls `kicad-cli sch upgrade --force`
@@ -698,7 +698,7 @@ def project_file(name, wks_rel, classes=(), patterns=()):
                          "netclass_patterns": [{"netclass": c_, "pattern": p_} for c_, p_ in (patterns or [])]},
         "text_variables": {"OPENDAP_PROJECT": "OpenDAP example", "OPENDAP_BOARD": "load-switch block",
                            "OPENDAP_LICENCE": "CERN-OHL-W-2.0",
-                           "OPENDAP_SOURCE": "github.com/opendap-project/kicad-lib",
+                           "OPENDAP_SOURCE": "github.com/opendap-project/libs",
                            "OPENDAP_BASE_VARIANT": "full"},
         "sheets": [],
         "libraries": {"pinned_footprint_libs": [], "pinned_symbol_libs": []},

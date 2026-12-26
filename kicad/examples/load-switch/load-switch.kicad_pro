@@ -168,7 +168,7 @@
     "OPENDAP_PROJECT": "OpenDAP example",
     "OPENDAP_BOARD": "load-switch block",
     "OPENDAP_LICENCE": "CERN-OHL-W-2.0",
-    "OPENDAP_SOURCE": "github.com/opendap-project/kicad-lib",
+    "OPENDAP_SOURCE": "github.com/opendap-project/libs",
     "OPENDAP_BASE_VARIANT": "full"
   },
   "sheets": [],

@@ -159,7 +159,7 @@ Title block, field by field. Per-sheet values live in each sheet's title block (
 | Rev | `${REVISION}` (sheet) | The board revision, the same on every sheet | A |
 | Date | `${ISSUE_DATE}` (sheet) | ISO 8601 date of the sheet's last change | 2026-10-24 |
 | Sheet | `${#} / ${##}` | Sheet number and count | 5 / 12 |
-| Terms | `${COMPANY}`, `${OPENDAP_LICENCE}`, `${OPENDAP_SOURCE}` | "The OpenDAP Project", the SPDX identifier, the source repository | CERN-OHL-S-2.0 · github.com/opendap-project/board |
+| Terms | `${COMPANY}`, `${OPENDAP_LICENCE}`, `${OPENDAP_SOURCE}` | "The OpenDAP Project", the SPDX identifier, the source repository | CERN-OHL-S-2.0 · github.com/opendap-project/t1 |
 | Path | `${SHEETPATH}` | Where the sheet sits in the hierarchy | /Audio/DAC left/ |
 
 | ID | Level | Rule | Value | Why | Source | Enforcement |
