@@ -41,7 +41,6 @@ import glob
 import math
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -59,8 +58,9 @@ for _k in [k for k in os.environ if k.startswith("GIT_")]:
     del os.environ[_k]
 
 ROOT = kigen.ROOT
-KICAD_CLI = os.environ.get("KICAD_CLI") or shutil.which("kicad-cli") or \
-    "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import kicadcli  # noqa: E402  libs/kicad: $KICAD_CLI, KiCad.app, PATH
+KICAD_CLI = kicadcli.cli() or "kicad-cli"
 EPS = 1e-4
 
 
@@ -714,7 +714,7 @@ class SymbolRules(unittest.TestCase):
             self.assertIn(round(pin_length_for(["9" * k]), 4), PIN_LENGTHS)
 
 
-@unittest.skipUnless(os.path.exists(KICAD_CLI), "kicad-cli not found")
+@unittest.skipUnless(kicadcli.cli(), "kicad-cli not found")
 class CustomPads(unittest.TestCase):
     """The ring and ring-sector pads (custom_pads.py) on an inline fixture: radii, gaps, no copper
     in the port, and a ring that cannot hold its anchor is refused."""

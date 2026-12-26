@@ -60,9 +60,9 @@ def cache_path(part, rel):
     return os.path.join(CACHE, re.sub(r"[^A-Za-z0-9._-]+", "-", part["part"]["manufacturer"]), rel)
 
 
-KICAD_CLI = os.environ.get("KICAD_CLI") or next(
-    (c for c in ("/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli", shutil.which("kicad-cli") or "")
-     if c and os.path.exists(c)), None)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import kicadcli  # noqa: E402  libs/kicad: $KICAD_CLI, KiCad.app, PATH
+KICAD_CLI = kicadcli.cli()
 EPS = 0.0005
 PIN_TYPES = {"input", "output", "bidirectional", "tri_state", "passive", "free", "unspecified",
              "power_in", "power_out", "open_collector", "open_emitter", "no_connect"}

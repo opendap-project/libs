@@ -27,22 +27,19 @@ from __future__ import annotations
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
 from collections import Counter
 
-KICAD_APP = os.environ.get("KICAD_APP", "/Applications/KiCad/KiCad.app")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import kicadcli  # noqa: E402  libs/kicad: $KICAD_CLI, KiCad.app, PATH
 
 
 def kicad_cli() -> str:
-    bundled = os.path.join(KICAD_APP, "Contents", "MacOS", "kicad-cli")
-    if os.path.exists(bundled):
-        return bundled
-    found = shutil.which("kicad-cli")
+    found = kicadcli.cli()
     if not found:
-        sys.exit("kicad-cli not found (set KICAD_APP or put kicad-cli on PATH)")
+        sys.exit("kicad-cli not found (install KiCad 10, or set KICAD_CLI or KICAD_APP)")
     return found
 
 

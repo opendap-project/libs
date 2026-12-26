@@ -21,13 +21,15 @@ from __future__ import annotations
 
 import os
 import re
-import shutil
 import subprocess
+import sys
 import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-KICAD_APP = os.environ.get("KICAD_APP", "/Applications/KiCad/KiCad.app")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import kicadcli  # noqa: E402  libs/kicad: $KICAD_CLI, KiCad.app, PATH
+KICAD_APP = kicadcli.app()
 STOCK = os.path.join(KICAD_APP, "Contents", "SharedSupport", "symbols")
 NS = uuid.UUID("6f0b2d3e-8a51-4d0e-9a39-0d1f0e0da0a1")
 DATE = "2026-10-24"
@@ -741,9 +743,7 @@ def feature_block_template():
 # ---------------------------------------------------------------- main
 
 def kicad_cli():
-    env = os.environ.get("KICAD_CLI")
-    bundled = os.path.join(KICAD_APP, "Contents", "MacOS", "kicad-cli")
-    return env or (bundled if os.path.exists(bundled) else shutil.which("kicad-cli"))
+    return kicadcli.cli()
 
 
 def write(path, text):
