@@ -26,11 +26,9 @@ repos:
       - id: kicad-drc
         exclude: ^kicad/design-rules/(vendor/|[^/]+/test/)
       - id: no-fab-outputs
-      # The craft standard's rule tables and the generators' CRAFT limits follow the pinned tools release (HL-43).
+      # The craft standard's rule tables follow the pinned tools release (HL-43).
       - id: craft-rules-current
         args: [kicad/docs/specs/pcb-craft-standard.md]
-      - id: craft-limits-current
-        args: [kicad/generator/craft-limits.toml]
       # The library generators run from the pinned tools release (HL-19): each checks its generated files.
       - id: kigen-current
         args: [--data, kicad/generator, --out, kicad, --manifest, parts/manifest.toml]

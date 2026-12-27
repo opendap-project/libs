@@ -19,7 +19,7 @@ odw library test    --data kicad/generator --out kicad   # the checks below
 
 `--check` on a generator writes nothing and names each stale file. The shared hooks `kigen-current` (which also checks `parts/manifest.toml` for product content, `--manifest`), `bga-current`, `generic-current` and `fpctail-current` run these checks on every commit at the pinned tools release. Python 3.11 or later; KiCad 10 (`kicad-cli`) for the load and plot checks; FreeCAD for the STEP models.
 
-The CRAFT limits the generators draw with (silk stroke and clearances, the reference text size, the symbol pin grid and lengths, the body stroke, the pins per unit) are data: `craft-limits.toml` (`opendap.craft-limits/v1`), each value copied from its rule's row of the [craft standard](../docs/specs/pcb-craft-standard.md), read by the generators, which stop on a missing file, rule or limit. The shared hook `craft-limits-current` checks the file against the craft rules of the pinned tools release and names the CRAFT id of a value that differs; `craft-rules-current` keeps the standard's marked rule tables rendered from the same rules.
+The CRAFT limits the generators draw with (silk stroke and clearances, the reference text size, the symbol pin grid and lengths, the body stroke, the pins per unit) are those of the pinned tools release: the generators read them from its craft rules data (tools `electronics/craft/rules.toml`), each value stated in its rule's row of the [craft standard](../docs/specs/pcb-craft-standard.md), and stop on a missing rule or limit; this folder keeps no copy. `craft-rules-current` keeps the standard's marked rule tables rendered from the same rules.
 
 ## What the generator produces
 
