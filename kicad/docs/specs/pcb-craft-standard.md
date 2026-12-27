@@ -47,6 +47,8 @@ Andy Hertzfeld records Steve Jobs, in July 1981, rejecting a Macintosh board lay
 
 The legend is set like a technical drawing: one typeface, four sizes, two reading directions, one stroke weight.
 
+<!-- >>> odw craft rules §3: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
+
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
 | CRAFT-01 | Q2 | One typeface: KiCad's stroke font, regular, upright. Logos and the brand wordmark are graphics, never text. | `KiCad Font`, not bold, not italic | A stroke font plots as lines of one width, which the fab reproduces evenly; KLC sizes are given in it; SparkFun requires a vector font for the same reason | [KLC] F5.1; [SFE] | DRC |
@@ -65,9 +67,13 @@ The legend is set like a technical drawing: one typeface, four sizes, two readin
 | CRAFT-14 | Q1 | Battery and power-input connectors are marked `+` and `−` in silk, within 3 mm. | 3 mm | The battery is user-replaceable (T1-055): its polarity must read without a schematic | T1-055 | CHK |
 | CRAFT-15 | Q1 | Footprints follow KLC orientation and anchors: pin 1 top left (IPC-7351 "Level A"), two-terminal parts with pin 1 on the left; SMD anchor at the body centroid, THT anchor at pin 1. The fab package states the convention, as fabs differ (Eurocircuits uses IEC 61188-7, pin 1 bottom left). | — | Pick-and-place rotations come out right without per-part fixes | [KLC] F4.2, F6.2, F7.2; [EC-ROT] | Review (library) |
 
+<!-- <<< odw craft rules -->
+
 ## 4. Board markings
 
 Every board identifies itself without its documentation. The identity block is one group, on one side, left-aligned, in CRAFT-02 sizes: the board name at 2.0 mm, the rest at 1.0 mm.
+
+<!-- >>> odw craft rules §4: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
 
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
@@ -79,9 +85,13 @@ Every board identifies itself without its documentation. The identity block is o
 | CRAFT-25 | Q1 | Only names the maintainers confirmed: OpenDAP, OpenDAP T1, Blackbird OS, OpenDAP HATs; never an unconfirmed product name. | — | Workspace brand rules | workspace rules | Review |
 | CRAFT-26 | Q3 | A silk-free area on each production board for a serial-number or 2D-code label, flat and away from probe points. | Size per board | Traceability in production | — | Review |
 
+<!-- <<< odw craft rules -->
+
 ## 5. Placement
 
 Placement carries most of a board's visible order: a grid, rows, shared orientations, and mirrored channels laid out as mirrors.
+
+<!-- >>> odw craft rules §5: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
 
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
@@ -96,7 +106,11 @@ Placement carries most of a board's visible order: a grid, rows, shared orientat
 | CRAFT-38 | Q2 | Connectors at the board edge facing their enclosure opening, one family per function, the same mating direction, with a latch or a bracket on every flat-cable and board-to-board connector. | — | A flat-cable or board-to-board connector held only by its mating force can unseat in a drop; one mating direction toward the opening keeps assembly and repair to one motion | — | Review |
 | CRAFT-39 | Q1 | The battery connector is reachable with the back cover removed and nothing else (T1-055), and labelled (CRAFT-14). | — | User-replaceable battery | T1-055 | Review |
 
+<!-- <<< odw craft rules -->
+
 ## 6. Routing and copper
+
+<!-- >>> odw craft rules §6: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
 
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
@@ -114,9 +128,13 @@ Placement carries most of a board's visible order: a grid, rows, shared orientat
 | CRAFT-51 | Q3 | Stitching vias (on no track) in one size, on the placement grid, on a regular pitch; the TI OPA1622 EVM rings its jack ground with stitching vias. | Pitch per board | Even return paths and an even appearance | [TI-OPA1622] §5.1 | CHK (size, grid); Review (pitch) |
 | CRAFT-52 | Q4 | Matched visual density: no needless vias, no stray copper, similar fill across a block. | — | — | — | Review |
 
+<!-- <<< odw craft rules -->
+
 ## 7. Documentation layers
 
 The board file carries its own fabrication drawing, so the published files are complete without a separate PDF.
+
+<!-- >>> odw craft rules §7: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
 
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
@@ -125,15 +143,21 @@ The board file carries its own fabrication drawing, so the published files are c
 | CRAFT-62 | Q2 | Board dimensions on User.Drawings: at least the outline's width and height, and the mounting holes and connector datums. | ≥ 2 | IPC-2615 covers dimensioning (public summary only) | — | CHK (count); Review (datums) |
 | CRAFT-63 | Q2 | Layer roles fixed: Edge.Cuts outline only; User.Drawings dimensions; User.Comments notes; F/B.Fab body outlines and `${REFERENCE}` (KLC F5.2); F/B.Courtyard courtyards (KLC F5.3). | — | Every OpenDAP board reads the same | [KLC] F5.2, F5.3 | Review |
 
+<!-- <<< odw craft rules -->
+
 ## 8. Colour and finish
 
 The design system's palette is graphite, white and one orange accent, with "matte finishes" as an attribute, and orange reserved for the Action button [DS] §2.1, §3, §7. Its default logo colour is white on graphite [DS] §2.3. A board follows that palette; the specific finish is a cost and inspection decision, so it is a proposal.
+
+<!-- >>> odw craft rules §8: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
 
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
 | CRAFT-70 | Q3 | **PROPOSAL, for the maintainers:** production boards in matte black solder mask with white silkscreen and ENIG finish; prototypes (Q1) in any standard colour of the prototype fab, green preferred. | Matte black / white / ENIG | Matte black is the closest offered colour to graphite; white silk is the logo's default colour on graphite. The prototype fab offers matte black as a premium colour; its black mask needs a wider web (4 mil for black against 3 mil for green at the advanced minimum; 5 mil for colours other than green on the HDI page), and black hides traces from visual inspection, which is why prototypes stay green. ENIG is the starting point for the main board | [FAB]; [RES] | Review |
 | CRAFT-71 | Q2 | Mask and silk colours recorded in the KiCad stackup (Board Setup), the same on both sides, so renders and the fab notes match the order. | — | — | — | CHK |
 | CRAFT-72 | Q2 | No accent colours on boards: no orange or coloured silk, no coloured mask other than the chosen one. | — | Orange belongs to the Action button | [DS] §3.3, §7 | Review |
+
+<!-- <<< odw craft rules -->
 
 ## 9. Schematics and symbols
 
@@ -162,6 +186,8 @@ Title block, field by field. Per-sheet values live in each sheet's title block (
 | Terms | `${COMPANY}`, `${OPENDAP_LICENCE}`, `${OPENDAP_SOURCE}` | "The OpenDAP Project", the SPDX identifier, the source repository | CERN-OHL-S-2.0 · github.com/opendap-project/t1 |
 | Path | `${SHEETPATH}` | Where the sheet sits in the hierarchy | /Audio/DAC left/ |
 
+<!-- >>> odw craft rules §9.1: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
+
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
 | CRAFT-80 | Q1 | Every sheet's title block is filled per the field map: title, ISO 8601 date, revision (identical on every sheet), company "The OpenDAP Project", comment 1 the block ID or role, comment 2 the purpose. | — | The sheet identifies itself when printed alone; one revision per board | [IEC-61082]; [BENCH] (8 of 9 projects fill title, date, revision and company) | CHK |
@@ -172,9 +198,13 @@ Title block, field by field. Per-sheet values live in each sheet's title block (
 | CRAFT-103 | Q2 | No hand-set colours on items: colour comes from the theme. Plots and reviews use the OpenDAP theme: graphite ink on white for parts, local labels and the sheet; functional accents, one per drawing role, for what a reader must tell apart at a glance: wires and junctions `#2563A8`, buses `#173866` (the same hue, darker, on the wider bus line), hierarchical labels and sheet pins `#007068` (a block's interface, one colour on both sides of the sheet boundary), global labels `#962668` (rails only, CRAFT-150), DNP and excluded-from-simulation markers `#6C40B8`; secondary text (fields, pin numbers, notes, net-class flags) in `graphite.700`, no-connect flags in `graphite.500`; the error and warning hues only for ERC markers, darkened for white (`#C62832`, `#966200`); the orange accent only for the editor's hover and selection. Every ink colour reaches 4.5:1 on white for text and 3:1 for lines, and the functional groups are at least ΔE76 20 apart (`colour-themes/check_theme.py`). Meaning is never carried by colour alone: label kinds keep their shapes (CRAFT-151), rails their power symbols (CRAFT-85). | [`colour-themes/opendap.json`](../../colour-themes/opendap.json) | Restrained palette with functional colour accents, orange reserved for interaction [DS] §1, §3; a monochrome theme made wires, labels, symbol bodies and rails hard to tell apart in the 2026-10-25 visual review (§12); prints in black and white without loss of meaning | [DS] §3.1–3.3; WCAG 2.2 1.4.3, 1.4.11 | CHK (no colour on items; `check_theme.py` on the theme); Review (theme) |
 | CRAFT-104 | Q3 | Notes refer to places by sheet and zone (`5:B3`), from the frame's zone marks (columns 1–6 or 1–8, rows A–D or A–F, 50 mm fields). | — | IEC 61082-1 grid reference system (summary) | [IEC-61082] | Review |
 
+<!-- <<< odw craft rules -->
+
 **Why the stroke font, not IBM Plex.** KiCad 10 can embed outline fonts in a schematic (`(embedded_fonts yes)` and `embedded_files`, Schematic Setup → Embedded Files) [KICAD-SCH], but a `.kicad_wks` cannot embed a font: it names a face that fontconfig resolves. A font embedded in the schematic did reach the drawing sheet in a test, but that is observed behaviour, not documented [K10]; without the font, KiCad falls back to the stroke font with only a console message, and `kicad-cli sch upgrade` drops embedded fonts [K10]. Every symbol in KiCad's library and in the kicad/ library is set in the stroke font at 1.27 mm (KLC S3.2), so the sheet stays one face. IBM Plex Sans in the title block is a proposal for Q4 once KiCad documents the behaviour (§12).
 
 ### 9.2 Sheet structure
+
+<!-- >>> odw craft rules §9.2: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
 
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
@@ -188,9 +218,13 @@ Title block, field by field. Per-sheet values live in each sheet's title block (
 | CRAFT-116 | Q3 | References numbered by sheet: one hundred-block per sheet (KiCad's "sheet number × 100" annotation), × 1000 for a sheet with more than 99 parts of a prefix. | 100 | Stable designators per block; the mirrored pairs of CRAFT-34 and CRAFT-87 follow by construction | — | CHK |
 | CRAFT-87 | Q3 | Mirrored channels drawn once, as one hierarchical sheet used twice, annotated by sheet so that CRAFT-34's pairs are R1xx / R2xx by construction. | offset 100 | Symmetry starts in the schematic; Cynthion and Glasgow reuse sheets for repeated channels [BENCH] | [BENCH] | Review |
 
+<!-- <<< odw craft rules -->
+
 ### 9.3 Symbols
 
 The kicad/ library's symbols, and any project symbol, follow KLC; where OpenDAP differs, the rule says so.
+
+<!-- >>> odw craft rules §9.3: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
 
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
@@ -209,6 +243,8 @@ The kicad/ library's symbols, and any project symbol, follow KLC; where OpenDAP 
 | CRAFT-132 | Q2 | Alternate pin functions for multiplexed pads (KLC S4.1): the pin's primary name is its default function (a strap's function first); every other function is an alternate, and each placed unit selects the function the board uses, so the sheet names what the pad does. | — | The SoC's pin plan reads on the sheet; KiCad 10 supports `(alternate …)` per pin | [KLC-S] S4.1; [KICAD-SCH] | Review |
 | CRAFT-133 | Q2 | Placed IC symbols upright: rotation 0°, never mirrored; passives at 0° or 90°. | — | Pin text reads left to right | — | CHK |
 
+<!-- <<< odw craft rules -->
+
 ### 9.4 Fields
 
 | Field | Content | Shown |
@@ -226,6 +262,8 @@ The kicad/ library's symbols, and any project symbol, follow KLC; where OpenDAP 
 | Alternate | On a DNP footprint of an alternate pair: the alternate's name (RFC 0011 rule 7) | No |
 | Sim.* | KiCad's simulation fields, models referenced inside the project | No |
 
+<!-- >>> odw craft rules §9.4: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
+
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
 | CRAFT-140 | Q1 | Every placed part carries Reference, Value, Footprint (on-board parts), Datasheet (https), Description, Manufacturer and MPN (BOM parts) and Block, filled; library symbols carry Description and, fully specified, Footprint, Datasheet, Manufacturer and MPN. | — | BOM, assembly and the variant tool read them; MPN on 77–100 % in 7 of 9 benchmarked projects | [KLC-S] S6.2; [BENCH] | CHK |
@@ -238,7 +276,11 @@ The kicad/ library's symbols, and any project symbol, follow KLC; where OpenDAP 
 | CRAFT-147 | Q1 | Variants are data (RFC 0011 rule 7): the base design fits every part (the full variant); DNP in the base design only on the unused footprint of an alternate pair, which carries `Alternate`. Other variants are KiCad 10 design variants written by `odw variant sync` from the variant files, never edited by hand. | — | KiCad 10 stores per-variant DNP and field overrides per instance [K10]; hand edits would drift from the variant files | RFC 0011; [KICAD-SCH] | CHK |
 | CRAFT-148 | Q3 | Simulation fields reference models inside the project (`${KIPRJMOD}`), never an absolute path; parts without a model on a simulated sheet are excluded from simulation. | — | `odw sim` runs anywhere | — | CHK |
 
+<!-- <<< odw craft rules -->
+
 ### 9.5 Nets, labels and connections
+
+<!-- >>> odw craft rules §9.5: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
 
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
@@ -254,7 +296,11 @@ The kicad/ library's symbols, and any project symbol, follow KLC; where OpenDAP 
 | CRAFT-157 | Q3 | A net joining two or more ICs is named. | — | A reader can refer to it; auto names change with annotation | — | CHK (netlist) |
 | CRAFT-158 | Q1 | The project's ERC severities hold the craft checks at error: `endpoint_off_grid`, `four_way_junction`, `pin_not_connected`, `label_dangling`, `hier_label_mismatch`, `power_pin_not_driven`, `pin_not_driven`, `unresolved_variable`, `unannotated`, `duplicate_reference`, `missing_power_pin`, `multiple_net_names`, `similar_labels`, `similar_power`, `similar_label_and_power`, `same_local_global_label`, `same_local_global_power`, `no_connect_connected`, `no_connect_dangling`, `wire_dangling`, `unconnected_wire_endpoint`, `undefined_netclass`, `ground_pin_not_ground`. No rule class is switched off; an exception is an ERC exclusion with its reason. | — | Antmicro switches `pin_to_pin` off; no benchmarked board runs ERC in CI [BENCH] | [K10] (KiCad 10 key names) | CHK |
 
+<!-- <<< odw craft rules -->
+
 ### 9.6 Sheet layout
+
+<!-- >>> odw craft rules §9.6: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
 
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
@@ -267,6 +313,8 @@ The kicad/ library's symbols, and any project symbol, follow KLC; where OpenDAP 
 | CRAFT-174 | Q2 | Functional groups inside a sheet in a titled rectangle: dashed default line, no fill, title at 2.54 mm above its top-left corner, one grid step between groups. | — | Grouping without colour | — | Review |
 | CRAFT-175 | Q2 | Whitespace: fields and text never overlap a symbol, wire or other text; parts in a group aligned on rows or columns. | — | Legibility | — | Review |
 | CRAFT-176 | Q2 | Pin maps, strap options, address maps, option and variant tables are KiCad tables, never text drawn with vertical-bar characters. | — | Glasgow keeps its I²C map as a KiCad table [BENCH] | [BENCH]; [KICAD-SCH] (tables) | CHK |
+
+<!-- <<< odw craft rules -->
 
 ### 9.7 What goes on each sheet
 
@@ -397,6 +445,8 @@ A flexible printed circuit or a rigid-flex board follows §3 to §13 and this se
 
 **Craft configuration keys for flex:** `thickness_mm` (the flex in its bend zones, CRAFT-206), `coverlay_expansion_mm` (the fab's coverlay opening per side, CRAFT-208; not published by the prototype fab, so it is asked and recorded), `coverlay_bridge_mm` (overrides the prototype fab's 8 mil).
 
+<!-- >>> odw craft rules §14: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
+
 | ID | Level | Rule | Value | Why | Source | Enforcement |
 |---|---|---|---|---|---|---|
 | CRAFT-200 | Q1 | A flex or rigid-flex board says so: `process` in its `<project>.craft.toml`. A board that draws on a flex role layer (§14 table) while its process is `rigid` fails. | `process`: `rigid` (default), `flex` or `rigid-flex` | The flex rules, the fab package's flex outputs and the visual outputs switch on it | [RFC-0023] §1 | CHK |
@@ -413,3 +463,5 @@ A flexible printed circuit or a rigid-flex board follows §3 to §13 and this se
 | CRAFT-211 | Q2 | No track over another on adjacent layers through a bend (no I-beaming): stagger them. | Inside a bend zone, tracks on adjacent copper layers overlap in plan view over no more than the wider track's width (a crossing) | Stacked conductors stiffen the bend and fatigue first; the crossing allowance is OpenDAP's choice | [IPC-2223] Figure 5-16 (title only) | CHK |
 | CRAFT-212 | Q1 | The fabrication notes of a flex name its base material, adhesive or adhesiveless build, coverlay, each stiffener and the thickness at each connector tail. | Terms present: polyimide, adhesive, coverlay, stiffener, thickness | A flex order cannot be quoted or built without them | [RFC-0023] §4 | CHK |
 | CRAFT-213 | Q2 | Inside corners of a flex outline radiused; a slit ends in a drilled tear stop. | Values **UNVERIFIED** | Polyimide tears from a sharp inside corner | [IPC-2223] 5.2.1, Figures 5-3, 5-5 (titles only) | Review |
+
+<!-- <<< odw craft rules -->

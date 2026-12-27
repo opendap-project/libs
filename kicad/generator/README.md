@@ -16,6 +16,8 @@ python3 generator/test_library.py       # the checks below
 
 Python 3.11 or later (`tomllib`); KiCad 10 (`kicad-cli`) for the load and plot checks; FreeCAD for the STEP models.
 
+The CRAFT limits the generators draw with (silk stroke and clearances, the reference text size, the symbol pin grid and lengths, the body stroke, the pins per unit) are data: `craft-limits.toml` (`opendap.craft-limits/v1`), each value copied from its rule's row of the [craft standard](../docs/specs/pcb-craft-standard.md), read through `craftlimits.py`, which stops on a missing file, rule or limit (`test_craftlimits.py`). The shared hook `craft-limits-current` checks the file against the craft rules of the pinned tools release and names the CRAFT id of a value that differs; `craft-rules-current` keeps the standard's marked rule tables rendered from the same rules.
+
 ## What the generator produces
 
 - **Symbols** (`symbols/<key>.kicad_sym`): one per part, named after the MPN, with the `Manufacturer`, `MPN`, `Datasheet`, `Description` and `Footprint` fields. A design's chosen alternative (`Second_Source`) is a BOM choice and is set by the design on its placed part, not by the library. Pin ends on the 2.54 mm grid (CRAFT-122; a side with an even pin count leaves its centre empty rather than landing on ±1.27 mm); inputs and control left, outputs right, supplies top, grounds bottom; no hidden pins. Large parts are split into units by function (`[[units]]`; the RK809-5 by rail group), at most 64 pins per unit (CRAFT-126; a connector by contact group, the DF40C in two units of 50).

@@ -40,6 +40,7 @@ import tomllib
 import uuid
 
 import symlib
+from craftlimits import limit, text_size
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "generator", "bga")
@@ -49,9 +50,11 @@ GENERATOR = "opendap-bga"
 MODEL_PATH = "${OPENDAP_KICAD_3DMODELS}/%s.3dshapes/%s.step"
 NS = uuid.UUID("6f1d3a52-5b8e-4f43-9a51-0d1a0c3f0b7e")
 
-SILK_W, SILK_PAD_CLR, FAB_W, CRT_W, CRT_BGA = 0.15, 0.15, 0.10, 0.05, 1.0
-G, PIN_LEN, FONT = 2.54, 2.54, 1.27
-PIN_LEN_MAX = 7.62
+SILK_W, SILK_PAD_CLR = limit("CRAFT-05", "silk_stroke_mm"), limit("CRAFT-07", "silk_to_pad_mm")
+FAB_W, CRT_W, CRT_BGA = 0.10, 0.05, 1.0
+G, PIN_LEN, FONT = limit("CRAFT-122", "pin_grid_mm"), limit("CRAFT-121", "pin_length_min_mm"), 1.27
+PIN_STEP, PIN_LEN_MAX = limit("CRAFT-121", "pin_length_step_mm"), limit("CRAFT-121", "pin_length_max_mm")
+REF_TEXT = text_size(1.0)  # CRAFT-02: the reference texts' size
 
 
 def pin_length(balls):
@@ -59,7 +62,7 @@ def pin_length(balls):
     ball-name character beyond the first, at most 7.62 mm, so a ball name ("AA38") stays clear of
     the pin name and of a no-connect flag on the pin end."""
     longest = max([len(b) for b in balls] + [1])
-    return min(PIN_LEN + 1.27 * (longest - 1), PIN_LEN_MAX)
+    return min(PIN_LEN + PIN_STEP * (longest - 1), PIN_LEN_MAX)
 
 
 def grid_pad(length):
@@ -150,7 +153,7 @@ def footprint(part):
     def prop(k, v, at, layer, hide):
         h = " (hide yes)" if hide else ""
         return "\t(property %s %s (at %s %s 0) (layer %s)%s (uuid %s) %s)" % (
-            q(k), q(v), n(at[0]), n(at[1]), q(layer), h, q(uid(name, "prop", k)), font(1.0, 0.15))
+            q(k), q(v), n(at[0]), n(at[1]), q(layer), h, q(uid(name, "prop", k)), font(*REF_TEXT))
     w(prop("Reference", "REF**", (0, -crt[1] - 0.8), "F.SilkS", False))
     w(prop("Value", name, (0, crt[1] + 0.8), "F.Fab", False))
     w(prop("Datasheet", fp.get("source", part["part"]["datasheet"]), (0, 0), "F.Fab", True))
@@ -190,7 +193,7 @@ def footprint(part):
     w("\t(fp_rect (start %s %s) (end %s %s) (stroke (width %s) (type solid)) (fill no) (layer \"F.CrtYd\") (uuid %s))" % (
         n(-crt[0]), n(-crt[1]), n(crt[0]), n(crt[1]), n(CRT_W), q(uid(name, "crt"))))
     w("\t(fp_text user \"${REFERENCE}\" (at 0 0 0) (layer \"F.Fab\") (uuid %s) %s)" % (
-        q(uid(name, "fabref")), font(1.0, 0.15)))
+        q(uid(name, "fabref")), font(*REF_TEXT)))
     for b, (x, y) in pl:
         w("\t(pad %s smd circle (at %s %s) (size %s %s) (property pad_prop_bga) (layers \"F.Cu\" \"F.Mask\" \"F.Paste\") (solder_mask_margin %s) (uuid %s))" % (
             q(b), n(x), n(y), n(land["pad"]), n(land["pad"]), n(land["mask_margin"]), q(uid(name, "pad", b))))

@@ -49,6 +49,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import craftlimits  # noqa: E402
 import generic  # noqa: E402
 import kigen  # noqa: E402
 
@@ -597,8 +598,9 @@ class Footprints(unittest.TestCase):
 # CRAFT-130: KLC S6.1 designators, plus NT (net tie) and FID (fiducial)
 PREFIXES = {"R", "C", "L", "FB", "D", "Q", "U", "J", "P", "SW", "Y", "F", "BT", "H", "JP", "K", "T", "M",
             "LS", "MK", "AE", "RN", "RT", "RV", "TP", "FL", "DS", "A", "Z", "NT", "FID"}
-UNIT_MAX_PINS = 64  # CRAFT-126
-PIN_LENGTHS = (2.54, 3.81, 5.08, 6.35, 7.62)  # CRAFT-121
+UNIT_MAX_PINS = craftlimits.limit("CRAFT-126", "unit_pins_max")
+_LEN = [craftlimits.limit("CRAFT-121", k) for k in ("pin_length_min_mm", "pin_length_step_mm", "pin_length_max_mm")]
+PIN_LENGTHS = tuple(round(_LEN[0] + k * _LEN[1], 4) for k in range(round((_LEN[2] - _LEN[0]) / _LEN[1]) + 1))  # CRAFT-121
 
 
 class Pin1Geometry(unittest.TestCase):

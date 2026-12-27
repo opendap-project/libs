@@ -5,12 +5,14 @@ from __future__ import annotations
 
 import math
 
+from craftlimits import limit
 from kisexpr import GENERATOR, S, Sym, dump, num
 
 SYM_VERSION = "20251024"
-G = 2.54               # symbol grid
-PIN_LEN = 2.54         # CRAFT-121: the base length; pin_length() adds to it for long pin numbers
-PIN_LEN_MAX = 7.62
+G = limit("CRAFT-122", "pin_grid_mm")  # symbol grid
+PIN_LEN = limit("CRAFT-121", "pin_length_min_mm")  # the base length; pin_length() adds to it for long pin numbers
+PIN_STEP = limit("CRAFT-121", "pin_length_step_mm")
+PIN_LEN_MAX = limit("CRAFT-121", "pin_length_max_mm")
 
 
 def pin_length(numbers):
@@ -20,7 +22,7 @@ def pin_length(numbers):
     1.22 mm cross) on the pin end; at 2.54 mm a two-digit number met the flag (visual review,
     2026-10-26)."""
     longest = max([len(str(s)) for s in numbers] + [1])
-    return min(PIN_LEN + 1.27 * (longest - 1), PIN_LEN_MAX)
+    return min(PIN_LEN + PIN_STEP * (longest - 1), PIN_LEN_MAX)
 
 
 def grid_pad(length):

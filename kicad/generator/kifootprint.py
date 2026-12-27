@@ -6,20 +6,21 @@ from __future__ import annotations
 import math
 
 import custom_pads
+from craftlimits import limit, text_size
 from kisexpr import GENERATOR, S, Sym, dump, font, line, num, poly, rect
 
 FP_VERSION = "20260206"
 MODEL_PATH = "${OPENDAP_KICAD_3DMODELS}/%s.3dshapes/%s.step"
-SILK_W = 0.15          # CRAFT-05
-SILK_PAD_CLR = 0.15    # CRAFT-07
+SILK_W = limit("CRAFT-05", "silk_stroke_mm")
+SILK_PAD_CLR = limit("CRAFT-07", "silk_to_pad_mm")
 SILK_BODY_OFFSET = 0.1  # silk outline outside the fab outline
-SILK_EDGE_CLR = 0.5    # CRAFT-08: silk to the board edge, kept from the mating face of an edge part
+SILK_EDGE_CLR = limit("CRAFT-08", "silk_to_edge_mm")  # silk to the board edge, kept from the mating face of an edge part
 SIDES = {"top": 0, "right": 1, "bottom": 2, "left": 3}  # silk outline segments, corners TL TR BR BL
 FAB_W = 0.10           # KLC F5.2
 CRT_W = 0.05           # KLC F5.3
 CRT_CLASS = {"small": 0.15, "default": 0.25, "connector": 0.5, "bga": 1.0}  # KLC F5.3
 TRI_BASE, TRI_H = 0.6, 0.45  # pin-1 triangle
-REF_SIZE, REF_W = 1.0, 0.15  # CRAFT-02
+REF_SIZE, REF_W = text_size(1.0)  # CRAFT-02: the reference designators' size
 
 
 def expand_pads(fp):

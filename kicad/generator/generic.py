@@ -31,11 +31,12 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from craftlimits import limit  # noqa: E402
 from kigen import GENERATOR, PIN_LEN, ROOT, S, SYM_VERSION, Sym, dump, num  # noqa: E402
 
 LIBRARY = "opendap-generic"
 PATH = os.path.join(ROOT, "symbols", LIBRARY + ".kicad_sym")
-BODY_W = 0.254   # CRAFT-128
+BODY_W = limit("CRAFT-128", "body_stroke_mm")
 LEAD_W = 0       # KiCad default line width for the leads and the case outline
 
 
