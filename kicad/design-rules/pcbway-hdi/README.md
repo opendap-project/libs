@@ -105,12 +105,11 @@ PCBWay does not publish these. They stay out of the rules (or are marked) and go
 
 ## Test board
 
-`test/pcbway-hdi-test.kicad_pcb` (6 copper layers) is generated, not drawn: [`test/make_test_board.py`](test/make_test_board.py) reads each rule's value from the rules file and places one object just past the limit (FAIL column) and one just inside it (PASS column), 0.01 mm either side, with the rule name on `Cmts.User`. `test/pcbway-hdi-test.kicad_dru` is a symbolic link to the rules file, as KiCad needs `<project>.kicad_dru` next to the project. The script also writes the project file and `pcbway-hdi-test.expected.json`, the violations the check expects.
+`test/pcbway-hdi-test.kicad_pcb` (6 copper layers) is generated from data, not drawn: `odw dru board` reads [`test/testboard.toml`](test/testboard.toml) and each rule's value from the rules file and places one object just past the limit (FAIL column) and one just inside it (PASS column), 0.01 mm either side, with the rule name on `Cmts.User`. `test/pcbway-hdi-test.kicad_dru` is a symbolic link to the rules file, as KiCad needs `<project>.kicad_dru` next to the project. It also writes the project file and `pcbway-hdi-test.expected.json`, the violations the check expects.
 
 ```sh
-KICAD_PY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
-$KICAD_PY design-rules/pcbway-hdi/test/make_test_board.py
-python3 design-rules/tools/check_drc.py design-rules/pcbway-hdi/test/pcbway-hdi-test.kicad_pcb
+odw dru board design-rules/pcbway-hdi/test/testboard.toml   # write the board
+odw dru test design-rules/pcbway-hdi/test/testboard.toml    # regenerate, compare, run the DRC check
 ```
 
 The check runs `kicad-cli pcb drc --format json --severity-all` and fails unless every rule fires exactly once, the solder-mask web check fires once, and nothing else is reported. Result with KiCad 10.0.7: 16 of 16 rules fired, 16 rule violations and 1 Board Setup violation, all in the FAIL column.

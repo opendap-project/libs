@@ -92,12 +92,11 @@ Not in the capability record, so not in the rules; ask in PCBWay's DFM review wh
 
 ## Test boards
 
-`test/pcbway-multilayer-test.kicad_pcb` and `test/pcbway-multilayer-35um-test.kicad_pcb` (4 copper layers) are generated, not drawn: [`test/make_test_board.py`](test/make_test_board.py) reads each rule's value from its rules file and places one object just past the limit (FAIL column) and one just inside it (PASS column), 0.01 mm either side, with the rule name on `Cmts.User`. Each `test/<board>.kicad_dru` is a symbolic link to its rules file, as KiCad needs `<project>.kicad_dru` next to the project. The script also writes the project files and the `.expected.json` files the check reads.
+`test/pcbway-multilayer-test.kicad_pcb` and `test/pcbway-multilayer-35um-test.kicad_pcb` (4 copper layers) are generated from data, not drawn: `odw dru board` reads [`test/testboard.toml`](test/testboard.toml) and each rule's value from its rules file and places one object just past the limit (FAIL column) and one just inside it (PASS column), 0.01 mm either side, with the rule name on `Cmts.User`. Each `test/<board>.kicad_dru` is a symbolic link to its rules file, as KiCad needs `<project>.kicad_dru` next to the project. It also writes the project files and the `.expected.json` files the check reads.
 
 ```sh
-KICAD_PY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
-$KICAD_PY design-rules/pcbway-multilayer/test/make_test_board.py
-python3 design-rules/tools/check_drc.py design-rules/pcbway-multilayer/test/*.kicad_pcb
+odw dru board design-rules/pcbway-multilayer/test/testboard.toml   # write the boards
+odw dru test design-rules/pcbway-multilayer/test/testboard.toml    # regenerate, compare, run the DRC check
 ```
 
 Result with KiCad 10.0.7, each board: 13 of 13 rules fired, 13 rule violations and 1 Board Setup violation, all in the FAIL column.

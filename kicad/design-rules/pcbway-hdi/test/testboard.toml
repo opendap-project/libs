@@ -1,0 +1,116 @@
+# The pcbway-hdi rule set's test board: one failing and one passing object per rule, each sized from the rule's own
+# value. `odw dru board` writes pcbway-hdi-test.kicad_pcb, .kicad_pro and .expected.json from it; `odw dru test`
+# runs KiCad's DRC on the board and checks that every rule fires as expected and nothing else does.
+schema = "opendap.dru-testboard/v1"
+
+[[board]]
+name = "pcbway-hdi-test"
+copper_layers = 6
+# Board Setup values KiCad checks outside the rules file (see README.md): solder-mask opening >= 2 mil normal [P1];
+# mask bridge 4 mil, green, <= 1 oz [P3].
+mask_expansion = 0.05
+mask_min_web = { mil = 4 }
+
+[values]
+w = { rule = "PCBWay HDI: Track width (outer)", constraint = "track_width", offset = 0.02 }
+wi = { rule = "PCBWay HDI: Track width (inner)", constraint = "track_width", offset = 0.02 }
+mech_ring = { rule = "PCBWay HDI: Mechanical via annular ring", constraint = "annular_width", offset = 0.02 }
+micro_ring = { rule = "PCBWay HDI: Laser microvia annular ring", constraint = "annular_width", offset = 0.02 }
+mech_dia = { value = "mech_ring", scale = 2, offset = 0.25 }
+
+[[row]]
+kind = "track_clearance"
+name = "PCBWay HDI: Copper clearance (outer)"
+layer = "F.Cu"
+width = "w"
+
+[[row]]
+kind = "track_clearance"
+name = "PCBWay HDI: Copper clearance (inner)"
+layer = "In1.Cu"
+width = "wi"
+
+[[row]]
+kind = "bga_pad_to_track"
+name = "PCBWay HDI: BGA pad to track"
+pad = 0.3
+width = "w"
+
+[[row]]
+kind = "track_width"
+name = "PCBWay HDI: Track width (outer)"
+layer = "F.Cu"
+
+[[row]]
+kind = "track_width"
+name = "PCBWay HDI: Track width (inner)"
+layer = "In1.Cu"
+
+[[row]]
+kind = "bga_pad_size"
+name = "PCBWay HDI: BGA pad size"
+limit = 0.25
+
+[[row]]
+kind = "via_drill"
+name = "PCBWay HDI: Mechanical drill"
+ring = "mech_ring"
+
+[[row]]
+kind = "via_drill"
+name = "PCBWay HDI: Laser microvia drill"
+ring = "micro_ring"
+vtype = "microvia"
+layers = ["F.Cu", "In1.Cu"]
+
+[[row]]
+kind = "via_ring"
+name = "PCBWay HDI: Laser microvia annular ring"
+drill = 0.1
+vtype = "microvia"
+layers = ["F.Cu", "In1.Cu"]
+
+[[row]]
+kind = "via_ring"
+name = "PCBWay HDI: Mechanical via annular ring"
+drill = 0.25
+
+[[row]]
+kind = "via_hole_to_hole"
+name = "PCBWay HDI: Via hole to hole"
+drill = 0.25
+diameter = "mech_dia"
+
+[[row]]
+kind = "hole_to_copper"
+name = "PCBWay HDI: Hole to copper (outer)"
+layer = "F.Cu"
+hole = 0.6
+width = "w"
+
+[[row]]
+kind = "hole_to_copper"
+name = "PCBWay HDI: Hole to copper (inner)"
+layer = "In1.Cu"
+hole = 0.6
+width = "wi"
+
+[[row]]
+kind = "edge_clearance"
+name = "PCBWay HDI: Copper to board edge"
+width = "w"
+
+[[row]]
+kind = "silk_thickness"
+name = "PCBWay HDI: Silkscreen line width"
+height = 1.0
+
+[[row]]
+kind = "silk_height"
+name = "PCBWay HDI: Silkscreen text height"
+thickness = 0.15
+
+[[row]]
+kind = "mask_web"
+name = "Board Setup: solder mask minimum web (4 mil)"
+pad = 0.3

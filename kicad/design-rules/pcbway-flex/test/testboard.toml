@@ -1,0 +1,56 @@
+# The pcbway-flex rule set's test board: one failing and one passing object per rule, each sized from the rule's own
+# value. `odw dru board` writes pcbway-flex-test.kicad_pcb, .kicad_pro and .expected.json from it; `odw dru test`
+# runs KiCad's DRC on the board and checks that every rule fires as expected and nothing else does.
+schema = "opendap.dru-testboard/v1"
+
+[[board]]
+name = "pcbway-flex-test"
+copper_layers = 2
+# Board Setup value KiCad checks outside the rules file (see README.md): the coverlay is drawn on the solder-mask
+# layers; minimum coverlay bridge 8 mil [P5]. PCBWay publishes no coverlay opening (expansion), so the test board
+# uses none.
+mask_expansion = 0.0
+mask_min_web = { mil = 8 }
+
+[values]
+w = { rule = "PCBWay flex: Track width", constraint = "track_width", offset = 0.02 }
+drill = { rule = "PCBWay flex: Drill", constraint = "hole_size", offset = 0.02 }
+dia = { rule = "PCBWay flex: Via pad diameter", constraint = "via_diameter", offset = 0.02 }
+ring = { value = "dia", scale = 0.5 }
+
+[[row]]
+kind = "track_clearance"
+name = "PCBWay flex: Copper clearance"
+layer = "F.Cu"
+width = "w"
+
+[[row]]
+kind = "track_width"
+name = "PCBWay flex: Track width"
+layer = "F.Cu"
+
+[[row]]
+kind = "via_drill"
+name = "PCBWay flex: Drill"
+ring = "ring"
+
+[[row]]
+kind = "via_diameter"
+name = "PCBWay flex: Via pad diameter"
+drill = "drill"
+
+[[row]]
+kind = "pad_size_pth"
+name = "PCBWay flex: Plated hole pad size"
+limit = 0.35
+drill = "drill"
+
+[[row]]
+kind = "edge_clearance"
+name = "PCBWay flex: Copper to outline (UNVERIFIED)"
+width = "w"
+
+[[row]]
+kind = "mask_web"
+name = "Board Setup: coverlay minimum bridge (8 mil)"
+pad = 0.3

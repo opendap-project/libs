@@ -26,6 +26,8 @@ repos:
       - id: kicad-drc
         exclude: ^kicad/design-rules/(vendor/|[^/]+/test/)
       - id: no-fab-outputs
+      # Each rule set's test board as its data gives it, without KiCad (HL-20); odw dru test runs KiCad by hand.
+      - id: dru-testboards
       # The craft standard's rule tables follow the pinned tools release (HL-43).
       - id: craft-rules-current
         args: [kicad/docs/specs/pcb-craft-standard.md]

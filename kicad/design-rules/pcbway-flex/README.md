@@ -89,12 +89,11 @@ The flex page does not state these, and a flex order depends on them. The rules 
 
 ## Test board
 
-`test/pcbway-flex-test.kicad_pcb` (2 copper layers) is generated, not drawn: [`test/make_test_board.py`](test/make_test_board.py) reads each rule's value from the rules file and places one object just past the limit (FAIL column) and one just inside it (PASS column), 0.01 mm either side, with the rule name on `Cmts.User`. `test/pcbway-flex-test.kicad_dru` is a symbolic link to the rules file, as KiCad needs `<project>.kicad_dru` next to the project. The script also writes the project file and `pcbway-flex-test.expected.json`, the violations the check expects.
+`test/pcbway-flex-test.kicad_pcb` (2 copper layers) is generated from data, not drawn: `odw dru board` reads [`test/testboard.toml`](test/testboard.toml) and each rule's value from the rules file and places one object just past the limit (FAIL column) and one just inside it (PASS column), 0.01 mm either side, with the rule name on `Cmts.User`. `test/pcbway-flex-test.kicad_dru` is a symbolic link to the rules file, as KiCad needs `<project>.kicad_dru` next to the project. It also writes the project file and `pcbway-flex-test.expected.json`, the violations the check expects.
 
 ```sh
-KICAD_PY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
-$KICAD_PY design-rules/pcbway-flex/test/make_test_board.py
-python3 design-rules/tools/check_drc.py design-rules/pcbway-flex/test/pcbway-flex-test.kicad_pcb
+odw dru board design-rules/pcbway-flex/test/testboard.toml   # write the board
+odw dru test design-rules/pcbway-flex/test/testboard.toml    # regenerate, compare, run the DRC check
 ```
 
 Result with KiCad 10.0.7: 6 of 6 rules fired, 6 rule violations and 1 Board Setup violation (coverlay bridge), all in the FAIL column.

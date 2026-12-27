@@ -34,17 +34,14 @@ List the sets in the board's `<project>.dru.toml` and compose `<project>.kicad_d
 
 ## Test boards
 
-Each OpenDAP set has `test/make_test_board.py`, which builds the test board from the rules file with KiCad's Python (`pcbnew`), and the shared [`tools/check_drc.py`](tools/check_drc.py), which runs `kicad-cli pcb drc` on it and fails unless every rule fires exactly as expected and nothing else does. A rules file that KiCad cannot compile makes `kicad-cli` report a clean board, so the check also proves the file compiled. For a rule whose name carries a quality level (`[Q0]` to `[Q4]`), it also checks the reported severity: error for Q0–Q1, warning for Q2–Q4.
+Each OpenDAP set has a test board, written as data in `test/testboard.toml`: one failing and one passing object per rule, each sized from the rule's own value in the rules file. `odw dru` ([tools/electronics](https://github.com/opendap-project/tools/tree/main/electronics), its `pcb/dru/README.md` holds the format) builds and checks it. `odw dru test` regenerates each board with KiCad's Python (`pcbnew`), checks the committed `.kicad_pcb`, `.kicad_pro` and `.expected.json` are what the data gives, byte for byte, and runs `kicad-cli pcb drc` on the board: it fails unless every rule fires exactly as expected and nothing else does. A rules file that KiCad cannot compile makes `kicad-cli` report a clean board, so the check also proves the file compiled. For a rule whose name carries a quality level (`[Q0]` to `[Q4]`), it also checks the reported severity: error for Q0–Q1, warning for Q2–Q4.
 
 ```sh
-KICAD_PY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
-for set in pcbway-hdi pcbway-multilayer pcbway-flex opendap-craft; do
-  $KICAD_PY design-rules/$set/test/make_test_board.py
-done
-python3 design-rules/tools/check_drc.py design-rules/*/test/*.kicad_pcb
+odw dru board design-rules/*/test/testboard.toml    # after changing a rules file or a testboard.toml: write the boards
+odw dru test design-rules/*/test/testboard.toml     # regenerate, compare and run the DRC check (KiCad)
 ```
 
-`check_drc.py` finds `kicad-cli` in `/Applications/KiCad/KiCad.app` (override with `KICAD_APP`) or on `PATH`. Run both after changing a rules file, and commit the regenerated boards; generation is reproducible, so an unchanged rule set gives unchanged files.
+`odw dru` finds KiCad in `/Applications/KiCad/KiCad.app` (override with `KICAD_APP`, `KICAD_CLI` or `KICAD_PYTHON`) or `kicad-cli` on `PATH`. Commit the regenerated boards; generation is reproducible, so an unchanged rule set gives unchanged files. The `dru-testboards` hook checks the data without KiCad on every commit that touches a rules file, a `testboard.toml` or an `expected.json`: the schema, every rule name in the rules file and every rule with a row, and the committed `expected.json` as the rows give it.
 
 ## New rule sets
 
@@ -52,6 +49,6 @@ New sets go next to these as `<fab>-<process>/` with the same layout. Vendored s
 
 1. Take every value from the fab's published capability page for the process, and record the URL and the date read. A value the fab does not publish is listed as an open question in the README, never guessed.
 2. Write the rules in KiCad 10 custom-rule syntax, one comment per rule citing its source.
-3. Write `test/make_test_board.py`, which builds a test board with one passing and one failing case per rule, and its `expected.json`.
-4. Generate the board and run `tools/check_drc.py` on it (above): every rule fires by name, only on the failing cases.
+3. Write `test/testboard.toml`, with one row per rule (a fixture sized from the rule's value, or drawn shapes), and link `test/<board>.kicad_dru` to the rules file.
+4. Write the board with `odw dru board` and run `odw dru test` on it (above): every rule fires by name, only on the failing cases.
 5. Add the README: source URLs and date, process, stackup assumed, the rule-to-source table, Board Setup values, floors for product rules, and what DRC cannot check.

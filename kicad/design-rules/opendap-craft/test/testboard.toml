@@ -1,0 +1,463 @@
+# The opendap-craft rule set's test board. The craft rules are closed sets and geometry, not single limits, so the
+# rows are drawn: the failing object breaks only its own rule, the passing one is the nearest value the set allows.
+# Positions are millimetres from the row's origin (the fail or the pass column). Three extra rows hold objects that
+# would fail but are exempt (a Z* net class, a BGA_ESCAPE rule area) or are not (a class that only looks like one).
+# `odw dru board` writes opendap-craft-test.kicad_pcb, .kicad_pro and .expected.json from it; `odw dru test` runs
+# KiCad's DRC on the board and checks that every rule fires as expected and nothing else does.
+schema = "opendap.dru-testboard/v1"
+
+[[board]]
+name = "opendap-craft-test"
+copper_layers = 4
+net_classes = [["TEST_90D", "Z*"], ["BAT_SENSE", "S*"]]
+
+# --- Silkscreen
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-01 [Q2]: Silk text in the stroke font, regular, upright"
+rule = "OpenDAP CRAFT-01 [Q2]: Silk text in the stroke font, regular, upright"
+[[row.fail]]
+shape = "text"
+at = [0, 0]
+layer = "F.SilkS"
+height = 1.0
+thickness = 0.15
+italic = true
+[[row.pass]]
+shape = "text"
+at = [0, 0]
+layer = "F.SilkS"
+height = 1.0
+thickness = 0.15
+
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-02 [Q2]: Silk text size from the set"
+rule = "OpenDAP CRAFT-02 [Q2]: Silk text size from the set"
+[[row.fail]]
+shape = "text"
+at = [0, 0]
+layer = "F.SilkS"
+height = 1.2
+thickness = 0.18
+[[row.pass]]
+shape = "text"
+at = [0, 0]
+layer = "F.SilkS"
+height = 1.6
+thickness = 0.24
+
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-03 [Q2]: Silk text at 0 or 90 degrees"
+rule = "OpenDAP CRAFT-03 [Q2]: Silk text at 0 or 90 degrees"
+[[row.fail]]
+shape = "text"
+at = [1, 0]
+layer = "F.SilkS"
+height = 1.0
+thickness = 0.15
+angle = 45.0
+[[row.pass]]
+shape = "text"
+at = [1, 0]
+layer = "F.SilkS"
+height = 1.0
+thickness = 0.15
+angle = 90.0
+
+# failing: mirrored on top; passing: mirrored on the bottom. KiCad's own mirrored_text_on_front_layer check
+# fires on the same text.
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-04 [Q1]: Silk text reads from its own side"
+rule = "OpenDAP CRAFT-04 [Q1]: Silk text reads from its own side"
+check = "mirrored_text_on_front_layer"
+[[row.fail]]
+shape = "text"
+at = [2, 0]
+layer = "F.SilkS"
+height = 1.0
+thickness = 0.15
+mirrored = true
+[[row.pass]]
+shape = "text"
+at = [2, 0]
+layer = "B.SilkS"
+height = 1.0
+thickness = 0.15
+mirrored = true
+
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-05 [Q2]: Silk line width 0.15 mm"
+rule = "OpenDAP CRAFT-05 [Q2]: Silk line width 0.15 mm"
+[[row.fail]]
+shape = "line"
+from = [0, 0]
+to = [3, 0]
+width = 0.12
+[[row.pass]]
+shape = "line"
+from = [0, 0]
+to = [3, 0]
+width = 0.15
+
+# a 0.15 mm silk line 0.15 mm -/+ 0.01 from a 1.0 mm pad (y offset: pad half, gap, half the stroke)
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-07 [Q2]: Silk clearance to pads"
+rule = "OpenDAP CRAFT-07 [Q2]: Silk clearance to pads"
+[[row.fail]]
+shape = "footprint"
+at = [0, 0]
+attr = "smd"
+pads = [{ at = [0, 0], size = 1.0 }]
+[[row.fail]]
+shape = "line"
+from = [-1, 0.715]
+to = [2, 0.715]
+width = 0.15
+[[row.pass]]
+shape = "footprint"
+at = [0, 0]
+attr = "smd"
+pads = [{ at = [0, 0], size = 1.0 }]
+[[row.pass]]
+shape = "line"
+from = [-1, 0.735]
+to = [2, 0.735]
+width = 0.15
+
+# KiCad measures silk to the via hole (0.2 mm drill): limit 0.3 mm -/+ 0.01
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-07 [Q2]: Silk clearance to vias"
+rule = "OpenDAP CRAFT-07 [Q2]: Silk clearance to vias"
+[[row.fail]]
+shape = "via"
+at = [0, 0]
+drill = 0.2
+diameter = 0.46
+[[row.fail]]
+shape = "line"
+from = [-1, 0.465]
+to = [2, 0.465]
+width = 0.15
+[[row.pass]]
+shape = "via"
+at = [0, 0]
+drill = 0.2
+diameter = 0.46
+[[row.pass]]
+shape = "line"
+from = [-1, 0.485]
+to = [2, 0.485]
+width = 0.15
+
+# Text 1.0 x 0.15 mm: its glyphs end about 0.3393 mm below its position, as kicad-cli 10.0.7 measures them in
+# DRC; DRC measures text through a polygon approximation that moves by up to about 0.08 mm with the position, so
+# the line sits 0.10 mm inside (fail) and 0.25 mm outside (pass) the 0.15 mm limit.
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-09 [Q2]: Silk text clear of other silk"
+rule = "OpenDAP CRAFT-09 [Q2]: Silk text clear of other silk"
+[[row.fail]]
+shape = "text"
+at = [0, 0]
+layer = "F.SilkS"
+height = 1.0
+thickness = 0.15
+text = "AB"
+[[row.fail]]
+shape = "line"
+from = [0, 0.4643]
+to = [3, 0.4643]
+width = 0.15
+[[row.pass]]
+shape = "text"
+at = [0, 0]
+layer = "F.SilkS"
+height = 1.0
+thickness = 0.15
+text = "AB"
+[[row.pass]]
+shape = "line"
+from = [0, 0.8143]
+to = [3, 0.8143]
+width = 0.15
+
+# --- Routing (0.2 mm tracks, a CRAFT-43 width)
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-40 [Q2]: Track segments at multiples of 45 degrees"
+rule = "OpenDAP CRAFT-40 [Q2]: Track segments at multiples of 45 degrees"
+[[row.fail]]
+shape = "track"
+from = [0, 0]
+to = [3, 1.5]
+width = 0.2
+layer = "F.Cu"
+[[row.pass]]
+shape = "track"
+from = [0, 0]
+to = [1.5, 1.5]
+width = 0.2
+layer = "F.Cu"
+
+# KiCad reports a corner once for each of its two segments.
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-41 [Q3]: Track corners of 135 degrees or more"
+rule = "OpenDAP CRAFT-41 [Q3]: Track corners of 135 degrees or more"
+count = 2
+[[row.fail]]
+shape = "track"
+from = [0, 0]
+to = [2, 0]
+width = 0.2
+layer = "F.Cu"
+net = "a"
+[[row.fail]]
+shape = "track"
+from = [2, 0]
+to = [2, 1.5]
+width = 0.2
+layer = "F.Cu"
+net = "a"
+[[row.pass]]
+shape = "track"
+from = [0, 0]
+to = [2, 0]
+width = 0.2
+layer = "F.Cu"
+net = "a"
+[[row.pass]]
+shape = "track"
+from = [2, 0]
+to = [3.5, 1.5]
+width = 0.2
+layer = "F.Cu"
+net = "a"
+
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-43 [Q2]: Track width from the series"
+rule = "OpenDAP CRAFT-43 [Q2]: Track width from the series"
+[[row.fail]]
+shape = "track"
+from = [0, 0]
+to = [3, 0]
+width = 0.12
+layer = "F.Cu"
+[[row.pass]]
+shape = "track"
+from = [0, 0]
+to = [3, 0]
+width = 0.15
+layer = "F.Cu"
+
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-45 [Q2]: Via from the set"
+rule = "OpenDAP CRAFT-45 [Q2]: Via from the set"
+[[row.fail]]
+shape = "via"
+at = [1, 0]
+drill = 0.2
+diameter = 0.45
+[[row.pass]]
+shape = "via"
+at = [1, 0]
+drill = 0.2
+diameter = 0.46
+
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-47 [Q4]: No track segment shorter than 0.1 mm"
+rule = "OpenDAP CRAFT-47 [Q4]: No track segment shorter than 0.1 mm"
+[[row.fail]]
+shape = "track"
+from = [0, 0]
+to = [0.09, 0]
+width = 0.2
+layer = "F.Cu"
+[[row.pass]]
+shape = "track"
+from = [0, 0]
+to = [0.11, 0]
+width = 0.2
+layer = "F.Cu"
+
+# --- Exemptions: copper that would fail CRAFT-40, -41, -43 and -47 must raise only what is not exempt
+[[row]]
+kind = "draw"
+label = "Exempt: impedance class *_90D (CRAFT-40, -43; corner and jog are not)"
+rule = "OpenDAP CRAFT-41 [Q3]: Track corners of 135 degrees or more"
+count = 2
+extra = { "OpenDAP CRAFT-47 [Q4]: No track segment shorter than 0.1 mm" = 1 }
+[[row.fail]]
+shape = "track"
+from = [0, 0]
+to = [3, 1.5]
+width = 0.12
+layer = "F.Cu"
+net = "a"
+net_prefix = "Z"
+[[row.fail]]
+shape = "track"
+from = [3, 1.5]
+to = [3.05, 1.5]
+width = 0.12
+layer = "F.Cu"
+net = "a"
+net_prefix = "Z"
+[[row.fail]]
+shape = "track"
+from = [3.05, 1.5]
+to = [3.05, -0.5]
+width = 0.12
+layer = "F.Cu"
+net = "a"
+net_prefix = "Z"
+
+[[row]]
+kind = "draw"
+label = "Not exempt: class BAT_SENSE ends in SE but is not an impedance class"
+rule = "OpenDAP CRAFT-43 [Q2]: Track width from the series"
+count = 3
+extra = { "OpenDAP CRAFT-40 [Q2]: Track segments at multiples of 45 degrees" = 1, "OpenDAP CRAFT-41 [Q3]: Track corners of 135 degrees or more" = 2, "OpenDAP CRAFT-47 [Q4]: No track segment shorter than 0.1 mm" = 1 }
+[[row.fail]]
+shape = "track"
+from = [0, 0]
+to = [3, 1.5]
+width = 0.12
+layer = "F.Cu"
+net = "a"
+net_prefix = "S"
+[[row.fail]]
+shape = "track"
+from = [3, 1.5]
+to = [3.05, 1.5]
+width = 0.12
+layer = "F.Cu"
+net = "a"
+net_prefix = "S"
+[[row.fail]]
+shape = "track"
+from = [3.05, 1.5]
+to = [3.05, -0.5]
+width = 0.12
+layer = "F.Cu"
+net = "a"
+net_prefix = "S"
+
+[[row]]
+kind = "draw"
+label = "Exempt: rule area BGA_ESCAPE (CRAFT-40, -41, -43, -47)"
+[[row.fail]]
+shape = "rule_area"
+name = "BGA_ESCAPE"
+from = [-0.5, -1.0]
+to = [3.6, 2.0]
+[[row.fail]]
+shape = "track"
+from = [0, 0]
+to = [3, 1.5]
+width = 0.12
+layer = "F.Cu"
+net = "a"
+[[row.fail]]
+shape = "track"
+from = [3, 1.5]
+to = [3.05, 1.5]
+width = 0.12
+layer = "F.Cu"
+net = "a"
+[[row.fail]]
+shape = "track"
+from = [3.05, 1.5]
+to = [3.05, -0.5]
+width = 0.12
+layer = "F.Cu"
+net = "a"
+
+# --- Flex (§14): bend zones. The failing object sits in a BEND rule area, the passing one in a rule area named
+# otherwise, which must raise nothing.
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-205 [Q1]: No via in a bend zone"
+rule = "OpenDAP CRAFT-205 [Q1]: No via in a bend zone"
+[[row.fail]]
+shape = "rule_area"
+name = "BEND1_R1.7_A180_S"
+from = [-1, -1.5]
+to = [4, 1.5]
+[[row.fail]]
+shape = "via"
+at = [1, 0]
+drill = 0.2
+diameter = 0.46
+[[row.pass]]
+shape = "rule_area"
+name = "FLEX_ZONE"
+from = [-1, -1.5]
+to = [4, 1.5]
+[[row.pass]]
+shape = "via"
+at = [1, 0]
+drill = 0.2
+diameter = 0.46
+
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-205 [Q1]: No pad in a bend zone"
+rule = "OpenDAP CRAFT-205 [Q1]: No pad in a bend zone"
+[[row.fail]]
+shape = "rule_area"
+name = "BEND1_R1.7_A180_S"
+from = [-1, -1.5]
+to = [4, 1.5]
+[[row.fail]]
+shape = "footprint"
+at = [1, 0]
+attr = "smd"
+pads = [{ at = [1, 0], size = 0.5 }]
+[[row.pass]]
+shape = "rule_area"
+name = "FLEX_ZONE"
+from = [-1, -1.5]
+to = [4, 1.5]
+[[row.pass]]
+shape = "footprint"
+at = [1, 0]
+attr = "smd"
+pads = [{ at = [1, 0], size = 0.5 }]
+
+# the pad lies outside the zone; only the courtyard reaches into it
+[[row]]
+kind = "draw"
+label = "OpenDAP CRAFT-205 [Q1]: No footprint in a bend zone"
+rule = "OpenDAP CRAFT-205 [Q1]: No footprint in a bend zone"
+[[row.fail]]
+shape = "rule_area"
+name = "BEND1_R1.7_A180_S"
+from = [-1, -1.5]
+to = [4, 1.5]
+[[row.fail]]
+shape = "footprint"
+at = [5.5, 0]
+attr = "smd"
+pads = [{ at = [5.5, 0], size = 0.5 }]
+courtyard = [[3.5, -0.5], [6.0, 0.5]]
+[[row.pass]]
+shape = "rule_area"
+name = "FLEX_ZONE"
+from = [-1, -1.5]
+to = [4, 1.5]
+[[row.pass]]
+shape = "footprint"
+at = [5.5, 0]
+attr = "smd"
+pads = [{ at = [5.5, 0], size = 0.5 }]
+courtyard = [[3.5, -0.5], [6.0, 0.5]]
