@@ -31,6 +31,15 @@ repos:
         args: [kicad/docs/specs/pcb-craft-standard.md]
       - id: craft-limits-current
         args: [kicad/generator/craft-limits.toml]
+      # The library generators run from the pinned tools release (HL-19): each checks its generated files.
+      - id: kigen-current
+        args: [--data, kicad/generator, --out, kicad, --manifest, parts/manifest.toml]
+      - id: bga-current
+        args: [--data, kicad/generator, --out, kicad]
+      - id: generic-current
+        args: [--data, kicad/generator, --out, kicad]
+      - id: fpctail-current
+        args: [--data, kicad/generator, --out, kicad]
   - repo: https://github.com/DavidAnson/markdownlint-cli2
     rev: v0.24.0
     hooks:
@@ -43,12 +52,6 @@ repos:
         language: system
         files: ^kicad/colour-themes/
         pass_filenames: false
-      - id: kigen-lands
-        name: kigen lands and check (kigen.py --check, test_lands, test_craftlimits)
-        entry: sh -c 'cd kicad/generator && python3 kigen.py --check && python3 -m unittest test_lands test_craftlimits'
-        language: system
-        pass_filenames: false
-        files: ^kicad/generator/(lands/|lands\.py|kigen\.py|test_lands\.py|craft-limits\.toml|craftlimits\.py|test_craftlimits\.py)
       - id: requirements-current-freecad
         name: freecad requirements README rendered (odw req render --check)
         entry: odw req render freecad/docs/requirements/requirements.toml --check

@@ -1,5 +1,5 @@
 # LT3045EDD#TRPBF: the datasheet's pin table, transcribed as printed (a second reading for
-# test_library.py test_pins_match_datasheet; the symbol's pins come from ../LT3045EDD.toml).
+# odw library test, test_pins_match_datasheet; the symbol's pins come from ../LT3045EDD.toml).
 
 datasheet_rev = "Rev. D"
 cite = "DD package, 10-lead DFN 3 × 3 mm (LT3045 Rev. D, p. 2; pin functions p. 12–13)"

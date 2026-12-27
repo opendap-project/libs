@@ -1,5 +1,5 @@
 # DRV2605LDGSR: the datasheet's pin table, transcribed as printed (a second reading for
-# test_library.py test_pins_match_datasheet; the symbol's pins come from ../DRV2605LDGSR.toml).
+# odw library test, test_pins_match_datasheet; the symbol's pins come from ../DRV2605LDGSR.toml).
 
 datasheet_rev = "SLOS854D"
 cite = "DGS pin numbers (SLOS854D p. 5, pin functions)"

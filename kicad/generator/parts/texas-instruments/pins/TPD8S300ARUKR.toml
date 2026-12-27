@@ -1,5 +1,5 @@
 # TPD8S300ARUKR: the datasheet's pin table, transcribed as printed (a second reading for
-# test_library.py test_pins_match_datasheet; the symbol's pins come from ../TPD8S300ARUKR.toml).
+# odw library test, test_pins_match_datasheet; the symbol's pins come from ../TPD8S300ARUKR.toml).
 
 datasheet_rev = "SLVSEL9"
 cite = "WQFN-20 (RUK), top view (Pin Functions, pp. 3–4)"

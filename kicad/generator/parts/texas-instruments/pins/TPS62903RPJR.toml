@@ -1,5 +1,5 @@
 # TPS62903RPJR: the datasheet's pin table, transcribed as printed (a second reading for
-# test_library.py test_pins_match_datasheet; the symbol's pins come from ../TPS62903RPJR.toml).
+# odw library test, test_pins_match_datasheet; the symbol's pins come from ../TPS62903RPJR.toml).
 
 datasheet_rev = "SLVSES3A"
 cite = "SLVSES3A, p. 3, Figure 5-1 and Table 5-1"

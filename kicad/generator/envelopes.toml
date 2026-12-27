@@ -1,6 +1,6 @@
 # 3D envelope models for lands the library does not draw: KiCad stock footprints whose KiCad 10
-# library ships no model, and project lands of OpenDAP boards. kigen.py writes each entry to
-# generator/models/<key>/<name>.json; model.py builds 3dmodels/<key>.3dshapes/<name>.step.
+# library ships no model, and project lands of OpenDAP boards. odw library kigen writes each entry to
+# generator/models/<key>/<name>.json; odw library models builds 3dmodels/<key>.3dshapes/<name>.step.
 #
 # Each entry: key (maker library), name (the STEP file name; a consumer's footprint references
 # ${OPENDAP_KICAD_3DMODELS}/<key>.3dshapes/<name>.step), cite (document, revision, page; maxima

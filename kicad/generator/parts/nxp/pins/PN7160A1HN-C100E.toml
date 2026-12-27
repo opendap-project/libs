@@ -1,5 +1,5 @@
 # PN7160A1HN/C100E: the datasheet's pin table, transcribed as printed (a second reading for
-# test_library.py test_pins_match_datasheet; the symbol's pins come from ../PN7160A1HN-C100E.toml).
+# odw library test, test_pins_match_datasheet; the symbol's pins come from ../PN7160A1HN-C100E.toml).
 
 datasheet_rev = "Rev. 4.2, 22 July 2026"
 cite = "HVQFN40 pin numbers (DS p. 15, Figure 6, transparent top view; pp. 15–16, Table 7)"

@@ -1,15 +1,16 @@
 # BGA parts
 
-Data for `generator/bga.py`, which builds the BGA parts of this library: the RK3566 SoC (`rockchip/`), the K4UBE3D4AB-MGCL LPDDR4X and the KLMBG2JETD-B041 / KLMAG1JETD-B041 eMMC (`samsung/`), and the MT53E1G32D2FW-046 LPDDR4X (`micron/`), whose land also takes the CXMT CXDB5CBAM-MA-B second source (T1 board ADR 0022). The data files are the reviewed source; the symbols, footprints and STEP models are generated from them and never edited by hand.
+Data for `odw library bga` (tools `electronics/library/bga.py`), which builds the BGA parts of this library: the RK3566 SoC (`rockchip/`), the K4UBE3D4AB-MGCL LPDDR4X and the KLMBG2JETD-B041 / KLMAG1JETD-B041 eMMC (`samsung/`), and the MT53E1G32D2FW-046 LPDDR4X (`micron/`), whose land also takes the CXMT CXDB5CBAM-MA-B second source (T1 board ADR 0022). The data files are the reviewed source; the symbols, footprints and STEP models are generated from them and never edited by hand.
 
 ## Use
 
+From the repository root:
+
 ```sh
-python3 generator/bga.py            # symbols/<key>.kicad_sym, footprints/<key>.pretty/, *.model.json
-KIGEN_ROOT=$PWD /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd generator/bga_model.py
-                                    # 3dmodels/<key>.3dshapes/<footprint>.step
-python3 generator/test_bga.py       # the second reading below
-python3 generator/bga.py --check    # exits 1 if a generated file is stale
+odw library bga --data kicad/generator --out kicad            # symbols/<key>.kicad_sym, footprints/<key>.pretty/, *.model.json
+odw library models --out kicad                                # 3dmodels/<key>.3dshapes/<footprint>.step (FreeCAD)
+odw library test --data kicad/generator --out kicad test_bga  # the second reading below
+odw library bga --data kicad/generator --out kicad --check    # exits 1 if a generated file is stale (the bga-current hook)
 ```
 
 Python 3.11 or later (`tomllib`). Optional: `pdfplumber` and the datasheets in the local parts cache (`~/.cache/opendap/parts/`, parts/manifest.toml) for the PDF re-extraction; KiCad 10 for the load check.
@@ -22,7 +23,7 @@ Python 3.11 or later (`tomllib`). Optional: `pdfplumber` and the datasheets in t
 | `<Part>-pins.csv` | Every ball: ball number, pad name verbatim, IO power domain where the datasheet gives one, page | The datasheet's pin list table |
 | `<Part>-ballmap.txt` | The ball-map figure transcribed cell by cell (`o` ball, `-` no ball) | The datasheet's ball-map figure |
 
-## Second reading (`test_bga.py`)
+## Second reading (`test_bga`)
 
 The test does not import the generator and does not read `[[grid]]`. It parses the committed `.kicad_mod` and `.kicad_sym` files and checks them against the other transcriptions of the same datasheet:
 

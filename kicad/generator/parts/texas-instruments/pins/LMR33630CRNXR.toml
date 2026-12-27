@@ -1,5 +1,5 @@
 # LMR33630CRNXR: the datasheet's pin table, transcribed as printed (a second reading for
-# test_library.py test_pins_match_datasheet; the symbol's pins come from ../LMR33630CRNXR.toml).
+# odw library test, test_pins_match_datasheet; the symbol's pins come from ../LMR33630CRNXR.toml).
 
 datasheet_rev = "SNVSAN3F"
 cite = "SNVSAN3F, p. 5, Figure 6-2 and Table 6-1 (RNX)"

@@ -3,7 +3,7 @@
 # Transcribed from the drawing, cell by cell: 'o' = a ball, '-' = no ball. Columns 1..12 left to
 # right, rows A..AB top to bottom (no I, O, Q, S, X, Z). The drawing shows ten balls per row in
 # columns 1-5 and 8-12 and no balls in rows L and M. Second reading of the ball set for
-# test_bga.py; the names come from the ballout table, p. 10.
+# test_bga (odw library test); the names come from the ballout table, p. 10.
 A  |ooooo--ooooo|
 B  |ooooo--ooooo|
 C  |ooooo--ooooo|

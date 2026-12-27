@@ -1,4 +1,4 @@
-# RK3566 application processor, FCCSP565L. Read by generator/bga.py; checked by generator/test_bga.py.
+# RK3566 application processor, FCCSP565L. Read by odw library bga; checked by test_bga (odw library test).
 # Every number cites its source. DS = Rockchip RK3566 Datasheet Rev 1.1, 2021-03-05 (parts/
 # manifest.toml, sha256 1bc4aa39...7451280; not redistributable, fetched into the local cache).
 
@@ -156,7 +156,7 @@ name_re = "^(XIN24M|nPOR|SARADC_VIN|PCIE20_RX|USB3_HOST1_SSRX|MIPI_CSI_RX|USB_OT
 type = "passive"
 name_re = "."
 
-# The drawing's primary dimensions, for the independent check in generator/test_bga.py (it
+# The drawing's primary dimensions, for the independent check in test_bga (odw library test) (it
 # recomputes every ball centre from these, not from [[grid]]). DS p. 21, Fig. 2-3.
 [[drawing]]
 prefix = ""

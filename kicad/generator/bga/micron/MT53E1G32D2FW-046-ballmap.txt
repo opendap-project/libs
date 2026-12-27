@@ -4,7 +4,7 @@
 # 1..12 left to right, rows A..AB top to bottom (no I, O, Q, S, X, Z). The drawing shows ten balls
 # per row in columns 1-5 and 8-12 and no balls in rows L and M. The CXMT CXDB5CBAM-MA-B second
 # source has the same set (CXMT datasheet V1.0, p. 10, Figure 2-1). Second reading of the ball set
-# for test_bga.py; the names come from the ballout figure, p. 32.
+# for test_bga (odw library test); the names come from the ballout figure, p. 32.
 A  |ooooo--ooooo|
 B  |ooooo--ooooo|
 C  |ooooo--ooooo|

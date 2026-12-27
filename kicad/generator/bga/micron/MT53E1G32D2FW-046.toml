@@ -1,5 +1,5 @@
 # MT53E1G32D2FW-046 LPDDR4X SDRAM, 200-ball TFBGA 10 x 14.5 mm (package code FW). Read by
-# generator/bga.py; checked by generator/test_bga.py. Every number cites its source. DS = Micron
+# odw library bga; checked by test_bga (odw library test). Every number cites its source. DS = Micron
 # z42n "LPDDR4X/LPDDR4 SDRAM" data sheet (MT53E1G16D1, MT53E1G32D2, ...), Rev. C 02/2023, 314 pages,
 # design revision :C (parts/manifest.toml, sha256 da659aad...cff17e39; distributor copy, not
 # redistributable, fetched into the local cache). Page numbers are the printed ones; the PDF's

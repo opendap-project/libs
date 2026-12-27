@@ -1,5 +1,5 @@
-# K4UBE3D4AB-MGCL LPDDR4X SDRAM, 200FBGA 10 x 15 mm. Read by generator/bga.py; checked by
-# generator/test_bga.py. Every number cites its source. DS = Samsung K4UBE3D4AB-MGCL datasheet,
+# K4UBE3D4AB-MGCL LPDDR4X SDRAM, 200FBGA 10 x 15 mm. Read by odw library bga; checked by
+# test_bga (odw library test). Every number cites its source. DS = Samsung K4UBE3D4AB-MGCL datasheet,
 # Rev. 1.0, Aug. 2021, 108 pages (parts/manifest.toml, sha256 7bb0223d...25641e1d2dccd2df;
 # distributor copy from LCSC, not redistributable, fetched into the local cache). Samsung's
 # product page lists the part as discontinued (read 2026-10-24).

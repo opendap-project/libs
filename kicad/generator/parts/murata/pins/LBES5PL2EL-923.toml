@@ -1,5 +1,5 @@
 # LBES5PL2EL-923: the datasheet's pin table, transcribed as printed (a second reading for
-# test_library.py test_pins_match_datasheet; the symbol's pins come from ../LBES5PL2EL-923.toml).
+# odw library test, test_pins_match_datasheet; the symbol's pins come from ../LBES5PL2EL-923.toml).
 
 datasheet_rev = "Type 2EL Datasheet not obtained (403); pins from E2B-54-1953 Rev. 2.0, land from footprint DXF 2023-07-13"
 cite = "One row per pin, Type 2EL terminal names (E2B-54-1953 Table 3, pp. 10–11; positions in Figure 5, p. 9, top view)"

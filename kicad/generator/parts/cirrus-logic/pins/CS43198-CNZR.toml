@@ -1,5 +1,5 @@
 # CS43198-CNZR: the datasheet's pin table, transcribed as printed (a second reading for
-# test_library.py test_pins_match_datasheet; the symbol's pins come from ../CS43198-CNZR.toml).
+# odw library test, test_pins_match_datasheet; the symbol's pins come from ../CS43198-CNZR.toml).
 
 datasheet_rev = "DS1156F2"
 cite = "40-pin QFN, 5 mm × 5 mm, 0.4 mm pitch, exposed pad (DS1156F2, Figure 1-1, p. 4; Table 10-1, p. 134). Pin functions from DS1156F2, Table 1-1, pp. 6–7"

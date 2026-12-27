@@ -1,5 +1,5 @@
 # TPS62136RGXR: the datasheet's pin table, transcribed as printed (a second reading for
-# test_library.py test_pins_match_datasheet; the symbol's pins come from ../TPS62136RGXR.toml).
+# odw library test, test_pins_match_datasheet; the symbol's pins come from ../TPS62136RGXR.toml).
 
 datasheet_rev = "SLVSDV2"
 cite = "SLVSDV2, p. 3, pin functions"

@@ -1,5 +1,5 @@
 # MAX98357AETE+T: the datasheet's pin table, transcribed as printed (a second reading for
-# test_library.py test_pins_match_datasheet; the symbol's pins come from ../MAX98357AETE.toml).
+# odw library test, test_pins_match_datasheet; the symbol's pins come from ../MAX98357AETE.toml).
 
 datasheet_rev = "19-6779 Rev 11"
 cite = "16-pin TQFN, Rev 11, Pin Description, p. 15"

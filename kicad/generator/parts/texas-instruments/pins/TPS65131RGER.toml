@@ -1,5 +1,5 @@
 # TPS65131RGER: the datasheet's pin table, transcribed as printed (a second reading for
-# test_library.py test_pins_match_datasheet; the symbol's pins come from ../TPS65131RGER.toml).
+# odw library test, test_pins_match_datasheet; the symbol's pins come from ../TPS65131RGER.toml).
 
 datasheet_rev = "SLVS493E"
 cite = "VQFN-24 (RGE), 4 mm × 4 mm, exposed thermal pad (pad 25) (SLVS493E, p. 3, Figure 5-1 and Table 5-1; p. 36, RGE0024B)"
