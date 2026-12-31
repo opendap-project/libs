@@ -22,7 +22,7 @@ Each maker has one key in lowercase kebab case (`texas-instruments`, `diodes-inc
 | Generator data | `kicad/generator/parts/<key>/`, `kicad/generator/bga/<key>/`, `library = "<key>"` |
 | Spec sheets | `parts/<key>/<MPN>.md` |
 
-The maker's display name is a field, never a key: `manufacturer` in the part data and in `parts/manifest.toml`, and the `Manufacturer` field of each symbol (`Texas Instruments`). The local parts cache follows the display name (`~/.cache/opendap/parts/<manufacturer>/<MPN>/`, named by `parts-sync.py`); the `pdf` path in a BGA part's `[check]` is relative to its maker's cache folder.
+The maker's display name is a field, never a key: `manufacturer` in the part data and in `parts/manifest.toml`, and the `Manufacturer` field of each symbol (`Texas Instruments`). The local parts cache follows the display name (`~/.cache/opendap/parts/<manufacturer>/<MPN>/`, named by `odw parts sync`); the `pdf` path in a BGA part's `[check]` is relative to its maker's cache folder.
 
 ## Tests
 

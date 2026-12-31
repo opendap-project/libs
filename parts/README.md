@@ -4,7 +4,7 @@ The manifest of every external file of the parts OpenDAP designs with: datasheet
 
 ## Layout
 
-- `manifest.toml` — every external file with its official URL, revision, date and sha256; fetch them into `~/.cache/opendap/parts/` with `toolkit/hardware/tools/parts-sync.py`
+- `manifest.toml` — every external file with its official URL, revision, date and sha256; fetch them into `~/.cache/opendap/parts/` with `odw parts sync`, which installs only what matches its sha256
 - `docs/`
 
 A part's public form is its manifest entries, its KiCad generator data (each value citing the datasheet page, with the datasheet's pin table beside it for the pin check) and the generated symbol, footprint and 3D model, all in [`kicad/`](../kicad/README.md) ([ADR 0002](docs/adr/0002-public-form-of-a-part.md)); mechanical parts are in [`freecad/`](../freecad/README.md).
