@@ -76,6 +76,7 @@ land_pattern = "manufacturer"
 land_pattern_cite = "DSE-0002657 Rev. 8 p. 8, Recommend soldering pad"
 body = { x = 1.6, y = 1.6, z = 0.35, standoff = 0.0, cite = "DSE-0002657 Rev. 8 p. 8: 1.6 x 1.6, side view 0.35" }
 body_offset = [0.0, 0.0]
+fab_outline = [[-0.8, -0.8], [0.4, -0.8], [0.8, -0.4], [0.8, 0.8], [-0.8, 0.8]]   # pin-1 chamfer at pad 1, top right (KLC F5.2)
 
 [[footprint.pads]]
 number = "1"
