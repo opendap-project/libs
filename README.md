@@ -10,7 +10,7 @@ OpenDAP's shared design libraries, one folder per tool, used by every OpenDAP ha
 | [`freecad/`](freecad/README.md) | FreeCAD parts (screws, inserts, connectors, battery, display modules, …) |
 | [`blender/`](blender/README.md) | Blender materials, models and scene setups |
 
-Consumers pin this repository by tag. Each folder keeps its own `docs/` (requirements, specs, ADRs) and `REUSE.toml`; the licence texts are in `LICENSES/`. The folders came from the former `kicad-lib`, `parts-lib`, `freecad-lib` and `blender-lib` repositories with their history ([RFC 0017](https://github.com/opendap-project/rfcs/blob/main/text/0017-naming-and-topology.md)).
+Consumers pin this repository by tag. Each folder keeps its own `docs/` (requirements, specs, ADRs); the licence texts are in `LICENSES/`. The folders came from the former `kicad-lib`, `parts-lib`, `freecad-lib` and `blender-lib` repositories with their history ([RFC 0017](https://github.com/opendap-project/rfcs/blob/main/text/0017-naming-and-topology.md)).
 
 ## Maker keys
 
@@ -31,4 +31,4 @@ Tests never inherit a hook's `GIT_*` variables: under pre-commit, git exports `G
 
 ## License
 
-This repository follows the [REUSE](https://reuse.software) layout: licence texts in `LICENSES/`, and each folder's `REUSE.toml` maps its paths. Copyright © 2026 The OpenDAP Project.
+This repository follows the [REUSE](https://reuse.software) layout: licence texts in `LICENSES/`, and the root `REUSE.toml` maps every path. Copyright © 2026 The OpenDAP Project.

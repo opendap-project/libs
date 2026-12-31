@@ -19,7 +19,7 @@ Every render made with this library follows the OpenDAP design language: matte g
 
 ## License
 
-This repository follows the [REUSE](https://reuse.software) layout: license texts live in `LICENSES/` and `REUSE.toml` maps each path to its license.
+This folder follows the [REUSE](https://reuse.software) layout: license texts live in the root's `LICENSES/` and the root's `REUSE.toml` maps each path to its license.
 
 - `opendap/`: **Creative Commons Attribution-ShareAlike 4.0** (`CC-BY-SA-4.0`)
 - `shared/`: **Creative Commons Attribution 4.0** (`CC-BY-4.0`), so others can use them in their own work freely
