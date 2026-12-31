@@ -2558,6 +2558,32 @@ sha256 = "00a9148c2958122200e8a93292e389392a795adcfe40562d6ca4f690d1e5d7d1"
 # Thin Film Chip Resistors, RT series 0.01 % to 1 % (RT0603BRD…L); the per-part entries above pin copies of V.16
 redistributable = false
 
+# Soldering notes the chip resistor data sheets refer to for their reflow conditions (2026-12-31).
+
+[[file]]
+id = "yageo/rc-l-series/other"
+mpn = "RC_L series"
+manufacturer = "Yageo"
+kind = "other"
+url = "https://yageogroup.com/content/Resource%20Library/Product%20Guide-Catalog/yageo_PYu-R_Mount_10_19050818_343.pdf"
+revision = "V.10"
+date = "2018-02-13"
+sha256 = "591634ace247f61e9c6a263ca1ac98d7672fc163f5e87334c3460956f5c68b7b"
+# Chip Resistor Surface Mount, Mounting: the soldering conditions and reflow profiles the RC_L and RT data sheets point to
+redistributable = false
+
+[[file]]
+id = "vishay/wsl-series/other"
+mpn = "WSL series"
+manufacturer = "Vishay"
+kind = "other"
+url = "https://www.vishay.com/docs/31052/smsolderingdale.pdf"
+revision = "Document 31052, Rev. 26-Jan-2021"
+date = "2021-01-26"
+sha256 = "aebc54304ff80d614e9249b6c6f7d3e10e78eb6cf7ff58f66534c4d461cb919a"
+# Soldering guidelines for surface mount devices (Vishay Dale), the solder profile the WSL data sheet points to
+redistributable = false
+
 # SMA edge-mount jack for the HAT flat cable's coupon fixture boards (2026-12-31).
 
 [[file]]

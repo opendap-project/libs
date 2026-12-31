@@ -24,7 +24,7 @@ msl_cite = "MSL handling not published (UNVERIFIED: MSL 3 taken as handled witho
 
 reflow_peak_min_c = 235
 reflow_passes = 2
-reflow_cite = "profile and paste not published (UNVERIFIED: 235 °C, the lowest SAC alloy peak in paste makers' data sheets, Kester NP505-HR 235-250 °C and Indium SiPaste C312HF 235-260 °C, read as search summaries only)"
+reflow_cite = "profile not published (UNVERIFIED for PCBWay: 235 °C, the minimum lead-free peak in Vishay document 31052 Rev. 26-Jan-2021 p. 2, after J-STD-020C, and the lower process limit of Yageo's SnAgCu profile, Chip Resistor Mounting V.10 p. 7, Fig. 7)"
 
 [second_side]
 max_mg_per_mm2 = 46.5
