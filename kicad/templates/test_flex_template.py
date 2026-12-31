@@ -49,7 +49,7 @@ class FlexTemplate(unittest.TestCase):
         with open(os.path.join(FLEX, "flex.dru.toml"), "rb") as fh:
             dru = tomllib.load(fh)
         for src in dru["sources"]:
-            rel = src.split("hardware/lib/opendap/kicad/", 1)[1]
+            rel = src.split("${ODAP_LIBS_DIR}/kicad/", 1)[1]
             self.assertTrue(os.path.exists(os.path.join(KICAD, rel)), src)
 
     @unittest.skipUnless(os.path.exists(KICAD_PY), "KiCad's Python not found")

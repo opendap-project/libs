@@ -11,4 +11,4 @@ priority = "must"
 status = "confirmed"
 
 [[block]]
-markdown = ""
+markdown = "\n## Context\n\n- [RFC 0017](https://github.com/opendap-project/rfcs/blob/main/text/0017-naming-and-topology.md): the former `freecad-lib` repository is the `freecad/` folder of the `libs` root; mechanical projects consume it through a pinned tag of `libs` (`[consumes] libs`, `$ODAP_LIBS_DIR`), not a submodule.\n"

@@ -9,7 +9,7 @@ OpenDAP's own FreeCAD parts library (screws, inserts, connectors, battery, displ
 
 ## Use
 
-OpenDAP repositories add this library as a git submodule, pinned to a tag, at `lib/opendap` inside their mechanics folder (for example `case/lib/opendap`), and link parts from it.
+A consumer pins the `libs` repository by tag in its `component.toml` (`[consumes]`, the [component export contract](https://github.com/opendap-project/tools/blob/main/core/docs/specs/component-export.md)) and reads the workspace's one `libs` checkout at that tag, `$ODAP_LIBS_DIR`; it keeps no copy and no git submodule ([RFC 0017](https://github.com/opendap-project/rfcs/blob/main/text/0017-naming-and-topology.md)). Mechanical projects link parts from `$ODAP_LIBS_DIR/freecad/parts/`.
 
 ## License
 

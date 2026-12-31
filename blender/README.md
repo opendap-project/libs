@@ -11,7 +11,7 @@ OpenDAP's own Blender asset library: materials, models and scene setups (lightin
 
 ## Use
 
-OpenDAP repositories add this library as a git submodule, pinned to a tag, at `lib/opendap` inside their renders folder (for example `renders/lib/opendap`), and **link** assets from it so that a change here propagates to every render.
+A consumer pins the `libs` repository by tag in its `component.toml` (`[consumes]`, the [component export contract](https://github.com/opendap-project/tools/blob/main/core/docs/specs/component-export.md)) and reads the workspace's one `libs` checkout at that tag, `$ODAP_LIBS_DIR`; it keeps no copy and no git submodule ([RFC 0017](https://github.com/opendap-project/rfcs/blob/main/text/0017-naming-and-topology.md)). Renders **link** assets from `$ODAP_LIBS_DIR/blender/`, so that a change here propagates to every render at the consumer's next pin.
 
 ## Rendering rules
 

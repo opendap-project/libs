@@ -17,7 +17,7 @@ OpenDAP's own KiCad library: symbols, footprints, 3D models and fab design rules
 
 ## Use
 
-OpenDAP repositories add the `libs` repository as a git submodule at `hardware/lib/opendap`, pinned to a tag, and reference this folder from their library tables with `${KIPRJMOD}/../lib/opendap/kicad/…`. Footprints find their 3D models through the project text variable `OPENDAP_KICAD_3DMODELS`, which a consumer sets in its `.kicad_pro` (`text_variables`), for example to `${KIPRJMOD}/../lib/opendap/kicad/3dmodels`.
+A consumer pins the `libs` repository by tag in its `component.toml` (`[consumes]`, the [component export contract](https://github.com/opendap-project/tools/blob/main/core/docs/specs/component-export.md)) and reads the workspace's one `libs` checkout at that tag, `$ODAP_LIBS_DIR`; it keeps no copy and no git submodule ([RFC 0017](https://github.com/opendap-project/rfcs/blob/main/text/0017-naming-and-topology.md)). Library tables reference this folder through the KiCad path variable `${ODAP_LIBS_DIR}` (`${ODAP_LIBS_DIR}/kicad/…`), which the electronics tools set from the pin before KiCad runs. Footprints find their 3D models through the project text variable `OPENDAP_KICAD_3DMODELS`, which a consumer sets in its `.kicad_pro` (`text_variables`) to `${ODAP_LIBS_DIR}/kicad/3dmodels`.
 
 ## License
 

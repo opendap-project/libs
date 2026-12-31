@@ -8,3 +8,4 @@
 ## Context
 
 - [RFC 0005](https://github.com/opendap-project/rfcs/blob/main/text/0005-blackbird-ui.md): renders follow the Engineered Matter design system of Blackbird UI; the `blackbird-ui` repository has since become the `ui/` folder of the `blackbird` repository, where the links point.
+- [RFC 0017](https://github.com/opendap-project/rfcs/blob/main/text/0017-naming-and-topology.md): the former `blender-lib` repository is the `blender/` folder of the `libs` root; renders consume it through a pinned tag of `libs` (`[consumes] libs`, `$ODAP_LIBS_DIR`), not a submodule.
