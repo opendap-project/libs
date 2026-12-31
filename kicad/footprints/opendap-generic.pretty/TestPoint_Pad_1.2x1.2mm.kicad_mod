@@ -5,7 +5,7 @@
 	(descr "SMD rectangular pad as test point or spring contact, square 1.2 mm side length")
 	(tags "test point contact SMD pad rectangle square")
 	(property "Reference" "REF**"
-		(at 0 -1.8 0)
+		(at 0 -1.45 0)
 		(layer "F.SilkS")
 		(effects
 			(font
@@ -15,7 +15,7 @@
 		)
 	)
 	(property "Value" "TestPoint_Pad_1.2x1.2mm"
-		(at 0 1.8 0)
+		(at 0 1.45 0)
 		(layer "F.Fab")
 		(effects
 			(font
@@ -64,8 +64,8 @@
 		(layer "F.Fab")
 	)
 	(fp_rect
-		(start -1.1 -1.1)
-		(end 1.1 1.1)
+		(start -0.75 -0.75)
+		(end 0.75 0.75)
 		(stroke
 			(width 0.05)
 			(type solid)
