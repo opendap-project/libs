@@ -6,5 +6,5 @@ mpn = "DMP3099L-7"
 manufacturer = "Diodes Inc."
 datasheet = "https://www.diodes.com/assets/Datasheets/DMP3099L.pdf"
 datasheet_rev = "DS36081 Rev. 5-2"
-lifecycle = { status = "Active", source = "Diodes product page DMP3099L (Purchase and Availability)", read = "2026-12-31", note = "PCN-2841 is a process change (mold compound, bond wire), not an end of life" }
+lifecycle = { status = "Active", source = "Diodes product page DMP3099L (status table)", read = "2026-12-31", note = "PCN-2841 is a process change (mold compound, bond wire), not an end of life" }
 second_sources = []
