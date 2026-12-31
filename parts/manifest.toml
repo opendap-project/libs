@@ -2505,7 +2505,7 @@ date = "2026-02-19"
 sha256 = "f73da3ff93f0d62d3f499db1a0f87903cef70b0a1e2131fad4b14747ff837bab"
 redistributable = false
 
-# Yageo series datasheets from the manufacturer (2026-12-31). The per-MPN entries above pin LCSC copies of earlier
+# Yageo series datasheets from the manufacturer (2026-12-31). The per-part entries above pin distributor copies of earlier
 # revisions, which the spec sheets read.
 
 [[file]]
@@ -2517,7 +2517,7 @@ url = "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_
 revision = "V.14"
 date = "2025-11-14"
 sha256 = "7b6f0ae72708ca4b38126f84b5407a3e970a94cb60bc1a0afdaeb25a23d839bb"
-# General Purpose Chip Resistors, RC_L series (RC0603FR-07…L); the LCSC copies above are V.12
+# General Purpose Chip Resistors, RC_L series (RC0603FR-07…L); the per-part entries above pin copies of V.12
 redistributable = false
 
 [[file]]
@@ -2529,5 +2529,5 @@ url = "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS
 revision = "V.17"
 date = "2026-02-12"
 sha256 = "00a9148c2958122200e8a93292e389392a795adcfe40562d6ca4f690d1e5d7d1"
-# Thin Film Chip Resistors, RT series 0.01 % to 1 % (RT0603BRD…L); the LCSC copies above are V.16
+# Thin Film Chip Resistors, RT series 0.01 % to 1 % (RT0603BRD…L); the per-part entries above pin copies of V.16
 redistributable = false
