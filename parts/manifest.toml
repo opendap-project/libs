@@ -2558,3 +2558,353 @@ date = "2019-01-25"
 sha256 = "2392a3b12682254a65e46fe87004c952c711505444dd42250ea48dcec9eb8b2a"
 # SMA series product specification (impedance, materials, processing)
 redistributable = false
+
+# Murata GRM reference sheets of the generic capacitors (2026-12-31), from pim.murata.com.
+
+[[file]]
+id = "murata/grm0335c1h100ja01d/datasheet"
+mpn = "GRM0335C1H100JA01D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM0335C1H100JA01-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM0335C1H100JA01-01A"
+date = "2026-06-13"
+sha256 = "7048a75183a9dfb9ca77347a24604b1cc3290c1cfbe795baa2801acf006e89ff"
+# Murata reference sheet of GRM0335C1H100JA01 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm033r61a104ke15d/datasheet"
+mpn = "GRM033R61A104KE15D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM033R61A104KE15-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM033R61A104KE15-01A"
+date = "2026-06-17"
+sha256 = "9afd88b3329afb493a50b651fb006105bc9b74a1d4e875c8e84e28a838761a92"
+# Murata reference sheet of GRM033R61A104KE15 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm1555c1h100ja01d/datasheet"
+mpn = "GRM1555C1H100JA01D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H100JA01-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM1555C1H100JA01-01A"
+date = "2026-06-13"
+sha256 = "5f487d20c0b95ac37d981491d969c8061e7a6cd3976070d3165ce3aeb72964e1"
+# Murata reference sheet of GRM1555C1H100JA01 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm1555c1h121ja01d/datasheet"
+mpn = "GRM1555C1H121JA01D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H121JA01-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM1555C1H121JA01-01A"
+date = "2026-06-13"
+sha256 = "1ebeb73ffbfc8738ec35a1446c56fd13a1ec1fc78ea413370bc91c450ad56df1"
+# Murata reference sheet of GRM1555C1H121JA01 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm1555c1h150ja01d/datasheet"
+mpn = "GRM1555C1H150JA01D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H150JA01-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM1555C1H150JA01-01A"
+date = "2026-06-13"
+sha256 = "c0ec67c96a26f56d3d2dbb4c6b5aa6536f100e74c6919f3079c8604abe655a15"
+# Murata reference sheet of GRM1555C1H150JA01 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm1555c1h220ja01d/datasheet"
+mpn = "GRM1555C1H220JA01D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H220JA01-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM1555C1H220JA01-01A"
+date = "2026-06-13"
+sha256 = "25192d46bc6ca4a47fecc3204bb16207213d5329ea3b090f243ab2f20a65fc4d"
+# Murata reference sheet of GRM1555C1H220JA01 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm1555c1h562je01d/datasheet"
+mpn = "GRM1555C1H562JE01D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H562JE01-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM1555C1H562JE01-01A"
+date = "2026-06-16"
+sha256 = "517c5740316c2f3841e244f6cfa2caa5d0fbcd1d43a99d421c47299746c4aff1"
+# Murata reference sheet of GRM1555C1H562JE01 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm155c71a105ke11d/datasheet"
+mpn = "GRM155C71A105KE11D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155C71A105KE11-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM155C71A105KE11-01A"
+date = "2026-06-24"
+sha256 = "ce9882fb991b98eaa6035b2205dc0a7bfd52e1b0cd5fd6228a8c385493a2c1d0"
+# Murata reference sheet of GRM155C71A105KE11 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm155r61a224ke19d/datasheet"
+mpn = "GRM155R61A224KE19D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R61A224KE19-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM155R61A224KE19-01A"
+date = "2026-06-13"
+sha256 = "0c5bc5ae366f0e3c888874a8dd000e71ea54b575881356d825e5e65fd491cd74"
+# Murata reference sheet of GRM155R61A224KE19 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm155r61a474ke15d/datasheet"
+mpn = "GRM155R61A474KE15D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R61A474KE15-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM155R61A474KE15-01A"
+date = "2026-06-15"
+sha256 = "4f24268e460cbd50012ee43ed3abb4a30b585683a03811c4997ceaec1f499086"
+# Murata reference sheet of GRM155R61A474KE15 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm155r61a475meaad/datasheet"
+mpn = "GRM155R61A475MEAAD"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R61A475MEAA-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM155R61A475MEAA-01A"
+date = "2026-06-15"
+sha256 = "56eeb7c1e6f59fa06eee16875a8e0e1c0fccd3f33ea422add08b6cb31ecb8042"
+# Murata reference sheet of GRM155R61A475MEAA (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm155r61c225ke11d/datasheet"
+mpn = "GRM155R61C225KE11D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R61C225KE11-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM155R61C225KE11-01A"
+date = "2026-06-15"
+sha256 = "09be0abe51b996d758c7aff692a587252461e9d571dc15a68e7800cb70cedd8d"
+# Murata reference sheet of GRM155R61C225KE11 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm155r61e105ka12d/datasheet"
+mpn = "GRM155R61E105KA12D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R61E105KA12-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM155R61E105KA12-01A"
+date = "2026-06-15"
+sha256 = "1f30f06dbc1b4ea7570eda5fe94512b801e3a404cc2e2f2151aaa7e6bfbcf3c5"
+# Murata reference sheet of GRM155R61E105KA12 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm155r71c104ka88d/datasheet"
+mpn = "GRM155R71C104KA88D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71C104KA88-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM155R71C104KA88-01A"
+date = "2026-06-17"
+sha256 = "530d3a4bf8e67af48379d3d027c23f87d1433a5c59abc51d313dada0d9e4b031"
+# Murata reference sheet of GRM155R71C104KA88 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm155r71c473ka01d/datasheet"
+mpn = "GRM155R71C473KA01D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71C473KA01-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM155R71C473KA01-01A"
+date = "2026-06-17"
+sha256 = "92774c3486dcb66b906299fe895377e4f946507d3528f0d48cbf40c5d7d3abb3"
+# Murata reference sheet of GRM155R71C473KA01 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm155r71h102ka01d/datasheet"
+mpn = "GRM155R71H102KA01D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H102KA01-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM155R71H102KA01-01A"
+date = "2026-06-18"
+sha256 = "717054f9652ddc576d3361474ebd3983c47361dd82245c1a4ffa9b8c65ff707f"
+# Murata reference sheet of GRM155R71H102KA01 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm155r71h103ka88d/datasheet"
+mpn = "GRM155R71H103KA88D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H103KA88-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM155R71H103KA88-01A"
+date = "2026-06-18"
+sha256 = "7f6df06f2f3de797c5a8a1a78e9554288f39d4eb167f0cc86fea91ac178960ab"
+# Murata reference sheet of GRM155R71H103KA88 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm155r71h104ke14d/datasheet"
+mpn = "GRM155R71H104KE14D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H104KE14-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM155R71H104KE14-01A"
+date = "2026-06-18"
+sha256 = "1da5b5cca6bb7968fa872aa86aa2eb54631d4e4e3d8ce07eb32479ce755f05fe"
+# Murata reference sheet of GRM155R71H104KE14 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm155r71h332ka01d/datasheet"
+mpn = "GRM155R71H332KA01D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H332KA01-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM155R71H332KA01-01A"
+date = "2026-06-19"
+sha256 = "a2b82ac4303f1c1a19567171bca834ddc423116553098334f5ec0b304aca63e8"
+# Murata reference sheet of GRM155R71H332KA01 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm1885c1h101ja01d/datasheet"
+mpn = "GRM1885C1H101JA01D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1885C1H101JA01-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM1885C1H101JA01-01A"
+date = "2026-06-17"
+sha256 = "e40c8952c496ec7a35306361e4c7a0ee0413d2cc351c621d2d4c8468301881ed"
+# Murata reference sheet of GRM1885C1H101JA01 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm188r60j226mea0d/datasheet"
+mpn = "GRM188R60J226MEA0D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R60J226MEA0-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM188R60J226MEA0-01A"
+date = "2026-06-15"
+sha256 = "81b2ff771f8fb1e7121dfb6daf94834b3fb471f33ca893aee4f345de72c4ecb6"
+# Murata reference sheet of GRM188R60J226MEA0 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm188r60j476me15d/datasheet"
+mpn = "GRM188R60J476ME15D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R60J476ME15-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM188R60J476ME15-01A"
+date = "2026-06-10"
+sha256 = "68e06c585e5773651b4b04e552aedb7d2edfe01ad90b72d553f9b30026837383"
+# Murata reference sheet of GRM188R60J476ME15 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm188r61a226me15d/datasheet"
+mpn = "GRM188R61A226ME15D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61A226ME15-02A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM188R61A226ME15-02A"
+date = "2026-06-15"
+sha256 = "81b92610288dfaee5f4c9c8b387af9c8ad08b3759550fc78884b5c37ce12b49b"
+# Murata reference sheet of GRM188R61A226ME15 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm188r61e106ma73d/datasheet"
+mpn = "GRM188R61E106MA73D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61E106MA73-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM188R61E106MA73-01A"
+date = "2026-06-16"
+sha256 = "c846fde1ec50a1c6b192f362e6a63df5b41fb6370cd05c0318d83d24ab02e61b"
+# Murata reference sheet of GRM188R61E106MA73 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm188r71c474ka88d/datasheet"
+mpn = "GRM188R71C474KA88D"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R71C474KA88-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM188R71C474KA88-01A"
+date = "2026-06-16"
+sha256 = "3b00dadb6272e3d291dbe6c19d2ae949fefb651442094e0dac3e4663a12eeb40"
+# Murata reference sheet of GRM188R71C474KA88 (packaging code D); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm219r61c226me15l/datasheet"
+mpn = "GRM219R61C226ME15L"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM219R61C226ME15-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM219R61C226ME15-01A"
+date = "2026-06-24"
+sha256 = "59a86b2162fd8f8c2fccdaa4272e5d4801b97ac3795c80163cd7a80c9a4d1d41"
+# Murata reference sheet of GRM219R61C226ME15 (packaging code L); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm21br61c226me44l/datasheet"
+mpn = "GRM21BR61C226ME44L"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61C226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM21BR61C226ME44-01A"
+date = "2026-06-25"
+sha256 = "66acced820095374a29c9cfe019a3b7597b0240a1aa6c8da7069bca9fa392717"
+# Murata reference sheet of GRM21BR61C226ME44 (packaging code L); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm21br61e106ka73l/datasheet"
+mpn = "GRM21BR61E106KA73L"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61E106KA73-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM21BR61E106KA73-01A"
+date = "2026-06-25"
+sha256 = "230139e352266243a7075d09e68fc2cc4eab110c66618349a327ee7401f4e3ea"
+# Murata reference sheet of GRM21BR61E106KA73 (packaging code L); specifications "as of" the date
+redistributable = false
+
+[[file]]
+id = "murata/grm21br61e226me44l/datasheet"
+mpn = "GRM21BR61E226ME44L"
+manufacturer = "Murata"
+kind = "datasheet"
+url = "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61E226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
+revision = "GRM21BR61E226ME44-01A"
+date = "2026-06-25"
+sha256 = "67d9dcf36cc87d643fb7b2ff05612bfe42aeaa7a88aac6fe0c7e3fcf8fa10069"
+# Murata reference sheet of GRM21BR61E226ME44 (packaging code L); specifications "as of" the date
+redistributable = false

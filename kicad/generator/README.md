@@ -65,6 +65,10 @@ second_sources = [{ part = "TPS628691ARQYR", note = "on the same land" }]       
 
 A part a design places with a generic symbol on a land or a stock footprint (an inductor, a Schottky, a fuse, a switch) has no generator data, so its lifecycle and second sources live in a part record: one `[part]` table with `mpn`, `manufacturer`, `datasheet` and `datasheet_rev` (as the part record of `parts/manifest.toml` gives them), `lifecycle` and `second_sources` (both required, the shape above), optional `orderable` (the full ordering codes a design's BOM orders the part by, when they are more than the `mpn`: a crystal's frequency, tolerance and load option, for example; a design's MPN matches a record by its `mpn` or one of these codes exactly) and optional `notes`, and nothing else. A part that has generator data keeps the fields there, and a record of it is refused. `odw library kigen --check` checks the records with the other data. Generic capacitors and resistors chosen by value are not records.
 
+### Series records (`series/<key>/<series>.toml`)
+
+Generic capacitors and resistors chosen by value have no part record. A series record names a maker's series by its ordering-code prefixes, so a design's MPN finds the series datasheet and lifecycle: one `[series]` table with `name`, `manufacturer`, `codes` (prefixes of four characters or more, each ending in one `*`; two series of one maker never overlap), `datasheet` (the `parts/manifest.toml` file id of the series datasheet), optional `lifecycle` (the shape above; `Not stated` when the maker states none for the series) and optional `notes`. `odw pcb readiness` uses it for an MPN of the same manufacturer that starts with a prefix and has no part record; `odw library kigen --check` checks the schema. Series today: Yageo RC_L (the 0201 to 0805 codes the boards order).
+
 ### Pin table (`parts/<key>/pins/<part>.toml`)
 
 A second reading of the datasheet for the pin check, kept apart from the data that builds the symbol (the same split as the BGA parts' `<Part>-pins.csv`). The file has the part's file name and three keys, and the test rejects any other shape:

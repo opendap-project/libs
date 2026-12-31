@@ -1,0 +1,12 @@
+# Yageo RC_L series: general purpose thick-film chip resistors, chosen by value. A series record (odw pcb readiness):
+# the BOM's ordering codes that start with one of these prefixes take the series datasheet and lifecycle.
+# Codes: RC <size> <tolerance F = 1 %, J = 5 %> R (paper tape) - 07 (7-inch reel) <value> L, per the global part
+# number of the RC_L product specification V.14 (2025-11-14), "Ordering information".
+
+[series]
+name = "RC_L"
+manufacturer = "Yageo"
+codes = ["RC0201FR-07*", "RC0201JR-07*", "RC0402FR-07*", "RC0402JR-07*", "RC0603FR-07*", "RC0603JR-07*", "RC0805FR-07*"]
+datasheet = "yageo/rc-l-series/datasheet"
+lifecycle = { status = "Not stated", note = "Yageo's product specification gives no lifecycle status; the per-code status was not read" }
+notes = ["Only the sizes, tolerances and reel the boards order are listed; the series covers 0075 to 2512 and 0.1 to 5 %."]
