@@ -1,0 +1,32 @@
+# TestPoint_Pad_1.2x1.2mm: square SMD contact pad, 1.2 mm, for a spring contact
+# Source: KiCad's TestPoint_Pad_1.0x1.0mm (a bare pad with a mask opening and no paste), at 1.2 mm
+
+[land]
+datasheet = "~"
+polarised = false
+notes = [
+  "A bare copper pad, 1.2 x 1.2 mm, mask opening, no paste; excluded from the BOM and the position files.",
+  "A spring contact presses on it: the board's finish (ENIG) is its plating.",
+  "One land: no pin-1 mark (CRAFT-13); no 3D model.",
+]
+
+[footprint]
+name = "TestPoint_Pad_1.2x1.2mm"
+description = "SMD rectangular pad as test point or spring contact, square 1.2 mm side length"
+tags = "test point contact SMD pad rectangle square"
+attr = "exclude_from_pos_files exclude_from_bom"
+courtyard_class = "connector"
+land_pattern = "drawing"
+land_pattern_cite = "KiCad TestPoint_Pad_1.0x1.0mm geometry at 1.2 mm"
+body = { x = 1.2, y = 1.2, z = 0.035, standoff = 0.0, cite = "the pad itself" }
+model = false
+pads = [{ number = "1", at = [0.0, 0.0], size = [1.2, 1.2], shape = "rect", type = "smd", paste = false }]
+
+[[checks]]
+kind = "pad_count"
+value = 1
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [1.2, 1.2]
