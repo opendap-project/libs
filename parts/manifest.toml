@@ -2340,8 +2340,8 @@ redistributable = false
 # USB, display and I/O parts; added 2026-10-25.
 
 [[file]]
-id = "infineon/slb9673xu20fw2613xtma1/datasheet"
-mpn = "SLB9673XU20FW2613XTMA1"
+id = "infineon/slb9673xu20fw2625xtma1/datasheet"
+mpn = "SLB9673XU20FW2625XTMA1"
 manufacturer = "Infineon"
 kind = "datasheet"
 url = "https://www.farnell.com/datasheets/4146092.pdf"

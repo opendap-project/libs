@@ -195,7 +195,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "SLB9673XU20FW2613XTMA1"
+	(symbol "SLB9673XU20FW2625XTMA1"
 		(pin_names
 			(offset 1.016)
 		)
@@ -211,7 +211,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SLB9673XU20FW2613XTMA1"
+		(property "Value" "SLB9673XU20FW2625XTMA1"
 			(at -11.43 -40.64 0)
 			(effects
 				(font
@@ -256,7 +256,7 @@
 				)
 			)
 		)
-		(property "MPN" "SLB9673XU20FW2613XTMA1"
+		(property "MPN" "SLB9673XU20FW2625XTMA1"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -283,7 +283,7 @@
 				)
 			)
 		)
-		(symbol "SLB9673XU20FW2613XTMA1_1_1"
+		(symbol "SLB9673XU20FW2625XTMA1_1_1"
 			(rectangle
 				(start -11.43 34.29)
 				(end 11.43 -34.29)
