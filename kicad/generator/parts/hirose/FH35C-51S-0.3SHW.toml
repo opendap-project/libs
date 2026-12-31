@@ -37,6 +37,7 @@ keywords = "connector FPC FFC FH35C 0.3mm 51 back-flip dual-sided MIPI DSI Hiros
 datasheet = "https://www.hirose.com/en/product/series/FH35C"
 datasheet_rev = "FH35C catalog 2013.11 (Aug. 1, 2019 copyright stamp)"
 lifecycle = { status = "Not read", source = "Hirose product page, https://www.hirose.com/en/product/search?q=FH35C-51S-0.3SHW", read = "2026-12-31", note = "site refused automated access (403)" }
+orderable = ["FH35C-51S-0.3SHW(50)"]
 second_sources = []
 sheet_pins = "none: the sheet lists no per-contact table; contact numbering from the drawing (UNVERIFIED), checked by pad_count"
 notes = [
