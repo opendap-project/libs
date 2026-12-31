@@ -10,7 +10,7 @@ Written from PCBWay's published capabilities as recorded in [`pcbway-capabilitie
 |---|---|---|---|
 | [`pcbway-hdi/`](pcbway-hdi/) | Advanced HDI: laser microvias, blind and buried vias, 18 µm base copper | 16 | Main board |
 | [`pcbway-multilayer/`](pcbway-multilayer/) | Advanced multilayer, through vias only; 18 µm and 35 µm base copper variants | 13 each | HAT device-side piece, rigid faceplate boards |
-| [`pcbway-flex/`](pcbway-flex/) | Flexible PCB (FPC) | 6 | HAT flat cable, faceplate cable |
+| [`pcbway-flex/`](pcbway-flex/) | Flexible PCB (FPC) | 12 | HAT flat cable, faceplate cable |
 
 The values are PCBWay's normal values. Tighter published limits are listed in each README as floors, for a product to apply in its own product rules, in a named area or net class. KiCad checks the solder mask in Board Setup, not in custom rules: each README gives the Board Setup values to set.
 

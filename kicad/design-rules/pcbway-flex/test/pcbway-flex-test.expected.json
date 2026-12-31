@@ -5,10 +5,16 @@
   "pass_column_starts_at_mm": 50.0,
   "rules": {
     "PCBWay flex: Copper clearance": 1,
-    "PCBWay flex: Copper to outline (UNVERIFIED)": 1,
+    "PCBWay flex: Copper to outline (PROVISIONAL)": 1,
     "PCBWay flex: Drill": 1,
-    "PCBWay flex: Plated hole pad size": 1,
+    "PCBWay flex: Hole to copper (PROVISIONAL)": 1,
+    "PCBWay flex: Plated hole annular ring (PROVISIONAL)": 1,
+    "PCBWay flex: SMD pad to track (PROVISIONAL)": 1,
+    "PCBWay flex: Silkscreen line width (PROVISIONAL)": 1,
+    "PCBWay flex: Silkscreen text height (PROVISIONAL)": 1,
+    "PCBWay flex: Through vias only (PROVISIONAL)": 1,
     "PCBWay flex: Track width": 1,
+    "PCBWay flex: Via hole to hole (PROVISIONAL)": 1,
     "PCBWay flex: Via pad diameter": 1
   }
 }

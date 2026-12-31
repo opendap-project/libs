@@ -6,11 +6,11 @@ schema = "opendap.dru-testboard/v1"
 [[board]]
 name = "pcbway-flex-test"
 copper_layers = 2
-# Board Setup value KiCad checks outside the rules file (see README.md): the coverlay is drawn on the solder-mask
-# layers; minimum coverlay bridge 8 mil [P5]. PCBWay publishes no coverlay opening (expansion), so the test board
-# uses none.
-mask_expansion = 0.0
-mask_min_web = { mil = 8 }
+# Board Setup values KiCad checks outside the rules file (see README.md): the coverlay is drawn on the solder-mask
+# layers. PROVISIONAL (2026-12-31): coverlay opening 0.10 mm per side and minimum coverlay bridge 0.5 mm, JLCPCB's
+# published flex figures [J1]; PCBWay publishes no opening and an 8 mil bridge [P5].
+mask_expansion = 0.1
+mask_min_web = 0.5
 
 [values]
 w = { rule = "PCBWay flex: Track width", constraint = "track_width", offset = 0.02 }
@@ -30,6 +30,20 @@ name = "PCBWay flex: Track width"
 layer = "F.Cu"
 
 [[row]]
+kind = "bga_pad_to_track"
+name = "PCBWay flex: SMD pad to track (PROVISIONAL)"
+pad = 0.3
+width = "w"
+
+[[row]]
+kind = "disallowed_via"
+name = "PCBWay flex: Through vias only (PROVISIONAL)"
+vtype = "microvia"
+layers = ["F.Cu", "B.Cu"]
+drill = 0.25
+diameter = 0.6
+
+[[row]]
 kind = "via_drill"
 name = "PCBWay flex: Drill"
 ring = "ring"
@@ -39,18 +53,51 @@ kind = "via_diameter"
 name = "PCBWay flex: Via pad diameter"
 drill = "drill"
 
+# A plated through-hole pad of drill 0.2 mm: 0.69 mm (ring 0.245 mm) fails, 0.71 mm (ring 0.255 mm) passes.
 [[row]]
-kind = "pad_size_pth"
-name = "PCBWay flex: Plated hole pad size"
-limit = 0.35
-drill = "drill"
+kind = "draw"
+label = "PCBWay flex: Plated hole annular ring (PROVISIONAL)"
+rule = "PCBWay flex: Plated hole annular ring (PROVISIONAL)"
+[[row.fail]]
+shape = "footprint"
+at = [0, 0]
+attr = "pth"
+pads = [{ at = [0, 0], size = 0.69, kind = "pth", drill = 0.2 }]
+[[row.pass]]
+shape = "footprint"
+at = [0, 0]
+attr = "pth"
+pads = [{ at = [0, 0], size = 0.71, kind = "pth", drill = 0.2 }]
 
 [[row]]
-kind = "edge_clearance"
-name = "PCBWay flex: Copper to outline (UNVERIFIED)"
+kind = "hole_to_copper"
+name = "PCBWay flex: Hole to copper (PROVISIONAL)"
+layer = "F.Cu"
+hole = 0.6
 width = "w"
 
 [[row]]
+kind = "via_hole_to_hole"
+name = "PCBWay flex: Via hole to hole (PROVISIONAL)"
+drill = "drill"
+diameter = 0.6   # the two lands overlap, so the same-net vias stay connected
+
+[[row]]
+kind = "edge_clearance"
+name = "PCBWay flex: Copper to outline (PROVISIONAL)"
+width = "w"
+
+[[row]]
+kind = "silk_thickness"
+name = "PCBWay flex: Silkscreen line width (PROVISIONAL)"
+height = 1.2
+
+[[row]]
+kind = "silk_height"
+name = "PCBWay flex: Silkscreen text height (PROVISIONAL)"
+thickness = 0.18
+
+[[row]]
 kind = "mask_web"
-name = "Board Setup: coverlay minimum bridge (8 mil)"
+name = "Board Setup: coverlay minimum bridge (0.5 mm, PROVISIONAL)"
 pad = 0.3

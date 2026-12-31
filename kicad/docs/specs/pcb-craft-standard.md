@@ -443,7 +443,7 @@ A flexible printed circuit or a rigid-flex board follows §3 to §13 and this se
 
 **Bend zones** are rule areas named `BEND<n>_R<inside radius in mm>_A<angle in degrees>_<S|D>` (`S` static, folded at assembly; `D` dynamic, moving in use), for example `BEND1_R1.7_A180_S`. **FPC tails** come from the libs `fpc-tail` footprint library, generated from the connector catalogues: fingers, outline, coverlay opening, stiffener with its `Stiffener_t` field, and the back-copper keep-out where the catalogue asks for one.
 
-**Craft configuration keys for flex:** `thickness_mm` (the flex in its bend zones, CRAFT-206), `coverlay_expansion_mm` (the fab's coverlay opening per side, CRAFT-208; not published by the prototype fab, so it is asked and recorded), `coverlay_bridge_mm` (overrides the prototype fab's 8 mil).
+**Craft configuration keys for flex:** `thickness_mm` (the flex in its bend zones, CRAFT-206), `coverlay_expansion_mm` (the fab's coverlay opening per side, CRAFT-208; not published by the prototype fab, so a flex project sets the provisional 0.10 mm of the `pcbway-flex` rule set until the fab states it), `coverlay_bridge_mm` (overrides the prototype fab's 8 mil; the provisional value is 0.5 mm, `pcbway-flex` README).
 
 <!-- >>> odw craft rules §14: rendered from tools electronics/craft/rules.toml; edit it, not this table -->
 

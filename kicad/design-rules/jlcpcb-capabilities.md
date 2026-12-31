@@ -1,6 +1,6 @@
 # JLCPCB published flex capabilities
 
-JLCPCB's flexible-PCB capability page, recorded as a second flex fab beside [`pcbway-capabilities.md`](pcbway-capabilities.md). The figures are copied from the page and cited by source key ([J1]). No rule set is written from them yet. A figure JLCPCB does not publish on that page is marked **not published**. Arithmetic on published figures is shown as such and is not a JLCPCB statement.
+JLCPCB's flexible-PCB capability page, recorded as a second flex fab beside [`pcbway-capabilities.md`](pcbway-capabilities.md). The figures are copied from the page and cited by source key ([J1]). The `pcbway-flex` rule set takes its provisional values from them where the prototype fab publishes none (2026-12-31). A figure JLCPCB does not publish on that page is marked **not published**. Arithmetic on published figures is shown as such and is not a JLCPCB statement.
 
 ## Flex (FPC)
 

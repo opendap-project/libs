@@ -4,15 +4,20 @@
 # Process: PCBWay FPC, adhesiveless polyimide, 1-12 layers, ENIG, coverlay,
 # stiffeners under connectors. Every rule applies to all copper layers:
 # PCBWay publishes one figure for inner and outer flex layers. See README.md
-# for the stackup, what DRC cannot check (bend radius, coverlay web,
-# stiffeners), and the values still UNVERIFIED.
+# for the stackup, what DRC cannot check (bend radius, stiffeners), the Board
+# Setup values (coverlay opening and bridge) and the provisional values.
 #
-# Every value is a PCBWay published figure, copied in
-# design-rules/pcbway-capabilities.md (pages fetched 2026-10-22) and
-# cited by its source key:
+# Published values are PCBWay figures, copied in
+# design-rules/pcbway-capabilities.md (pages fetched 2026-10-22) and cited by
+# their source key:
 #   [P1]  https://www.pcbway.com/capabilities.html
 #   [P5]  https://www.pcbway.com/fpc-rigid-flex-pcb/flex-pcb.html
 #   [P13] https://www.pcbway.com/flexible.aspx
+# PROVISIONAL rules (2026-12-31) hold a value PCBWay does not publish for flex:
+# the strictest of JLCPCB's published flex figure (design-rules/
+# jlcpcb-capabilities.md, [J1]) and PCBWay's rigid one, until PCBWay's DFM
+# review states its own. Their names say PROVISIONAL.
+#
 # Where PCBWay gives a normal value and a tighter limit, the rule uses the
 # normal value. A product that needs the limit overrides the rule in its own
 # product rules, in a named area or net class.
@@ -38,8 +43,22 @@
 	(constraint track_width (min 3mil))
 )
 
+# Exposed pad to track: 0.15 mm, JLCPCB's exposed pad to trace and coverlay
+# opening to trace. PCBWay publishes no coverlay opening to trace. [J1]
+(rule "PCBWay flex: SMD pad to track (PROVISIONAL)"
+	(condition "(A.Type == 'Pad' && A.Pad_Type == 'SMD' && (B.Type == 'Track' || B.Type == 'Arc')) || (B.Type == 'Pad' && B.Pad_Type == 'SMD' && (A.Type == 'Track' || A.Type == 'Arc'))")
+	(constraint clearance (min 0.15mm))
+)
 
-# --- Holes and pads ---
+
+# --- Holes, vias and pads ---
+
+# Through vias only: neither PCBWay nor JLCPCB publishes blind, buried or
+# laser vias on flex. [J1, P5]
+(rule "PCBWay flex: Through vias only (PROVISIONAL)"
+	(condition "A.Type == 'Via'")
+	(constraint disallow micro_via blind_via buried_via)
+)
 
 # Hole >= 0.15 mm (order form; the page's 4 mil mechanical hole is the floor
 # and stays a product override). Every drilled hole. [P13]
@@ -54,19 +73,52 @@
 	(constraint via_diameter (min 0.35mm))
 )
 
-# Plated-hole pad >= 0.35 mm, the same hole/pad figure applied to
-# through-hole pads. [P13]
-(rule "PCBWay flex: Plated hole pad size"
+# Plated through-hole pad ring >= 0.25 mm: JLCPCB's recommended ring (0.18 mm
+# absolute). It replaces PCBWay's plated-hole pad >= 0.35 mm (hole/pad
+# 0.15/0.35 mm [P13]), which a 0.25 mm ring on a 0.15 mm hole exceeds. Vias
+# keep 0.15/0.35 mm, which both fabs publish. [J1]
+(rule "PCBWay flex: Plated hole annular ring (PROVISIONAL)"
 	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
-	(constraint assertion "A.Size_X >= 0.35mm && A.Size_Y >= 0.35mm")
+	(constraint annular_width (min 0.25mm))
+)
+
+# Hole to copper >= 0.20 mm, every hole: JLCPCB's NPTH to copper; its via
+# ring to trace >= 0.1 mm gives the same figure for a 0.15/0.35 mm via. [J1]
+(rule "PCBWay flex: Hole to copper (PROVISIONAL)"
+	(constraint hole_clearance (min 0.2mm))
+)
+
+# Via hole to hole >= 11 mil: PCBWay's rigid figure for vias <= 0.45 mm;
+# neither fab publishes one for flex. [P1]
+(rule "PCBWay flex: Via hole to hole (PROVISIONAL)"
+	(condition "A.Type == 'Via' && B.Type == 'Via'")
+	(constraint hole_to_hole (min 11mil))
 )
 
 
 # --- Outline ---
 
-# Copper to outline: 0.20 mm. UNVERIFIED for flex: PCBWay publishes no flex
-# value; this is the rigid line-to-milled-edge figure, kept until PCBWay's DFM
-# review answers (capability record, constraint 4). [P1]
-(rule "PCBWay flex: Copper to outline (UNVERIFIED)"
-	(constraint edge_clearance (min 0.2mm))
+# Copper to outline: 0.30 mm, JLCPCB's flex figure (PCBWay publishes only its
+# rigid 0.20 mm). JLCPCB allows 0.20 mm for gold fingers: a connector tail
+# whose maker drawing needs less overrides this in its product rules, in a
+# named tail area. [J1, P1]
+(rule "PCBWay flex: Copper to outline (PROVISIONAL)"
+	(constraint edge_clearance (min 0.3mm))
+)
+
+
+# --- Silkscreen on coverlay ---
+
+# Silkscreen line >= 0.15 mm. [J1; P1 rigid]
+(rule "PCBWay flex: Silkscreen line width (PROVISIONAL)"
+	(layer "?.SilkS")
+	(condition "A.Type == 'Text' || A.Type == 'Text Box'")
+	(constraint text_thickness (min 0.15mm))
+)
+
+# Silkscreen text height >= 1.0 mm (PCBWay's rigid 0.8 mm). [J1]
+(rule "PCBWay flex: Silkscreen text height (PROVISIONAL)"
+	(layer "?.SilkS")
+	(condition "A.Type == 'Text' || A.Type == 'Text Box'")
+	(constraint text_height (min 1mm))
 )
