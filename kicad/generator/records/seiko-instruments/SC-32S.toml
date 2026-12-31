@@ -4,7 +4,8 @@
 [part]
 mpn = "SC-32S"
 manufacturer = "Seiko Instruments"
+orderable = ["SC-32S 32.768kHz 20ppm 7pF"]
 datasheet = "https://www.sii.co.jp/hubfs/SC-32S_Leaflet_e_26.pdf"
 lifecycle = { status = "Not stated", source = "SII product page SC-32S (no lifecycle status printed; in the current quartz lineup)", read = "2026-12-31" }
 second_sources = []
-notes = ["The 20 ppm tolerance and 7 pF load are listed options; SII asks to be contacted for the available tolerance and load combinations."]
+notes = ["Orderable code: the 20 ppm, 7 pF option as distributors list it (LCSC C97604); SII publishes no ordering-code format, so the code's form is UNVERIFIED as SII's own.", "The 20 ppm tolerance and 7 pF load are listed options; SII asks to be contacted for the available tolerance and load combinations."]

@@ -1,0 +1,10 @@
+# Nexperia BAT54J,115: lifecycle and second sources (PLIB-003); placed with a generic symbol on a land or a stock
+# footprint, so it has no generator data. Lifecycle as the manufacturer states it on its own page.
+
+[part]
+mpn = "BAT54J,115"
+manufacturer = "Nexperia"
+datasheet = "https://assets.nexperia.com/documents/data-sheet/BAT54J.pdf"
+lifecycle = { status = "UNVERIFIED", source = "Nexperia product page BAT54J: the site refused automated access", read = "2026-12-31" }
+second_sources = []
+notes = ["The data sheet and product page could not be read (the site refused automated access, 2026-12-31): lifecycle, revision and second sources are UNVERIFIED until they are read."]
