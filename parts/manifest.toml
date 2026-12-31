@@ -2388,3 +2388,61 @@ date = "2022-11-25"
 sha256 = "224b90d769cfd7a4d0c95cdc20452c17e6ac7a1d8c05c3978afa39fe1f469acb"
 # HVQFN40 package information (5 pages)
 redistributable = false
+
+# Parts files (2026-12-30).
+
+[[file]]
+id = "texas-instruments/TPS22946YZPR/datasheet"
+mpn = "TPS22946YZPR"
+manufacturer = "Texas Instruments"
+kind = "datasheet"
+url = "https://www.ti.com/lit/ds/symlink/tps22946.pdf"
+revision = "SLVS984B"
+date = "2015-03"
+sha256 = "c3d749f1e03c88130a4d48d5af6448bb524e7d18956bbf2a391fefdc0703fa3b"
+redistributable = false
+
+[[file]]
+id = "coilcraft/XFL3012-223MEC/datasheet"
+mpn = "XFL3012-223MEC"
+manufacturer = "Coilcraft"
+kind = "datasheet"
+url = "https://www.coilcraft.com/getmedia/f76a3c9b-4fff-4397-8028-ef8e043eb200/xfl3012.pdf"
+revision = "Document 747"
+date = "2026-03-10"
+sha256 = "a939120103cf22d59438ec9eaee8a385e6a7f36fc0b05492206a6e0840a94689"
+redistributable = false
+
+[[file]]
+id = "texas-instruments/LP5009/datasheet"
+mpn = "LP5009"
+manufacturer = "Texas Instruments"
+kind = "datasheet"
+url = "https://www.ti.com/lit/ds/symlink/lp5009.pdf"
+revision = "SLVSEH2B"
+date = "2020-08"
+sha256 = "84235abf85686ac5b07e3e29e0a8d4be17c4026c1ea7b44a90b5bffc7d1ce7f7"
+# LP5009 and LP5012 datasheet
+redistributable = false
+
+[[file]]
+id = "coilcraft/XGL4015-102MEC/datasheet"
+mpn = "XGL4015-102MEC"
+manufacturer = "Coilcraft"
+kind = "datasheet"
+url = "https://www.coilcraft.com/getmedia/c5d04454-742d-473e-8b80-06c97338c587/xgl4015.pdf"
+revision = "Document 1660-1"
+date = "2026-02-19"
+sha256 = "f73da3ff93f0d62d3f499db1a0f87903cef70b0a1e2131fad4b14747ff837bab"
+redistributable = false
+
+[[file]]
+id = "coilcraft/XGL4015-471MEC/datasheet"
+mpn = "XGL4015-471MEC"
+manufacturer = "Coilcraft"
+kind = "datasheet"
+url = "https://www.coilcraft.com/getmedia/c5d04454-742d-473e-8b80-06c97338c587/xgl4015.pdf"
+revision = "Document 1660-1"
+date = "2026-02-19"
+sha256 = "f73da3ff93f0d62d3f499db1a0f87903cef70b0a1e2131fad4b14747ff837bab"
+redistributable = false
