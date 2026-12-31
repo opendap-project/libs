@@ -276,6 +276,13 @@ shape = "via"
 at = [2, 0]
 drill = 0.15
 diameter = 0.35
+[[row.pass]]
+shape = "via"
+at = [3, 0]
+drill = 0.125
+diameter = 0.275
+vtype = "microvia"
+layers = ["F.Cu", "In1.Cu"]
 
 [[row]]
 kind = "draw"

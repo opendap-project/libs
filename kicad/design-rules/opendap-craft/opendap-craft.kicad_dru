@@ -142,16 +142,17 @@
 	(constraint assertion "A.Width == 0.08mm || A.Width == 0.1mm || A.Width == 0.15mm || A.Width == 0.2mm || A.Width == 0.25mm || A.Width == 0.3mm || A.Width == 0.4mm || A.Width == 0.5mm || A.Width == 0.6mm || A.Width == 0.8mm || A.Width == 1.0mm || A.Width == 1.5mm || A.Width == 2.0mm || A.Width == 2.5mm || A.Width == 3.0mm || A.Width == 3.5mm || A.Width == 4.0mm || A.Width == 5.0mm || A.Width > 5.0mm")
 )
 
-# CRAFT-45: vias from the OpenDAP set, drill / land (mm): 0.10 / 0.25 (laser
-# microvia), 0.15 / 0.35 (flex only), 0.20 / 0.46, 0.30 / 0.60. Each meets the
-# prototype fab's minimums for its process: HDI and multilayer drill and ring
-# (0.075 mm microvia ring, 5 mil mechanical ring); flex, with no microvias,
+# CRAFT-45: vias from the OpenDAP set, drill / land (mm): 0.10 / 0.25 and
+# 0.125 / 0.275 (laser microvia), 0.15 / 0.35 (flex only), 0.20 / 0.46,
+# 0.30 / 0.60. Each meets the prototype fab's minimums for its process: HDI and
+# multilayer drill and ring (0.075 mm microvia ring, 5 mil mechanical ring; the
+# 0.125 mm laser keeps 1:1 in a dielectric of up to 0.125 mm); flex, with no microvias,
 # 0.15 / 0.35 mm, the via that fans out a 0.4 mm pitch land. The rigid fab
 # sets refuse 0.15 / 0.35 mm as an error (drill >= 0.2 mm).
 (rule "OpenDAP CRAFT-45 [Q2]: Via from the set"
 	(severity warning)
 	(condition "A.Type == 'Via'")
-	(constraint assertion "(A.Hole == 0.1mm && A.Diameter == 0.25mm) || (A.Hole == 0.15mm && A.Diameter == 0.35mm) || (A.Hole == 0.2mm && A.Diameter == 0.46mm) || (A.Hole == 0.3mm && A.Diameter == 0.6mm)")
+	(constraint assertion "(A.Hole == 0.1mm && A.Diameter == 0.25mm) || (A.Hole == 0.125mm && A.Diameter == 0.275mm) || (A.Hole == 0.15mm && A.Diameter == 0.35mm) || (A.Hole == 0.2mm && A.Diameter == 0.46mm) || (A.Hole == 0.3mm && A.Diameter == 0.6mm)")
 )
 
 # CRAFT-47: no jogs: no straight segment shorter than 0.1 mm.
