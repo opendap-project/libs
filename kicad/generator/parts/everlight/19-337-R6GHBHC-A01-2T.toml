@@ -1,0 +1,145 @@
+# 19-337/R6GHBHC-A01/2T: Everlight RGB chip LED, 1.6 x 1.6 x 0.35 mm, six pads, each die isolated.
+# Source: datasheet DSE-0002657 Rev. 8, release date 13-May-2020 (Everlight Europe, sha256 fa40c68e...): p. 1 (chip
+#   materials: R6 AlGaInP brilliant red, GH InGaN brilliant green, BH InGaN blue), p. 8 "Package Dimension" (top,
+#   side and bottom views, polarity, "Recommend soldering pad"), read from a 450 dpi render.
+# Rev. 8 numbers the pads differently from Rev. 4 (2013): the dice and pad shapes are where they were, the numbers
+#   are not. This file follows Rev. 8.
+# Polarity (p. 8): cathodes 2 (blue), 4 (red), 6 (green), on the cathode-mark side; anodes 1, 3, 5 across from them.
+# Recommended soldering pad (p. 8), top view: 2 top left, 4 middle left, 6 bottom left; 1 top right, 3 middle
+#   right, 5 bottom right.
+#   corner pads 1, 2, 5, 6: 0.55 +/- 0.15 wide x 0.4 +/- 0.2 tall, 0.8 between the columns' inner edges, 1.9 over
+#     the outer edges, 1.35 between centres (x = +/-0.675); centres y = +/-0.725 (0.725 +/- 0.1);
+#   middle pads 3, 4: 0.7 +/- 0.2 wide x 0.5 +/- 0.1 tall, 2.2 over the outer edges (x = +/-0.75);
+#   0.275 +/- 0.1 between a corner pad and the middle pad. Everlight: "suggested pad dimension is just for reference".
+# Body (p. 8): 1.6 x 1.6; side view height 0.35. Tolerances +/-0.1 unless stated.
+
+[part]
+mpn = "19-337/R6GHBHC-A01/2T"
+manufacturer = "Everlight"
+library = "everlight"
+symbol = "19-337-R6GHBHC-A01-2T"
+reference = "D"
+description = "RGB chip LED, red AlGaInP, green and blue InGaN, each die isolated (six pads), 1.6 x 1.6 x 0.35 mm"
+keywords = "LED RGB chip Everlight 19-337 1616"
+datasheet = "https://www.everlighteurope.com/custom/files/datasheets/DSE-0002657.pdf"
+datasheet_rev = "DSE-0002657 Rev. 8"
+lifecycle = { status = "Not stated", source = "Everlight Europe product page, https://www.everlighteurope.com/product-details?id=1594, and en.everlight.com catalogue (listed, no status field)", read = "2026-12-31" }
+second_sources = []
+notes = [
+  "Land pattern = Everlight's recommended soldering pad (p. 8), which Everlight gives for reference.",
+  "Die order (p. 8 polarity, Rev. 8 numbering): cathode-anode 2-1 blue, 4-3 red (R6), 6-5 green; the cathodes are on the cathode-mark side.",
+]
+
+[[pins]]
+number = "3"
+name = "A_R"
+type = "passive"
+side = "left"
+
+[[pins]]
+number = "5"
+name = "A_G"
+type = "passive"
+side = "left"
+
+[[pins]]
+number = "1"
+name = "A_B"
+type = "passive"
+side = "left"
+
+[[pins]]
+number = "4"
+name = "K_R"
+type = "passive"
+side = "right"
+
+[[pins]]
+number = "6"
+name = "K_G"
+type = "passive"
+side = "right"
+
+[[pins]]
+number = "2"
+name = "K_B"
+type = "passive"
+side = "right"
+
+[footprint]
+name = "Everlight_19-337_1.6x1.6mm"
+description = "Everlight 19-337 RGB chip LED, 1.6 x 1.6 x 0.35 mm, six pads, Everlight recommended soldering pad"
+tags = "LED RGB Everlight 19-337 1616"
+attr = "smd"
+courtyard_class = "default"
+land_pattern = "manufacturer"
+land_pattern_cite = "DSE-0002657 Rev. 8 p. 8, Recommend soldering pad"
+body = { x = 1.6, y = 1.6, z = 0.35, standoff = 0.0, cite = "DSE-0002657 Rev. 8 p. 8: 1.6 x 1.6, side view 0.35" }
+body_offset = [0.0, 0.0]
+
+[[footprint.pads]]
+number = "1"
+at = [0.675, -0.725]
+size = [0.55, 0.4]
+type = "smd"
+cite = "p. 8: corner pad 0.55 x 0.4, centres x +/-0.675 (1.35), y +/-0.725"
+
+[[footprint.pads]]
+number = "2"
+at = [-0.675, -0.725]
+size = [0.55, 0.4]
+type = "smd"
+cite = "p. 8: corner pad 0.55 x 0.4, centres x +/-0.675 (1.35), y +/-0.725"
+
+[[footprint.pads]]
+number = "3"
+at = [0.75, 0.0]
+size = [0.7, 0.5]
+type = "smd"
+cite = "p. 8: middle pad 0.7 x 0.5, 2.2 over the outer edges"
+
+[[footprint.pads]]
+number = "4"
+at = [-0.75, 0.0]
+size = [0.7, 0.5]
+type = "smd"
+cite = "p. 8: middle pad 0.7 x 0.5, 2.2 over the outer edges"
+
+[[footprint.pads]]
+number = "5"
+at = [0.675, 0.725]
+size = [0.55, 0.4]
+type = "smd"
+cite = "p. 8: corner pad 0.55 x 0.4, centres x +/-0.675 (1.35), y +/-0.725"
+
+[[footprint.pads]]
+number = "6"
+at = [-0.675, 0.725]
+size = [0.55, 0.4]
+type = "smd"
+cite = "p. 8: corner pad 0.55 x 0.4, centres x +/-0.675 (1.35), y +/-0.725"
+
+[[checks]]
+kind = "dx"
+a = "2"
+b = "1"
+value = 1.35
+cite = "p. 8: 1.35 +/- 0.2 between the corner pads' centres"
+
+[[checks]]
+kind = "dy"
+a = "4"
+b = "6"
+value = 0.725
+cite = "p. 8: 0.725 +/- 0.1"
+
+[[checks]]
+kind = "pad_size"
+a = "3"
+value = [0.7, 0.5]
+cite = "p. 8: 0.7 +/- 0.2 x 0.5 +/- 0.1"
+
+[[checks]]
+kind = "pad_count"
+value = 6
+cite = "p. 8: six pads"

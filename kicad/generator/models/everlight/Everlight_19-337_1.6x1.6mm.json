@@ -1,0 +1,19 @@
+{
+  "boxes": [
+    {
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.6,
+        1.6,
+        0.35
+      ]
+    }
+  ],
+  "library": "everlight",
+  "name": "Everlight_19-337_1.6x1.6mm",
+  "source": "envelope from DSE-0002657 Rev. 8 p. 8: 1.6 x 1.6, side view 0.35"
+}

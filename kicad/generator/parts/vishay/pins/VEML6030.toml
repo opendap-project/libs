@@ -1,0 +1,13 @@
+# VEML6030: the datasheet's pinning, transcribed as printed (a second reading for odw library test,
+# test_pins_match_datasheet; the symbol's pins come from ../VEML6030.toml).
+
+datasheet_rev = "84366 Rev. 1.8"
+cite = "Block diagram (p. 3) and top view pinning (p. 10)"
+
+[pins]
+"1" = "GND"
+"2" = "SDA"
+"3" = "INT"
+"4" = "ADDR"
+"5" = "SCL"
+"6" = "VDD"

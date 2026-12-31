@@ -1,0 +1,14 @@
+# 19-337/R6GHBHC-A01/2T: the datasheet's polarity figure, transcribed as printed (a second reading for odw library
+# test, test_pins_match_datasheet; the symbol's pins come from ../19-337-R6GHBHC-A01-2T.toml). The sheet labels
+# terminals by sign and colour; the names are the symbol's (A anode, K cathode; R, G, B).
+
+datasheet_rev = "DSE-0002657 Rev. 8"
+cite = "Polarity (p. 8): 2 - / 1 + blue, 4 - / 3 + red, 6 - / 5 + green"
+
+[pins]
+"1" = "A_B"
+"2" = "K_B"
+"3" = "A_R"
+"4" = "K_R"
+"5" = "A_G"
+"6" = "K_G"

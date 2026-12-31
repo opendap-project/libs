@@ -1302,8 +1302,10 @@ id = "everlight/19-217-r6c-al1m2vy-6t/datasheet"
 mpn = "19-217/R6C-AL1M2VY/6T"
 manufacturer = "Everlight"
 kind = "datasheet"
-url = "https://www.lcsc.com/product-detail/C2986060.html"
-# sha256 pending: not downloaded yet
+url = "https://www.everlighteurope.com/custom/files/datasheets/DSE-0014128.pdf"
+revision = "DSE-0014128 Rev. 3"
+date = "2022-02-23"
+sha256 = "40c6973eecc72eea610bcf2306b5f438160e1f78e42ee565f080204a28ac0b91"
 redistributable = false
 
 [[file]]
@@ -1714,10 +1716,10 @@ id = "everlight/19-337-r6ghbhc-a01-2t/datasheet"
 mpn = "19-337/R6GHBHC-A01/2T"
 manufacturer = "Everlight"
 kind = "datasheet"
-url = "https://en.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/19-337-R6GHBHC-A01-2T.pdf"
-revision = "DSE-0002657 Rev. 4"
-date = "2013-05-21"
-sha256 = "20990b41beab81cbc0da25070fe15e00f4e491f6b905b12110f1e118559cee8e"
+url = "https://www.everlighteurope.com/custom/files/datasheets/DSE-0002657.pdf"
+revision = "DSE-0002657 Rev. 8"
+date = "2020-05-13"
+sha256 = "fa40c68ef943e2a4ee677457633b18a2f7c4f2dd9b94a34f303b4e7b2c0442cc"
 redistributable = false
 
 [[file]]

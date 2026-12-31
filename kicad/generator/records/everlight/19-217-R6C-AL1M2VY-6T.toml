@@ -1,0 +1,14 @@
+# Everlight 19-217/R6C-AL1M2VY/6T: lifecycle and second sources (PLIB-003); a red 0603 chip LED placed with a
+# generic LED symbol on a stock 0603 footprint, so it has no generator data. Lifecycle as the manufacturer states it
+# on its own page.
+
+[part]
+mpn = "19-217/R6C-AL1M2VY/6T"
+manufacturer = "Everlight"
+datasheet = "https://www.everlighteurope.com/custom/files/datasheets/DSE-0014128.pdf"
+datasheet_rev = "DSE-0014128 Rev. 3"
+lifecycle = { status = "Not stated", source = "Everlight Europe product page, https://www.everlighteurope.com/product-details?id=2013 (listed, no status field); not found in the en.everlight.com catalogue search", read = "2026-12-31" }
+second_sources = []
+notes = [
+  "Package (DSE-0014128 Rev. 3 p. 6): 1.6 x 0.8 x 0.4 mm; recommended pads 0.5 x 0.9 at 1.3 between centres, 'for reference only'; terminal 2 is the cathode.",
+]
