@@ -195,8 +195,10 @@ id = "murata/dfe252012f-r47m/datasheet"
 mpn = "DFE252012F-R47M"
 manufacturer = "Murata"
 kind = "datasheet"
-url = "https://www.murata.com/en-us/products/productdetail?partno=DFE252012F-R47M%3DP2"
-# sha256 pending: not downloaded yet
+url = "https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-0017_PDF_INDUCTOR"
+revision = "J(E)TE243A-0017D-01"
+sha256 = "3765c42afd2f36eae8d7b14ba8272dd4a287a937ab7b6e2e8daa0ed75df780cc"
+# Reference Specification, DFE252012F Type (series); no issue date printed. The libs land and envelope cite the earlier J(E)TE243A-0017B-01
 redistributable = false
 
 [[file]]
@@ -204,8 +206,10 @@ id = "murata/dfe252012f-2r2m/datasheet"
 mpn = "DFE252012F-2R2M"
 manufacturer = "Murata"
 kind = "datasheet"
-url = "https://www.murata.com/en-us/products/productdetail?partno=DFE252012F-2R2M%3DP2"
-# sha256 pending: not downloaded yet
+url = "https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-0017_PDF_INDUCTOR"
+revision = "J(E)TE243A-0017D-01"
+sha256 = "3765c42afd2f36eae8d7b14ba8272dd4a287a937ab7b6e2e8daa0ed75df780cc"
+# Reference Specification, DFE252012F Type (series); no issue date printed. The libs land and envelope cite the earlier J(E)TE243A-0017B-01
 redistributable = false
 
 [[file]]
@@ -213,8 +217,10 @@ id = "murata/dfe252012f-4r7m/datasheet"
 mpn = "DFE252012F-4R7M"
 manufacturer = "Murata"
 kind = "datasheet"
-url = "https://www.murata.com/en-us/products/productdetail?partno=DFE252012F-4R7M%3DP2"
-# sha256 pending: not downloaded yet
+url = "https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-0017_PDF_INDUCTOR"
+revision = "J(E)TE243A-0017D-01"
+sha256 = "3765c42afd2f36eae8d7b14ba8272dd4a287a937ab7b6e2e8daa0ed75df780cc"
+# Reference Specification, DFE252012F Type (series); no issue date printed. The libs land and envelope cite the earlier J(E)TE243A-0017B-01
 redistributable = false
 
 [[file]]
@@ -222,8 +228,10 @@ id = "murata/dfe201610e-2r2m/datasheet"
 mpn = "DFE201610E-2R2M"
 manufacturer = "Murata"
 kind = "datasheet"
-url = "https://www.murata.com/en-us/products/productdetail?partno=DFE201610E-2R2M%3DP2"
-# sha256 pending: not downloaded yet
+url = "https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-0001_PDF_INDUCTOR"
+revision = "J(E)TE243A-0001E-01"
+sha256 = "5c02415289b2b9d2c0ceb283cfe004a986d9e729dadbfe92917a381db5eae84e"
+# Reference Specification, DFE201610E Type (series); no issue date printed
 redistributable = false
 
 [[file]]
@@ -341,8 +349,11 @@ id = "abracon/aota-b201610s3r3-101-t/datasheet"
 mpn = "AOTA-B201610S3R3-101-T"
 manufacturer = "Abracon"
 kind = "datasheet"
-url = "https://abracon.com/Magnetics/power/AOTA-B201610.pdf"
-# sha256 pending: not downloaded yet
+url = "https://abracon.com/datasheets/AOTA-B201610S3R3-101-T.pdf"
+revision = "A"
+date = "2024-09-13"
+sha256 = "b15dcb32224c50ddf5c7643358bdef49177b451d72933d7fbb02f3756aca7827"
+# replaces the Magnetics/power/AOTA-B201610.pdf URL (404)
 redistributable = false
 
 [[file]]
@@ -350,8 +361,11 @@ id = "abracon/abm8-272-t3/datasheet"
 mpn = "ABM8-272-T3"
 manufacturer = "Abracon"
 kind = "datasheet"
-url = "https://abracon.com/Resonators/ABM8-272.pdf"
-# sha256 pending: not downloaded yet
+url = "https://abracon.com/datasheets/ABM8-272-T3.pdf"
+revision = "B"
+date = "2024-09-16"
+sha256 = "aead22b6bd9d6f8ad4472352f70fce3ade633e90b9772ba80fabe8fd0856ae91"
+# Abracon drawing # 456603; replaces the Resonators/ABM8-272.pdf URL (404)
 redistributable = false
 
 [[file]]
@@ -359,9 +373,9 @@ id = "yxc/x322524mob4si/datasheet"
 mpn = "X322524MOB4SI"
 manufacturer = "YXC"
 kind = "datasheet"
-url = "https://datasheet.lcsc.com/lcsc/2403291504_YXC-X322524MOB4SI_C70590.pdf"
-# YXC datasheet, distributor copy (no YXC-hosted PDF found)
-# sha256 pending: not downloaded yet
+url = "https://www.yxc.hk/uploadfiles/2026/09/YXC-YSX321SL.pdf"
+sha256 = "d030f99f71eca8e0ec0443534a90dbb297edf4df29153bed10c9b81bde2165b7"
+# YSX321SL series sheet (yxc.hk/Crystal/), 1 scanned page, no revision or date printed; it does not decode the part number
 redistributable = false
 
 [[file]]
@@ -370,7 +384,8 @@ mpn = "SC-32S"
 manufacturer = "Seiko Instruments"
 kind = "datasheet"
 url = "https://www.sii.co.jp/hubfs/SC-32S_Leaflet_e_26.pdf"
-# sha256 pending: not downloaded yet
+sha256 = "00230d34abe1bb37ad7bcdeaf79017822b82e9a4ab70280111f0ff708800746d"
+# SC-32S leaflet, 1 page; no revision or date printed
 redistributable = false
 
 [[file]]
@@ -378,8 +393,11 @@ id = "microchip/at24c02d-stum-t/datasheet"
 mpn = "AT24C02D-STUM-T"
 manufacturer = "Microchip"
 kind = "datasheet"
-url = "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/AT24C01D-AT24C02D-I2C-Compatible-Two-Wire-Serial-EEPROM-1-Kbit-2-Kbit-DS20006064.pdf"
-# sha256 pending: not downloaded yet
+url = "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/AT24C01D-AT24C02D-Data-Sheet-DS20006100.pdf"
+revision = "DS20006100B"
+date = "2026-11"
+sha256 = "d31bb4ff52cfe1eedeb2cf1e6f9bb45dcdbe36ad2a5eab4c147c843cbc3a7ad7"
+# AT24C01D/AT24C02D; replaces DS20006064, whose URL now redirects to the Microchip home page. The libs part data cites Atmel-8871F (01/2017)
 redistributable = false
 
 [[file]]
@@ -478,7 +496,9 @@ mpn = "PMEG2010AEH"
 manufacturer = "Nexperia"
 kind = "datasheet"
 url = "https://assets.nexperia.com/documents/data-sheet/PMEG2010AEH.pdf"
-# sha256 pending: not downloaded yet
+revision = "v.5"
+date = "2024-10-08"
+sha256 = "ca0b6e215358c92e7572f556865e227a9ed7da27de55514952d2130b2b949ea8"
 redistributable = false
 
 [[file]]
@@ -509,7 +529,8 @@ kind = "datasheet"
 url = "https://www.ti.com/lit/ds/symlink/tps7a20.pdf"
 revision = "SBVS338H"
 date = "2024-07"
-sha256 = "b6c487d79ebed6dd43bf220b07fc5b3ecb9ee55d87e6daa2312acda6546046c0"
+sha256 = "d742b23b3fbec4ada78e9c4fe80e94077c92ec8ef615b021e0507d266008486a"
+# TI re-issued the SBVS338H file on 2026-12-26 (same revision); the earlier file was sha256 b6c487d79ebed6dd43bf220b07fc5b3ecb9ee55d87e6daa2312acda6546046c0
 # option
 redistributable = false
 
@@ -595,7 +616,20 @@ kind = "datasheet"
 url = "https://www.ti.com/lit/ds/symlink/tps7a20.pdf"
 revision = "SBVS338H"
 date = "2024-07"
-sha256 = "b6c487d79ebed6dd43bf220b07fc5b3ecb9ee55d87e6daa2312acda6546046c0"
+sha256 = "d742b23b3fbec4ada78e9c4fe80e94077c92ec8ef615b021e0507d266008486a"
+# TI re-issued the SBVS338H file on 2026-12-26 (same revision); the earlier file was sha256 b6c487d79ebed6dd43bf220b07fc5b3ecb9ee55d87e6daa2312acda6546046c0
+redistributable = false
+
+[[file]]
+id = "texas-instruments/tps7a2033pdbvr/datasheet"
+mpn = "TPS7A2033PDBVR"
+manufacturer = "Texas Instruments"
+kind = "datasheet"
+url = "https://www.ti.com/lit/ds/symlink/tps7a20.pdf"
+revision = "SBVS338H"
+date = "2024-07"
+sha256 = "d742b23b3fbec4ada78e9c4fe80e94077c92ec8ef615b021e0507d266008486a"
+# TI re-issued the SBVS338H file on 2026-12-26 (same revision); the earlier file was sha256 b6c487d79ebed6dd43bf220b07fc5b3ecb9ee55d87e6daa2312acda6546046c0
 redistributable = false
 
 [[file]]
@@ -628,8 +662,8 @@ id = "nippon-dics/pentaconn-4-4-mm-jack/datasheet"
 mpn = "Pentaconn 4.4 mm jack"
 manufacturer = "Nippon DICS"
 kind = "datasheet"
-url = "https://www.ndics.com/brands/pentaconn/"
-# sha256 pending: not downloaded yet
+url = ""
+# no public datasheet: Nippon DICS publishes no drawing (brand page https://www.ndics.com/brands/pentaconn/, checked 2026-12-31)
 redistributable = false
 
 [[file]]
@@ -637,8 +671,11 @@ id = "g-switch/gt-3321667p-01/datasheet"
 mpn = "GT-3321667P-01"
 manufacturer = "G-Switch"
 kind = "datasheet"
-url = "https://www.lcsc.com/product-detail/C2762984.html"
-# sha256 pending: not downloaded yet
+url = "https://datasheet.lcsc.com/datasheet/pdf/b77c36e71c4d9ede06dc371db399f62a.pdf"
+revision = "A0"
+date = "2020-07-10"
+sha256 = "13c0d988e4986b06bb921077a4067942f39946fd75338cb4abe24bc82d157df1"
+# customer drawing C-GT03321667P-01. G-Switch publishes no datasheet (no manufacturer site found; g-switch.com is a parked domain): this LCSC distributor copy is the source
 redistributable = false
 
 [[file]]
@@ -647,7 +684,10 @@ mpn = "MAX98357AETE+T"
 manufacturer = "Analog Devices"
 kind = "datasheet"
 url = "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf"
-# sha256 pending: not downloaded yet
+revision = "19-6779 Rev 16"
+date = "2026-02"
+sha256 = "dea228ad619901d34c2f5f106243bdb9b9e95e38989d4d66fd6c6c489bfa6f1c"
+# MAX98357A/MAX98357B; the libs part data cites the earlier 19-6779 Rev 11 (5/18)
 redistributable = false
 
 [[file]]
@@ -655,8 +695,11 @@ id = "same-sky/cms-151125-078s-67/datasheet"
 mpn = "CMS-151125-078S-67"
 manufacturer = "Same Sky"
 kind = "datasheet"
-url = "https://www.sameskydevices.com/product/resource/cms-151125-078s-67.pdf"
-# sha256 pending: not downloaded yet
+url = "https://www.sameskydevices.com/product/resource/cms-151125-078x-67.pdf"
+revision = "1.06"
+date = "2025-04-21"
+# CMS-151125-078X-67 series sheet, linked from the part's product page; replaces the -078s- URL (404)
+# no sha256: the server stamps each download's PDF metadata with the current date, so the bytes change on every fetch
 redistributable = false
 
 [[file]]
@@ -695,8 +738,9 @@ id = "panasonic/era-3aeb-series/datasheet"
 mpn = "ERA-3AEB series"
 manufacturer = "Panasonic"
 kind = "datasheet"
-url = "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C331.pdf"
-# sha256 pending: not downloaded yet
+url = "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf"
+sha256 = "2ffb715174964a986d8cd22f38607a14465c938bb5ff9817e0948124ebb69a5b"
+# ERA A type (ERA 1A/2A/3A/6A/8A, high reliability), the Datasheet link of the ERA3AEB103V page; replaces AOA0000C331.pdf (404). No single revision: page footers 30-Jun-23, 24-Apr-24, 10-May-24
 redistributable = false
 
 [[file]]
@@ -1472,9 +1516,12 @@ id = "hirose/df40c-100ds-dp-0-4v/datasheet"
 mpn = "DF40C-100DS/DP-0.4V"
 manufacturer = "Hirose"
 kind = "datasheet"
-url = "https://www.hirose.com/en/product/document?clcode=&productname=&series=DF40&documenttype=Catalog&lang=en&documentid=en_DF40_CAT"
-# sha256 pending: not downloaded yet
+url = "https://www.hirose.com/api/v1/series/DF40/documents/product_series_catalog/content?lang=EN"
+revision = "Jan. 2025"
+date = "2025-01"
+sha256 = "07c0175a0133f222ef252702c53f04b91e3035957ce0c7b39d540e4941c6207a"
 # 51; 51
+# DF40 series catalog, the Catalogs link of hirose.com/en/product/series/DF40; no revision number printed
 redistributable = false
 
 [[file]]
@@ -1482,9 +1529,11 @@ id = "hirose/df40c-30ds-dp-0-4v/datasheet"
 mpn = "DF40C-30DS/DP-0.4V"
 manufacturer = "Hirose"
 kind = "datasheet"
-url = "https://www.hirose.com/en/product/document?clcode=&productname=&series=DF40&documenttype=Catalog&lang=en&documentid=en_DF40_CAT"
-# sha256 pending: not downloaded yet
-# 51; 51
+url = "https://www.hirose.com/api/v1/series/DF40/documents/product_series_catalog/content?lang=EN"
+revision = "Jan. 2025"
+date = "2025-01"
+sha256 = "07c0175a0133f222ef252702c53f04b91e3035957ce0c7b39d540e4941c6207a"
+# DF40 series catalog, the Catalogs link of hirose.com/en/product/series/DF40; no revision number printed
 redistributable = false
 
 # Additions of 2026-10-22. sha256 of the copy downloaded from the URL shown, where it was.
@@ -1508,7 +1557,8 @@ kind = "datasheet"
 url = "https://www.ti.com/lit/ds/symlink/tps7a20.pdf"
 revision = "SBVS338H"
 date = "2024-07"
-sha256 = "b6c487d79ebed6dd43bf220b07fc5b3ecb9ee55d87e6daa2312acda6546046c0"
+sha256 = "d742b23b3fbec4ada78e9c4fe80e94077c92ec8ef615b021e0507d266008486a"
+# TI re-issued the SBVS338H file on 2026-12-26 (same revision); the earlier file was sha256 b6c487d79ebed6dd43bf220b07fc5b3ecb9ee55d87e6daa2312acda6546046c0
 redistributable = false
 
 [[file]]
@@ -1699,9 +1749,11 @@ id = "hirose/df40c-50ds-dp-0-4v/datasheet"
 mpn = "DF40C-50DS/DP-0.4V"
 manufacturer = "Hirose"
 kind = "datasheet"
-url = "https://www.hirose.com/en/product/document?clcode=&productname=&series=DF40&documenttype=Catalog&lang=en&documentid=en_DF40_CAT"
-# sha256 pending: not downloaded yet
-# 51; 51. The URL returned HTML from this host; the spec sheet reads the same DF40 catalog copy as the 30-pin sheet (LCSC mirror, sha256 b806e4a9a488507525fbc3174b2ad9273a08efcd24d151c45a3ccb3db540e19f)
+url = "https://www.hirose.com/api/v1/series/DF40/documents/product_series_catalog/content?lang=EN"
+revision = "Jan. 2025"
+date = "2025-01"
+sha256 = "07c0175a0133f222ef252702c53f04b91e3035957ce0c7b39d540e4941c6207a"
+# DF40 series catalog, the Catalogs link of hirose.com/en/product/series/DF40; no revision number printed
 redistributable = false
 
 [[file]]
@@ -2451,4 +2503,31 @@ url = "https://www.coilcraft.com/getmedia/c5d04454-742d-473e-8b80-06c97338c587/x
 revision = "Document 1660-1"
 date = "2026-02-19"
 sha256 = "f73da3ff93f0d62d3f499db1a0f87903cef70b0a1e2131fad4b14747ff837bab"
+redistributable = false
+
+# Yageo series datasheets from the manufacturer (2026-12-31). The per-MPN entries above pin LCSC copies of earlier
+# revisions, which the spec sheets read.
+
+[[file]]
+id = "yageo/rc-l-series/datasheet"
+mpn = "RC_L series"
+manufacturer = "Yageo"
+kind = "datasheet"
+url = "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+revision = "V.14"
+date = "2025-11-14"
+sha256 = "7b6f0ae72708ca4b38126f84b5407a3e970a94cb60bc1a0afdaeb25a23d839bb"
+# General Purpose Chip Resistors, RC_L series (RC0603FR-07…L); the LCSC copies above are V.12
+redistributable = false
+
+[[file]]
+id = "yageo/rt-series/datasheet"
+mpn = "RT series"
+manufacturer = "Yageo"
+kind = "datasheet"
+url = "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L"
+revision = "V.17"
+date = "2026-02-12"
+sha256 = "00a9148c2958122200e8a93292e389392a795adcfe40562d6ca4f690d1e5d7d1"
+# Thin Film Chip Resistors, RT series 0.01 % to 1 % (RT0603BRD…L); the LCSC copies above are V.16
 redistributable = false
