@@ -25,7 +25,7 @@ Each rule name carries its CRAFT ID and its quality level ([RFC 0010](https://gi
 | CRAFT-40 Track segments at multiples of 45 degrees | Q2 | assertion on `Start_X/Y`, `End_X/Y` | 0.001 mm tolerance |
 | CRAFT-41 Track corners of 135 degrees or more | Q3 | `track_angle` | min 135° |
 | CRAFT-43 Track width from the series | Q2 | assertion on `Width` | 0.08 … 5.0 mm series; > 5 mm unchecked |
-| CRAFT-45 Via from the set | Q2 | assertion on `Hole`, `Diameter` | 0.10/0.25, 0.20/0.46, 0.30/0.60 mm |
+| CRAFT-45 Via from the set | Q2 | assertion on `Hole`, `Diameter` | 0.10/0.25, 0.15/0.35 (flex only), 0.20/0.46, 0.30/0.60 mm |
 | CRAFT-47 No track segment shorter than 0.1 mm | Q4 | `track_segment_length` | min 0.1 mm |
 | CRAFT-205 No via in a bend zone | Q1 | `disallow` vias in a rule area named `BEND*` | — |
 | CRAFT-205 No pad in a bend zone | Q1 | `disallow pad` in a `BEND*` area | — |

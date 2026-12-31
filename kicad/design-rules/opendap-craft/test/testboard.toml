@@ -271,6 +271,11 @@ shape = "via"
 at = [1, 0]
 drill = 0.2
 diameter = 0.46
+[[row.pass]]
+shape = "via"
+at = [2, 0]
+drill = 0.15
+diameter = 0.35
 
 [[row]]
 kind = "draw"
