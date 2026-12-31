@@ -367,7 +367,7 @@ Rules checked partly by a tool and partly by review are listed under the tool.
 
 - **CRAFT-70:** the production mask, silk and finish: the maintainers' decision.
 - **CRAFT-23:** whether to seek OSHWA certification.
-- **The OpenDAP mark as a footprint:** kicad/ has no `OpenDAP_Mark` footprint yet; it is to be generated from the brand's flat SVGs (blackbird-ui `brand/`), with the print minimum sizes, which the brand marks **UNVERIFIED** until a first print run.
+- **The OpenDAP mark as a footprint:** kicad/ has no `OpenDAP_Mark` footprint yet; it is to be generated from the brand's flat SVGs ([OpenDAP brand](https://github.com/opendap-project/workspace/blob/main/assets/brand/README.md)), with the print minimum sizes, which the brand marks **UNVERIFIED** until a first print run.
 - **Underfill** under the BGAs: a reliability decision after drop testing.
 - **Pick-and-place convention per fab** (CRAFT-15): the prototype fab's convention is not published on its capability pages (**UNVERIFIED**).
 - **Title-block typeface** (CRAFT-102): **decided (maintainers, 2026-10-24):** KiCad's stroke font now; IBM Plex Sans at Q4, once KiCad documents that fonts embedded in a schematic serve its drawing sheet.
@@ -408,7 +408,7 @@ Pages fetched on 2026-10-24 unless stated.
 | OSHWA | OSHWA certification requirements and mark usage: <https://certification.oshwa.org/requirements.html>, <https://certification.oshwa.org/mark-usage.html> |
 | CERN-S | CERN-OHL-S-2.0, §1.9 and §4 (SPDX copy): <https://spdx.org/licenses/CERN-OHL-S-2.0.html> |
 | DS | Engineered Matter design system: <https://github.com/opendap-project/blackbird/blob/main/ui/docs/specs/design-system.md> |
-| BRAND | OpenDAP mark construction and minimum sizes: <https://github.com/opendap-project/blackbird/blob/main/ui/brand/README.md> |
+| BRAND | OpenDAP mark construction and minimum sizes: <https://github.com/opendap-project/workspace/blob/main/assets/brand/README.md> |
 | KLC-S | KiCad Library Conventions, symbol rules S3.1–S3.9, S4.1–S4.7, S6.1, S6.2, S7.1, read from the source repository at commit `6e8cbad9556359879d2b91f904d6df82517d97d1`: <https://gitlab.com/kicad/libraries/klc> (`content/symbol/`); site <https://klc.kicad.org/symbol/> |
 | KICAD-SCH | KiCad 10 Schematic Editor manual (design variants, embedding files, net classes, tables, labels, power symbols, ERC checks): <https://docs.kicad.org/10.0/en/eeschema/eeschema.html> |
 | KICAD-WKS | KiCad 10 Drawing Sheet Editor manual (text variables): <https://docs.kicad.org/10.0/en/pl_editor/pl_editor.html> |
