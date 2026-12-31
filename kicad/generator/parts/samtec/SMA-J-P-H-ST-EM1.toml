@@ -1,0 +1,145 @@
+# SMA-J-P-H-ST-EM1: Samtec SMA jack, 50 ohm, straight, edge mount on a 1.57 mm board; -H plating (30 u"
+# gold centre contact, 3 u" gold outer contact).
+# Source: Samtec print SMA-J-P-X-ST-EM1-MKT, Revision G (sha256 3f907b92...e1396), "Recommended PCB layout, board
+#   thickness: 1.57 mm" and the outline views; Samtec SMA product specification sma_specs.pdf Revision D,
+#   2019-01-25 (sha256 2392a3b1...b2a), §5.2 impedance 50 ohm. Read from a 400 dpi render and the text layer.
+# Recommended layout (top view, the board edge below as drawn; here the edge is at y = 0 and the board at +y):
+#   Ground lands: outer edges 7.00 apart, inner edges 4.30 apart -> width (7.00 - 4.30)/2 = 1.35 (derived), x centres
+#     +/-(4.30 + 1.35)/2 = +/-2.825; they start at the board edge and are 4.20 long (the 4.20 dimension spans the
+#     ground land; scale check on the render: 4.21).
+#   Centre land: 1.27 wide, 0.10 back from the board edge, its far end 0.50 short of the ground lands' -> length
+#     4.20 - 0.10 - 0.50 = 3.60 (derived), centre y = 0.10 + 1.80 = 1.90.
+#   The connector straddles the board: the front view shows four ground legs, two above and two below the board, and
+#   the centre pin above it, so the ground lands repeat on the back (the layout is drawn for one face only:
+#   UNVERIFIED that the back lands equal the front ones).
+# Body (outline views): 6.35 square flange (REF), 1/4-36 thread, 13.33 overall length (REF): 9.52 thread and flange
+#   off the board, 3.81 legs on it; legs 0.81 thick (typ, REF).
+# Orientation: mating face toward -y (off the board); origin at the body centroid (CRAFT-15), body_offset below.
+
+[part]
+mpn = "SMA-J-P-H-ST-EM1"
+manufacturer = "Samtec"
+library = "samtec"
+symbol = "SMA-J-P-H-ST-EM1"
+reference = "J"
+description = "SMA jack, 50 ohm, straight, edge mount for a 1.57 mm board, gold-plated contacts"
+keywords = "connector coaxial RF SMA jack edge mount 50ohm Samtec"
+datasheet = "https://suddendocs.samtec.com/prints/sma-j-p-x-st-em1-mkt.pdf"
+datasheet_rev = "SMA-J-P-X-ST-EM1-MKT Revision G"
+lifecycle = { status = "Not stated", source = "Samtec product page, https://www.samtec.com/products/sma-j-p-h-st-em1", read = "2026-12-31", note = "the page gives no lifecycle status" }
+second_sources = []
+sheet_pins = "none: the print gives no pin numbers; 1 = centre contact, 2 = shell (both ground legs, front and back), KiCad coaxial convention, checked by pad_count"
+notes = [
+  "Frequency: the Samtec product page says SMA operating frequency reaches 18 GHz (read 2026-12-31); the print and the product specification give no figure for the edge-mount part (the specification's 0-20 GHz is for its cable jacks, cable dependent). 18 GHz is the page's family figure: UNVERIFIED for this part until Samtec's test report for it is read.",
+  "Pin numbers are not on the print: 1 = centre contact, 2 = the four ground legs (KiCad coaxial convention). UNVERIFIED as a Samtec numbering.",
+  "The recommended layout is drawn for the top face; the ground lands are repeated on the back for the two lower legs (front view). UNVERIFIED that Samtec intends the same back lands.",
+  "The lands reach the board edge (ground) or stop 0.10 mm short of it (centre): a design gives the connector's edge region a local copper-to-edge exemption.",
+  "Board thickness 1.57 mm (print). The transition's impedance depends on the board's stack-up and the transition from the centre land to the line; Samtec's print gives the land pattern only.",
+]
+
+[[pins]]
+number = "1"
+name = "SIG"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "2"
+name = "GND"
+type = "passive"
+side = "bottom"
+gap = false
+
+[footprint]
+name = "Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+description = "Samtec SMA-J-P-H-ST-EM1 edge-mount SMA jack, recommended PCB layout for a 1.57 mm board (print SMA-J-P-X-ST-EM1-MKT Rev G); ground lands on both faces"
+tags = "connector coaxial SMA edge mount Samtec RF"
+attr = "smd"
+courtyard_class = "connector"
+land_pattern = "drawing"
+land_pattern_cite = "SMA-J-P-X-ST-EM1-MKT Rev G, Recommended PCB layout (board thickness 1.57 mm)"
+mating_side = "top"
+body = { x = 6.35, y = 13.33, z = 6.35, standoff = 0.0, cite = "Print Rev G: 6.35 square flange (REF), 13.33 overall length (REF): 9.52 off the board, 3.81 legs on it" }
+body_offset = [0.0, -2.855]
+
+[[footprint.pads]]
+number = "1"
+at = [0.0, 1.9]
+size = [1.27, 3.6]
+shape = "rect"
+type = "smd"
+paste = true
+cite = "Print Rev G, Recommended PCB layout: 1.27 wide, 0.10 from the board edge, far end 0.50 short of the 4.20 ground lands (3.60 long, derived)"
+
+[[footprint.pads]]
+number = "2"
+at = [-2.825, 2.1]
+size = [1.35, 4.2]
+shape = "rect"
+type = "smd"
+paste = true
+cite = "Print Rev G, Recommended PCB layout: 4.20 long from the board edge; width (7.00 - 4.30)/2 = 1.35 derived"
+
+[[footprint.pads]]
+number = "2"
+at = [2.825, 2.1]
+size = [1.35, 4.2]
+shape = "rect"
+type = "smd"
+paste = true
+cite = "Print Rev G, Recommended PCB layout: 4.20 long from the board edge; width (7.00 - 4.30)/2 = 1.35 derived"
+
+[[footprint.pads]]
+number = "2"
+at = [-2.825, 2.1]
+size = [1.35, 4.2]
+shape = "rect"
+type = "smd"
+side = "back"
+paste = true
+cite = "The front lands repeated on the back for the two lower ground legs (print front view); UNVERIFIED"
+
+[[footprint.pads]]
+number = "2"
+at = [2.825, 2.1]
+size = [1.35, 4.2]
+shape = "rect"
+type = "smd"
+side = "back"
+paste = true
+cite = "The front lands repeated on the back for the two lower ground legs (print front view); UNVERIFIED"
+
+[[footprint.model]]
+size = [6.35, 9.52, 6.35]
+at = [0.0, -4.76, -2.54]
+cite = "Print Rev G: 6.35 square flange and the 1/4-36 thread (envelope box), 9.52 off the board edge; centre contact (Phi 1.27) on the top face, so the axis stands 0.635 above it (envelope, UNVERIFIED height)"
+
+[[footprint.model]]
+size = [6.35, 3.81, 0.81]
+at = [0.0, 1.905, 0.0]
+cite = "Print Rev G: the two upper ground legs and the centre contact over the board, 3.81 long (REF), 0.81 thick (typ, REF), as one envelope box"
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [1.27, 3.6]
+cite = "Print Rev G, Recommended PCB layout: centre land 1.27 wide; 3.60 long derived from 4.20, 0.10 and 0.50"
+
+[[checks]]
+kind = "pad_size"
+a = "2"
+value = [1.35, 4.2]
+cite = "Print Rev G, Recommended PCB layout: ground land 4.20 long; 1.35 wide derived from 7.00 and 4.30"
+
+[[checks]]
+kind = "dy"
+a = "1"
+b = "2"
+value = 0.2
+cite = "Print Rev G: centre land centre at 0.10 + 3.60/2 = 1.90 from the edge, ground land centre at 4.20/2 = 2.10"
+
+[[checks]]
+kind = "pad_count"
+value = 5
+cite = "Print Rev G: centre land and two ground lands on the front, two ground lands on the back (front view legs)"

@@ -1,0 +1,31 @@
+{
+  "boxes": [
+    {
+      "at": [
+        0.0,
+        -1.9049999999999998,
+        -2.54
+      ],
+      "size": [
+        6.35,
+        9.52,
+        6.35
+      ]
+    },
+    {
+      "at": [
+        0.0,
+        4.76,
+        0.0
+      ],
+      "size": [
+        6.35,
+        3.81,
+        0.81
+      ]
+    }
+  ],
+  "library": "samtec",
+  "name": "Samtec_SMA-J-P-H-ST-EM1_EdgeMount",
+  "source": "envelope from Print Rev G: 6.35 square flange (REF), 13.33 overall length (REF): 9.52 off the board, 3.81 legs on it"
+}

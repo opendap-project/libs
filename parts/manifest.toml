@@ -2531,3 +2531,28 @@ date = "2026-02-12"
 sha256 = "00a9148c2958122200e8a93292e389392a795adcfe40562d6ca4f690d1e5d7d1"
 # Thin Film Chip Resistors, RT series 0.01 % to 1 % (RT0603BRD…L); the per-part entries above pin copies of V.16
 redistributable = false
+
+# SMA edge-mount jack for the HAT flat cable's coupon fixture boards (2026-12-31).
+
+[[file]]
+id = "samtec/sma-j-p-h-st-em1/datasheet"
+mpn = "SMA-J-P-H-ST-EM1"
+manufacturer = "Samtec"
+kind = "datasheet"
+url = "https://suddendocs.samtec.com/prints/sma-j-p-x-st-em1-mkt.pdf"
+revision = "SMA-J-P-X-ST-EM1-MKT Revision G"
+sha256 = "3f907b92ae54df490eafc03be48ddac558b50296178b1eebe8e3e8f9b81e1396"
+# the print, with the recommended PCB layout for a 1.57 mm board; no revision date printed
+redistributable = false
+
+[[file]]
+id = "samtec/sma-j-p-h-st-em1/other"
+mpn = "SMA-J-P-H-ST-EM1"
+manufacturer = "Samtec"
+kind = "other"
+url = "https://suddendocs.samtec.com/productspecs/sma_specs.pdf"
+revision = "Revision D"
+date = "2019-01-25"
+sha256 = "2392a3b12682254a65e46fe87004c952c711505444dd42250ea48dcec9eb8b2a"
+# SMA series product specification (impedance, materials, processing)
+redistributable = false
