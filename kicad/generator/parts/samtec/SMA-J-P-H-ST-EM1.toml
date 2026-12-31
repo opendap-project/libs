@@ -60,6 +60,7 @@ courtyard_class = "connector"
 land_pattern = "drawing"
 land_pattern_cite = "SMA-J-P-X-ST-EM1-MKT Rev G, Recommended PCB layout (board thickness 1.57 mm)"
 mating_side = "top"
+board_edge = 0.0   # the board edge on the mating axis (data frame): the body overhangs it, so the silk stays 0.5 mm inside it (CRAFT-08)
 body = { x = 6.35, y = 13.33, z = 6.35, standoff = 0.0, cite = "Print Rev G: 6.35 square flange (REF), 13.33 overall length (REF): 9.52 off the board, 3.81 legs on it" }
 body_offset = [0.0, -2.855]
 
