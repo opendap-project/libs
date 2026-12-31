@@ -67,6 +67,18 @@ repos:
         language: system
         files: ^kicad/(templates/(generate\.py|test_generate\.py|feature-block/)|examples/load-switch/|drawing-sheets/)
         pass_filenames: false
+      - id: requirements-current-kicad
+        name: kicad requirements README rendered (odw req render --check)
+        entry: odw req render kicad/docs/requirements/requirements.toml --check
+        language: system
+        pass_filenames: false
+        files: ^kicad/docs/requirements/
+      - id: requirements-current-parts
+        name: parts requirements README rendered (odw req render --check)
+        entry: odw req render parts/docs/requirements/requirements.toml --check
+        language: system
+        pass_filenames: false
+        files: ^parts/docs/requirements/
       - id: requirements-current-freecad
         name: freecad requirements README rendered (odw req render --check)
         entry: odw req render freecad/docs/requirements/requirements.toml --check
