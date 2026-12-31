@@ -14,6 +14,7 @@ description = "Single-way SMT spring-finger compression contact, 6 A, 0.4 um gol
 keywords = "spring finger compression contact battery contact SMT 9258"
 datasheet = "https://datasheets.kyocera-avx.com/9258-100.pdf"
 datasheet_rev = "TDS-BTB-0026 Rev 1; drawing 70-9258-001-1X0-00XS Rev F"
+lifecycle = { status = "Not read", source = "KYOCERA AVX product page, https://www.kyocera-avx.com/products/connectors/?s=70-9258-001-120-006", read = "2026-12-31", note = "site refused automated access (406)" }
 second_sources = []
 sheet_pins = "none: single contact"
 notes = [

@@ -25,6 +25,8 @@ description = "DF40 board-to-FPC header, 50 contacts, 0.4 mm pitch, 2 rows, 1.5 
 keywords = "connector board-to-board board-to-FPC header DF40 DF40C 50DP 0.4mm Hirose"
 datasheet = "https://www.hirose.com/en/product/document?clcode=&productname=&series=DF40&documenttype=Catalog&lang=en&documentid=en_DF40_CAT"
 datasheet_rev = "DF40 catalog 2019-08-01 (p. 10)"
+lifecycle = { status = "Not read", source = "Hirose product page, https://www.hirose.com/en/product/search?q=DF40C-50DP-0.4V%2851%29", read = "2026-12-31", note = "site refused automated access (403)" }
+second_sources = []
 sheet_pins = "none: the sheet lists no per-contact table; contacts numbered 1-50 in the odd/even convention of the footprint (UNVERIFIED against a Hirose numbering), checked by pad_count"
 notes = [
   "Contact numbering is not given in the DF40 catalog: UNVERIFIED. The footprint uses the KiCad 2-row convention of DF40C-100DP-0.4V(51), odd contacts on the upper row and even on the lower row, 1/2 at the end carrying the moulded triangle mark. Header and receptacle face each other when mated: map the nets through the mating, not by number, until Hirose's numbering is confirmed.",

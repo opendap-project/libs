@@ -40,6 +40,8 @@ description = "microSD card connector, push-push, top board mounting, SMT, norma
 keywords = "microSD TF card socket push-push Hirose DM3"
 datasheet = "https://www.hirose.com/en/product/series/DM3"
 datasheet_rev = "DM3 catalog 2017.1 (May 1, 2017)"
+lifecycle = { status = "Not read", source = "Hirose product page, https://www.hirose.com/en/product/search?q=DM3AT-SF-PEJM5", read = "2026-12-31", note = "site refused automated access (403)" }
+second_sources = []
 notes = [
   "Land pattern = manufacturer 'Recommended PCB mounting pattern' (catalog 2017.1 p. 3). Pattern tolerance not stated.",
   "Datasheet URL: manifest has the series page; the copy read is the LCSC mirror (C114218) named in the sheet.",

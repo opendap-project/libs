@@ -12,6 +12,8 @@ description = "SMT spring-loaded pogo pin, 2.0 A, phi 2.00 mm flange, 3.50 mm fr
 keywords = "pogo pin spring loaded contact SMT Harwin P70"
 datasheet = "https://www.harwin.com/products/P70-1000045R/"
 datasheet_rev = "Drawing P70-10X0045R issue 4, 02.07.21"
+lifecycle = { status = "Not stated", source = "Harwin product page, https://www.harwin.com/products/P70-1000045R", read = "2026-12-31", note = "no lifecycle status on the page; its listed change notice (PCN134, 2026-11-19) changes the pick-and-place cap size and is not a discontinuation" }
+second_sources = []
 sheet_pins = "none: single contact"
 notes = [
   "Land pattern = manufacturer 'RECOMMENDED PCB PAD LAYOUT': one round pad phi 2.20 +/-0.05.",

@@ -26,6 +26,8 @@ description = "24 MHz crystal unit, NX3225GA STD-CRG-2 (fundamental, CL 8 pF, +/
 keywords = "crystal quartz XTAL NDK NX3225GA STD-CRG-2 24MHz 3225"
 datasheet = "https://static.chipdip.ru/lib/694/DOC028694308.pdf"
 datasheet_rev = "2008E_NX3225GA_e"
+lifecycle = { status = "Not stated", source = "NDK product page, https://www.ndk.com/en/products/lineup/crystal-unit/NX3225GA-standard.html", read = "2026-12-31", note = "the current lineup lists specification STD-CRG-2; not on the NDK discontinued list (https://www.ndk.com/en/products/discontinued/)" }
+second_sources = []
 notes = [
   "The sheet names the terminals #1 to #4 only (Terminal land connections, TOP VIEW); the symbol keeps those names.",
   "#2 and #4 are not connected inside the part; the sheet recommends connecting them to GND (NC is also possible): passive pins.",

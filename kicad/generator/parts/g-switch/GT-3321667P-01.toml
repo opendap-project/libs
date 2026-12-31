@@ -37,6 +37,8 @@ description = "4.4 mm 5-pole phone jack (balanced headphone), right angle, plate
 keywords = "4.4mm jack balanced headphone Pentaconn-style phone jack G-Switch"
 datasheet = "https://datasheet.lcsc.com/datasheet/pdf/b77c36e71c4d9ede06dc371db399f62a.pdf"
 datasheet_rev = "C-GT03321667P-01 rev. A0, 2020-07-10"
+lifecycle = { status = "Not read", source = "G-Switch product page, https://www.g-switch.com/", read = "2026-12-31", note = "no manufacturer site found (the domain is parked)" }
+second_sources = []
 notes = [
   "Datasheet URL: the manifest has the LCSC product page (C2762984), not a PDF; the datasheet field is a PDF mirror.",
   "Spec-sheet discrepancy: the sheet calls the part SMT with 'pad sizes 1.00 x 1.20 / 1.90 / 1.40'. The drawing shows plated slots: copper 1.90 x 1.00, slot drill 1.40 x 0.50 (+0.10/-0); '12-1.20' is not on the layout (2-phi 1.20 are the peg holes). It also lists pad x positions 13.50 (that is the second peg hole) and 'rear pads at 11.75 and 16.50'. The footprint is through-hole (pin-in-paste/reflow suitability UNVERIFIED).",

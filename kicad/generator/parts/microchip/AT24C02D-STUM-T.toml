@@ -23,6 +23,8 @@ description = "Serial EEPROM, 2 kbit (256 x 8), I2C 1 MHz at 2.5-3.6 V / 400 kHz
 keywords = "EEPROM I2C serial memory 2 kbit AT24C02D 24C02 SOT23-5"
 datasheet = "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/AT24C01D-AT24C02D-Data-Sheet-DS20006100.pdf"
 datasheet_rev = "DS20006100B"
+lifecycle = { status = "Not read", source = "Microchip product page, https://www.microchip.com/en-us/product/AT24C02D", read = "2026-12-31", note = "site refused automated access" }
+second_sources = []
 notes = [
   "Datasheet field: the libs part record's file, DS20006100B (it replaces DS20006064, whose URL is dead). Values first read from Atmel-8871F (01/2017) and re-read against DS20006100B on 2026-12-31.",
   "Land pattern: Microchip's recommended land C04-2091-OT Rev H (DS20006100B p. 31). It replaced, on 2026-12-31, a land derived per IPC-7351B from 8871F's outline (pads 1.21 x 0.57 at +/- 1.18).",

@@ -11,6 +11,8 @@ reference = "U"
 description = "Quad-core Arm Cortex-A55 application processor, LPDDR4X/DDR4 32-bit, eMMC 5.1, FCCSP565L 15.5 x 14.4 mm"
 keywords = "SoC Rockchip RK3566 Cortex-A55 FCCSP565L"
 datasheet = "https://dl.xkwy2018.com/downloads/RK3568/Rockchip-RK3566-Datasheet-V1.1-20210305.pdf"
+lifecycle = { status = "Not stated", source = "Rockchip product page, https://www.rock-chips.com/a/en/products/RK35_Series/2021/0113/1274.html", read = "2026-12-31" }
+second_sources = []
 pins = "RK3566-pins.csv"          # DS Table 2-1 Pin Number List, pp. 23-30 (names verbatim)
 ballmap = "RK3566-ballmap.txt"    # DS Fig. 2-6 Ball Map, p. 23
 
