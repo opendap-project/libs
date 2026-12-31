@@ -16,6 +16,10 @@ The values are PCBWay's normal values. Tighter published limits are listed in ea
 
 A second flex fab's published figures are recorded in [`jlcpcb-capabilities.md`](jlcpcb-capabilities.md) (page fetched 2026-12-22); no rule set is written from them yet.
 
+## Assembly house files
+
+[`pcbway-assembly.toml`](pcbway-assembly.toml): PCBWay's published assembly capabilities (smallest chip, fine pitch, BGA pitch on rigid and flex, processes, packaging, flex limits) as `opendap.assembly-house/v1` data, for the prototype assembly checks of tools' `odw pcb readiness --house`. Every figure carries its source key from `pcbway-capabilities.md`; a figure PCBWay does not publish says UNVERIFIED in its cite.
+
 ## Craft rules
 
 Fab-independent: the part of the [PCB craft standard](../docs/specs/pcb-craft-standard.md) that DRC can check, with the same folder layout and test board. Rule names carry the CRAFT ID and the quality level (RFC 0010).

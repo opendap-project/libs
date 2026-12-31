@@ -1,0 +1,36 @@
+# PCBWay's published assembly capabilities, as data for the prototype assembly checks of `odw pcb readiness --house`
+# (tools electronics/docs/specs/assembly-readiness.md §6). Every figure is copied from pcbway-capabilities.md
+# ("Assembly, stencils and parts") and carries its source key there (P7-P9, P18-P20, pages fetched 2026-10-22). A value
+# PCBWay does not publish is marked UNVERIFIED in its cite, with the figure used until the house's DFM review states its own.
+
+schema = "opendap.assembly-house/v1"
+name = "PCBWay"
+processes = ["smt", "tht", "mixed", "press-fit"]
+tht_cite = "SMT, THT and mixed, P8, P18; press-fit is an optional service, P19"
+
+chip_min_mm = [0.4, 0.2]
+chip_cite = "01005 and up, P8, P9 (01005 = 0.4 × 0.2 mm)"
+fine_pitch_min_mm = 0.25
+fine_pitch_cite = "0.25 mm leaded parts, P8, P18"
+bga_pitch_min_mm = 0.3
+bga_cite = "0.3 mm rigid with X-ray, P8 (conservative of P7, P8, P9)"
+
+accepts = ["reel", "cut-tape", "tube", "tray", "bulk"]
+feeders = ["reel", "cut-tape", "tube", "tray"]
+packaging_cite = "accepted: reels, cut tape, tubes, trays, loose parts, P8; which of them are machine-fed is not published (UNVERIFIED: loose parts taken as not machine-fed)"
+
+msl_handled_max = "3"
+msl_cite = "MSL handling not published (UNVERIFIED: MSL 3 taken as handled without a bake)"
+
+reflow_peak_c = 260
+reflow_passes = 2
+reflow_cite = "profile not published (UNVERIFIED: 260 °C, the J-STD-020 lead-free classification peak for the thinnest packages, standard text not read)"
+
+[second_side]
+max_mg_per_mm2 = 46.5
+cite = "not published (UNVERIFIED: the 30 g/in² mass to pad area rule of thumb, P. Zarrow, as quoted in 'Component Candidacy of Second Side Reflow with Lead-Free Solder'; not read in full)"
+
+[flex]
+published = false
+bga_pitch_min_mm = 0.4
+cite = "flex and rigid-flex assembly offered, limits not published ('contact service'), P8, P19; BGA 0.4 mm on flex, P8"
