@@ -275,6 +275,7 @@ class Sch:
         self.add(f"(table (column_count {len(widths)}) (border (external yes) (header yes) (stroke (width 0) (type solid))) "
                  f"(separators (rows yes) (cols yes) (stroke (width 0) (type solid))) "
                  f"(column_widths {' '.join(n(w) for w in widths)}) (row_heights {' '.join(n(h) for _ in rows)}) "
+                 f"(uuid {q(uid(self.project, self.name, key, 'table'))}) "   # KiCad's writer invents one otherwise
                  f"(cells {' '.join(cells)}))")
 
     def symbol(self, lib_id, ref, value, x, y, angle=0, fields=None, ref_at=None, val_at=None,
@@ -636,7 +637,7 @@ def build_example(out_dir):
 
 NETCLASSES = """# Net classes of the example: the contract between the schematic and the board's rules,
 # in the netclasses.toml format a board keeps in its rules folder. The project's net classes and
-# patterns are generated from this file; odapkit craft check compares them (CRAFT-155).
+# patterns are generated from this file; odw craft check compares them (CRAFT-155).
 
 version = 1
 

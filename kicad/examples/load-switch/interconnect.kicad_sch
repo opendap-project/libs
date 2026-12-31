@@ -64,7 +64,7 @@
 		)
 		(column_widths 12.7 30.48 25.4 38.1 60.96)
 		(row_heights 5.08 5.08 5.08 5.08 5.08)
-		(uuid "798a25e5-cb3d-4572-9b94-5501a2aebf14")
+		(uuid "52a688b3-221b-5da0-bdf3-09bbe495d3d3")
 		(cells
 			(table_cell "Pin"
 				(exclude_from_sim no)

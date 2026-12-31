@@ -54,6 +54,19 @@ repos:
         language: system
         files: ^kicad/colour-themes/
         pass_filenames: false
+      - id: colour-theme-tests
+        name: Colour theme check tests (unittest)
+        entry: sh -c 'cd kicad && python3 colour-themes/test_check_theme.py'
+        language: system
+        files: ^kicad/colour-themes/
+        pass_filenames: false
+      # The generated drawing sheet, feature-block template and load-switch example equal generate.py's output.
+      - id: templates-current
+        name: Templates and the example current (templates/test_generate.py, needs kicad-cli)
+        entry: sh -c 'cd kicad && python3 templates/test_generate.py'
+        language: system
+        files: ^kicad/(templates/(generate\.py|test_generate\.py|feature-block/)|examples/load-switch/|drawing-sheets/)
+        pass_filenames: false
       - id: requirements-current-freecad
         name: freecad requirements README rendered (odw req render --check)
         entry: odw req render freecad/docs/requirements/requirements.toml --check

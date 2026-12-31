@@ -1204,189 +1204,9 @@
 				(type solid)
 			)
 		)
-		(column_widths 22.86 25.4 78.74)
-		(row_heights 5.08 5.08 5.08)
-		(uuid "314090e7-c77d-4d4e-a0bd-31d94b208cea")
-		(cells
-			(table_cell "Rail"
-				(exclude_from_sim no)
-				(at 19.05 138.43 0)
-				(size 22.86 5.08)
-				(margins 0.9525 0.9525 0.9525 0.9525)
-				(span 1 1)
-				(fill
-					(type none)
-				)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(bold yes)
-					)
-					(justify left top)
-				)
-				(uuid "abc2de2a-0abd-5db0-8b3f-d2d70bd2e426")
-			)
-			(table_cell "Capacitors"
-				(exclude_from_sim no)
-				(at 41.91 138.43 0)
-				(size 25.4 5.08)
-				(margins 0.9525 0.9525 0.9525 0.9525)
-				(span 1 1)
-				(fill
-					(type none)
-				)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(bold yes)
-					)
-					(justify left top)
-				)
-				(uuid "eb55385e-59cf-5850-9a1c-02a39153e4cf")
-			)
-			(table_cell "Requirement"
-				(exclude_from_sim no)
-				(at 67.31 138.43 0)
-				(size 78.74 5.08)
-				(margins 0.9525 0.9525 0.9525 0.9525)
-				(span 1 1)
-				(fill
-					(type none)
-				)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(bold yes)
-					)
-					(justify left top)
-				)
-				(uuid "65913560-80d2-5209-8a5d-6f7b146bcace")
-			)
-			(table_cell "VIN"
-				(exclude_from_sim no)
-				(at 19.05 143.51 0)
-				(size 22.86 5.08)
-				(margins 0.9525 0.9525 0.9525 0.9525)
-				(span 1 1)
-				(fill
-					(type none)
-				)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-				(uuid "2d34294d-6240-592b-a835-f37b174e58c8")
-			)
-			(table_cell "C101 1 µF"
-				(exclude_from_sim no)
-				(at 41.91 143.51 0)
-				(size 25.4 5.08)
-				(margins 0.9525 0.9525 0.9525 0.9525)
-				(span 1 1)
-				(fill
-					(type none)
-				)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-				(uuid "9b1d7c9a-d8e0-5da3-ae10-27e53f8a947a")
-			)
-			(table_cell "Input capacitor of the data sheet's typical application"
-				(exclude_from_sim no)
-				(at 67.31 143.51 0)
-				(size 78.74 5.08)
-				(margins 0.9525 0.9525 0.9525 0.9525)
-				(span 1 1)
-				(fill
-					(type none)
-				)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-				(uuid "58f44136-7625-5109-98ab-399a74996065")
-			)
-			(table_cell "VOUT"
-				(exclude_from_sim no)
-				(at 19.05 148.59 0)
-				(size 22.86 5.08)
-				(margins 0.9525 0.9525 0.9525 0.9525)
-				(span 1 1)
-				(fill
-					(type none)
-				)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-				(uuid "0daa02ec-297c-50cd-959a-dce02f95a5b3")
-			)
-			(table_cell "C102 100 nF"
-				(exclude_from_sim no)
-				(at 41.91 148.59 0)
-				(size 25.4 5.08)
-				(margins 0.9525 0.9525 0.9525 0.9525)
-				(span 1 1)
-				(fill
-					(type none)
-				)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-				(uuid "8b8e8304-57f7-567b-9881-5adbac338da3")
-			)
-			(table_cell "Load capacitor of the data sheet's typical application"
-				(exclude_from_sim no)
-				(at 67.31 148.59 0)
-				(size 78.74 5.08)
-				(margins 0.9525 0.9525 0.9525 0.9525)
-				(span 1 1)
-				(fill
-					(type none)
-				)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-				(uuid "6075daf8-aef9-5a96-869a-5c83e4742fe3")
-			)
-		)
-	)
-	(table
-		(column_count 3)
-		(border
-			(external yes)
-			(header yes)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-		)
-		(separators
-			(rows yes)
-			(cols yes)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-		)
 		(column_widths 22.86 20.32 83.82)
 		(row_heights 5.08 5.08 5.08 5.08)
-		(uuid "d5777972-9c8a-48cf-aefb-136ba8ee7faa")
+		(uuid "316f2ae4-31bf-566c-83a9-1c714a36f05b")
 		(cells
 			(table_cell "Net"
 				(exclude_from_sim no)
@@ -1594,6 +1414,186 @@
 					(justify left top)
 				)
 				(uuid "50fba653-e508-5d38-b27c-80ba03c4c078")
+			)
+		)
+	)
+	(table
+		(column_count 3)
+		(border
+			(external yes)
+			(header yes)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+		)
+		(separators
+			(rows yes)
+			(cols yes)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+		)
+		(column_widths 22.86 25.4 78.74)
+		(row_heights 5.08 5.08 5.08)
+		(uuid "aee5ddba-ae91-5fd0-a44b-ad19a6570435")
+		(cells
+			(table_cell "Rail"
+				(exclude_from_sim no)
+				(at 19.05 138.43 0)
+				(size 22.86 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "abc2de2a-0abd-5db0-8b3f-d2d70bd2e426")
+			)
+			(table_cell "Capacitors"
+				(exclude_from_sim no)
+				(at 41.91 138.43 0)
+				(size 25.4 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "eb55385e-59cf-5850-9a1c-02a39153e4cf")
+			)
+			(table_cell "Requirement"
+				(exclude_from_sim no)
+				(at 67.31 138.43 0)
+				(size 78.74 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "65913560-80d2-5209-8a5d-6f7b146bcace")
+			)
+			(table_cell "VIN"
+				(exclude_from_sim no)
+				(at 19.05 143.51 0)
+				(size 22.86 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "2d34294d-6240-592b-a835-f37b174e58c8")
+			)
+			(table_cell "C101 1 µF"
+				(exclude_from_sim no)
+				(at 41.91 143.51 0)
+				(size 25.4 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "9b1d7c9a-d8e0-5da3-ae10-27e53f8a947a")
+			)
+			(table_cell "Input capacitor of the data sheet's typical application"
+				(exclude_from_sim no)
+				(at 67.31 143.51 0)
+				(size 78.74 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "58f44136-7625-5109-98ab-399a74996065")
+			)
+			(table_cell "VOUT"
+				(exclude_from_sim no)
+				(at 19.05 148.59 0)
+				(size 22.86 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "0daa02ec-297c-50cd-959a-dce02f95a5b3")
+			)
+			(table_cell "C102 100 nF"
+				(exclude_from_sim no)
+				(at 41.91 148.59 0)
+				(size 25.4 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "8b8e8304-57f7-567b-9881-5adbac338da3")
+			)
+			(table_cell "Load capacitor of the data sheet's typical application"
+				(exclude_from_sim no)
+				(at 67.31 148.59 0)
+				(size 78.74 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "6075daf8-aef9-5a96-869a-5c83e4742fe3")
 			)
 		)
 	)
