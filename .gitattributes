@@ -25,3 +25,6 @@ kicad/symbols/*.kicad_sym linguist-generated=true
 kicad/footprints/**/*.kicad_mod linguist-generated=true
 kicad/generator/models/** linguist-generated=true
 kicad/generator/bga/**/*.model.json linguist-generated=true
+
+# KiCad rule files: LF line endings
+kicad/**/*.kicad_dru text eol=lf

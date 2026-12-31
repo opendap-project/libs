@@ -20,3 +20,8 @@ _autosave-*
 ~*.lck
 fab/
 # <<< odw sync
+
+# Backups of the design tools, in every folder
+*.blend1
+*.FCBak
+*.FCStd1
