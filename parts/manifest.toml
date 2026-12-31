@@ -703,6 +703,30 @@ date = "2025-04-21"
 redistributable = false
 
 [[file]]
+id = "same-sky/cms-20143-158s/datasheet"
+mpn = "CMS-20143-158S"
+manufacturer = "Same Sky"
+kind = "datasheet"
+url = "https://www.sameskydevices.com/product/resource/cms-20143-158x.pdf"
+revision = "1.0"
+date = "2025-12-01"
+# CMS-20143-158X series sheet (S = spring contacts)
+# no sha256: the server stamps each download's PDF metadata with the current date, so the bytes change on every fetch
+redistributable = false
+
+[[file]]
+id = "same-sky/cms-181325-078l100b-67/datasheet"
+mpn = "CMS-181325-078L100B-67"
+manufacturer = "Same Sky"
+kind = "datasheet"
+url = "https://www.sameskydevices.com/product/resource/cms-181325-078x-67.pdf"
+revision = "1.06"
+date = "2025-04-18"
+# CMS-181325-078X-67 series sheet (L100B = wire leads with JST SHR-02V-S-B)
+# no sha256: the server stamps each download's PDF metadata with the current date, so the bytes change on every fetch
+redistributable = false
+
+[[file]]
 id = "infineon/im73d122v01xtma1/datasheet"
 mpn = "IM73D122V01XTMA1"
 manufacturer = "Infineon"
