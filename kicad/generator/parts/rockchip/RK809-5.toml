@@ -683,9 +683,9 @@ number = "EP"
 start = [-1.45, -1.45]
 pitch = [1.45, 1.45]
 count = [3, 3]
-drill = 0.2
-diameter = 0.4
-cite = "OpenDAP choice (datasheet gives no via pattern), UNVERIFIED thermal adequacy for 2 W (p. 16)"
+drill = 0.254
+diameter = 0.454
+cite = "OpenDAP choice (datasheet gives no via pattern), UNVERIFIED thermal adequacy for 2 W (p. 16); drill 0.254 and diameter 0.454 (ring 0.1 mm kept): the smallest resin-filled, capped via in pad the prototype fab publishes (2026-12-31)"
 
 [[checks]]
 kind = "pitch"
@@ -743,3 +743,9 @@ name = "Control"
 
 [[units]]
 name = "Codec"
+
+[[checks]]
+kind = "drill"
+a = "EP"
+value = 0.254
+cite = "OpenDAP choice (2026-12-31): exposed-pad vias at 0.254 mm (10 mil), the smallest resin-filled, capped via in pad the prototype fab publishes"

@@ -269,18 +269,18 @@ number = "25"
 start = [0.0, -1.45]
 pitch = [0.0, 2.9]
 count = [1, 2]
-drill = 0.2
-diameter = 0.4
-cite = "SNVS441I p. 49: (0.2) TYP vias, outer centre-column pair at (1.18)/2 + (0.86); diameter 0.4 UNVERIFIED (OpenDAP choice)"
+drill = 0.254
+diameter = 0.454
+cite = "SNVS441I p. 49: (0.2) TYP vias, outer centre-column pair at (1.18)/2 + (0.86); diameter 0.4 UNVERIFIED (OpenDAP choice); drill 0.254 and diameter 0.454 (ring 0.1 mm kept): the smallest resin-filled, capped via in pad the prototype fab publishes (2026-12-31)"
 
 [[footprint.vias]]
 number = "25"
 start = [-0.95, -0.59]
 pitch = [0.95, 1.18]
 count = [3, 2]
-drill = 0.2
-diameter = 0.4
-cite = "SNVS441I p. 49: (0.2) TYP vias, inner rows (1.18) apart, columns (0.95) TYP apart; diameter 0.4 UNVERIFIED"
+drill = 0.254
+diameter = 0.454
+cite = "SNVS441I p. 49: (0.2) TYP vias, inner rows (1.18) apart, columns (0.95) TYP apart; diameter 0.4 UNVERIFIED; drill 0.254 and diameter 0.454 (ring 0.1 mm kept): the smallest resin-filled, capped via in pad the prototype fab publishes (2026-12-31)"
 
 [[checks]]
 kind = "pitch"
@@ -319,3 +319,9 @@ cite = "SNVS441I p. 49, (2.4) x (3.4)"
 kind = "pad_count"
 value = 25
 cite = "SNVS441I p. 48: 24 terminals and the exposed thermal pad"
+
+[[checks]]
+kind = "drill"
+a = "25"
+value = 0.254
+cite = "OpenDAP choice (2026-12-31): exposed-pad vias at 0.254 mm (10 mil), the smallest resin-filled, capped via in pad the prototype fab publishes"

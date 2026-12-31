@@ -605,18 +605,18 @@ number = "EP"
 start = [-1.2, 0.0]
 pitch = [1.2, 0.0]
 count = [3, 1]
-drill = 0.2
-diameter = 0.4
-cite = "OpenDAP choice (DS gives no via pattern); GND only through the exposed pad, DS Table 1679 p. 1335"
+drill = 0.254
+diameter = 0.454
+cite = "OpenDAP choice (DS gives no via pattern); GND only through the exposed pad, DS Table 1679 p. 1335; drill 0.254 and diameter 0.454 (ring 0.1 mm kept): the smallest resin-filled, capped via in pad the prototype fab publishes (2026-12-31)"
 
 [[footprint.vias]]
 number = "EP"
 start = [0.0, -1.2]
 pitch = [0.0, 2.4]
 count = [1, 2]
-drill = 0.2
-diameter = 0.4
-cite = "OpenDAP choice (DS gives no via pattern); GND only through the exposed pad, DS Table 1679 p. 1335"
+drill = 0.254
+diameter = 0.454
+cite = "OpenDAP choice (DS gives no via pattern); GND only through the exposed pad, DS Table 1679 p. 1335; drill 0.254 and diameter 0.454 (ring 0.1 mm kept): the smallest resin-filled, capped via in pad the prototype fab publishes (2026-12-31)"
 
 [[checks]]
 kind = "pitch"
@@ -678,3 +678,9 @@ name = "GPIO"
 
 [[units]]
 name = "Power"
+
+[[checks]]
+kind = "drill"
+a = "EP"
+value = 0.254
+cite = "OpenDAP choice (2026-12-31): exposed-pad vias at 0.254 mm (10 mil), the smallest resin-filled, capped via in pad the prototype fab publishes"
