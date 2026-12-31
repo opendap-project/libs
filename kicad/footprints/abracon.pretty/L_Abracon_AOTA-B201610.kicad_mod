@@ -24,7 +24,7 @@
 			)
 		)
 	)
-	(property "Datasheet" "https://abracon.com/Magnetics/power/AOTA-B201610.pdf"
+	(property "Datasheet" "https://abracon.com/datasheets/AOTA-B201610S3R3-101-T.pdf"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)

@@ -1,5 +1,5 @@
-# L_Murata_DFE201610E: Murata DFE201610E power inductor, 2.0 x 1.6 mm; land per J(E)TE243A-0001 p. 5
-# Sources: Murata J(E)TE243A-0001 p. 5 (Recommended PCB pattern)
+# L_Murata_DFE201610E: Murata DFE201610E power inductor, 2.0 x 1.6 mm; land per J(E)TE243A-0001E-01 p. 5
+# Sources: Murata J(E)TE243A-0001E-01 p. 5 (Recommended PCB pattern)
 
 [land]
 datasheet = "https://www.murata.com/en-us/products/productdetail?partno=DFE201610E-2R2M%3DP2"
@@ -8,13 +8,13 @@ notes = ["Two pads 0.8 x 1.8 mm, 0.8 mm apart, 2.4 mm overall (p. 5); body 2.0 x
 
 [footprint]
 name = "L_Murata_DFE201610E"
-description = "Murata DFE201610E power inductor, 2.0 x 1.6 mm; land per J(E)TE243A-0001 p. 5"
+description = "Murata DFE201610E power inductor, 2.0 x 1.6 mm; land per J(E)TE243A-0001E-01 p. 5"
 tags = "inductor Murata DFE201610E"
 attr = "smd"
 courtyard_class = "default"
 land_pattern = "manufacturer"
-land_pattern_cite = "Murata J(E)TE243A-0001 p. 5 (Recommended PCB pattern)"
-body = { x = 2.0, y = 1.6, z = 1.0, standoff = 0.0, cite = "Murata J(E)TE243A-0001 p. 5 (Recommended PCB pattern)" }
+land_pattern_cite = "Murata J(E)TE243A-0001E-01 p. 5 (Recommended PCB pattern)"
+body = { x = 2.0, y = 1.6, z = 1.0, standoff = 0.0, cite = "Murata J(E)TE243A-0001E-01 p. 5 (Recommended PCB pattern)" }
 envelope = "L_Murata_DFE201610E"
 
 [[footprint.pads]]

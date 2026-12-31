@@ -1,8 +1,9 @@
 # L_Abracon_AOTA-B201610: Abracon AOTA-B201610 molded power inductor, 2.0 x 1.6 mm, polarity dot at pad 1; land per Rev A p. 4
-# Sources: Abracon AOTA-B201610 data sheet Rev A p. 4 (Recommended Land Pattern), p. 1 (dimensions)
+# Sources: Abracon AOTA-B201610 data sheet Rev A p. 4 (Recommended Land Pattern), p. 1 (dimensions); the same values in the
+# AOTA-B201610S3R3-101-T sheet, Revision A (9/13/2024), the libs part record's file (pp. 1, 4; re-read 2026-12-31)
 
 [land]
-datasheet = "https://abracon.com/Magnetics/power/AOTA-B201610.pdf"
+datasheet = "https://abracon.com/datasheets/AOTA-B201610S3R3-101-T.pdf"
 polarised = true
 notes = ["Two pads 1.0 x 1.6 mm, 1.0 mm apart, 3.0 mm overall (p. 4); body 2.0 x 1.6 x 1.0 mm (p. 1).", "Polarised: pad 1 is the polarity-dot terminal, marked by the pin-1 triangle (CRAFT-13)."]
 

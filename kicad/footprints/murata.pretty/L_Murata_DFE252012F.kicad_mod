@@ -2,7 +2,7 @@
 	(version 20260206)
 	(generator "opendap-kigen")
 	(layer "F.Cu")
-	(descr "Murata DFE252012F power inductor, 2.5 x 2.0 mm; land per J(E)TE243A-0017B-01 p. 5; no vias or copper under the body")
+	(descr "Murata DFE252012F power inductor, 2.5 x 2.0 mm; land per J(E)TE243A-0017D-01 p. 5; no vias or copper under the body")
 	(tags "inductor Murata DFE252012F")
 	(property "Reference" "REF**"
 		(at 0 -1.95 0)
@@ -35,7 +35,7 @@
 			)
 		)
 	)
-	(property "Description" "Murata DFE252012F power inductor, 2.5 x 2.0 mm; land per J(E)TE243A-0017B-01 p. 5; no vias or copper under the body"
+	(property "Description" "Murata DFE252012F power inductor, 2.5 x 2.0 mm; land per J(E)TE243A-0017D-01 p. 5; no vias or copper under the body"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)

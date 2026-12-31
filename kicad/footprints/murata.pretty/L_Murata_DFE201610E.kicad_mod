@@ -2,7 +2,7 @@
 	(version 20260206)
 	(generator "opendap-kigen")
 	(layer "F.Cu")
-	(descr "Murata DFE201610E power inductor, 2.0 x 1.6 mm; land per J(E)TE243A-0001 p. 5")
+	(descr "Murata DFE201610E power inductor, 2.0 x 1.6 mm; land per J(E)TE243A-0001E-01 p. 5")
 	(tags "inductor Murata DFE201610E")
 	(property "Reference" "REF**"
 		(at 0 -1.85 0)
@@ -35,7 +35,7 @@
 			)
 		)
 	)
-	(property "Description" "Murata DFE201610E power inductor, 2.0 x 1.6 mm; land per J(E)TE243A-0001 p. 5"
+	(property "Description" "Murata DFE201610E power inductor, 2.0 x 1.6 mm; land per J(E)TE243A-0001E-01 p. 5"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)

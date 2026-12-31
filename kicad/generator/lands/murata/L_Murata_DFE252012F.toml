@@ -1,5 +1,5 @@
-# L_Murata_DFE252012F: Murata DFE252012F power inductor, 2.5 x 2.0 mm; land per J(E)TE243A-0017B-01 p. 5; no vias or copper under the body
-# Sources: Murata J(E)TE243A-0017B-01 p. 5 (recommended land); p. 7 notice 2
+# L_Murata_DFE252012F: Murata DFE252012F power inductor, 2.5 x 2.0 mm; land per J(E)TE243A-0017D-01 p. 5; no vias or copper under the body
+# Sources: Murata J(E)TE243A-0017D-01 p. 5 (recommended land); p. 7 notice 2
 
 [land]
 datasheet = "https://www.murata.com/en-us/products/productdetail?partno=DFE252012F-R47M%3DP2"
@@ -8,13 +8,13 @@ notes = ["Two pads 0.8 x 2.0 mm, 1.2 mm apart, 2.8 mm overall (p. 5); no copper 
 
 [footprint]
 name = "L_Murata_DFE252012F"
-description = "Murata DFE252012F power inductor, 2.5 x 2.0 mm; land per J(E)TE243A-0017B-01 p. 5; no vias or copper under the body"
+description = "Murata DFE252012F power inductor, 2.5 x 2.0 mm; land per J(E)TE243A-0017D-01 p. 5; no vias or copper under the body"
 tags = "inductor Murata DFE252012F"
 attr = "smd"
 courtyard_class = "default"
 land_pattern = "manufacturer"
-land_pattern_cite = "Murata J(E)TE243A-0017B-01 p. 5 (recommended land); p. 7 notice 2"
-body = { x = 2.5, y = 2.0, z = 1.2, standoff = 0.0, cite = "Murata J(E)TE243A-0017B-01 p. 5 (recommended land); p. 7 notice 2" }
+land_pattern_cite = "Murata J(E)TE243A-0017D-01 p. 5 (recommended land); p. 7 notice 2"
+body = { x = 2.5, y = 2.0, z = 1.2, standoff = 0.0, cite = "Murata J(E)TE243A-0017D-01 p. 5 (recommended land); p. 7 notice 2" }
 envelope = "L_Murata_DFE252012F"
 
 [[footprint.pads]]
