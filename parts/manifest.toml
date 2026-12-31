@@ -2908,3 +2908,17 @@ date = "2026-06-25"
 sha256 = "67d9dcf36cc87d643fb7b2ff05612bfe42aeaa7a88aac6fe0c7e3fcf8fa10069"
 # Murata reference sheet of GRM21BR61E226ME44 (packaging code L); specifications "as of" the date
 redistributable = false
+
+# Coilcraft XEL4012 (2026-12-31): the series data sheet, from the XEL4012-920 product page.
+
+[[file]]
+id = "coilcraft/xel4012-920nec/datasheet"
+mpn = "XEL4012-920NEC"
+manufacturer = "Coilcraft"
+kind = "datasheet"
+url = "https://www.coilcraft.com/getmedia/845ad7e3-b22e-4077-876e-c962bb717f5d/xel4012.pdf"
+revision = "Document 1105"
+date = "2026-05-04"
+sha256 = "fcddbe33b4ca428975e92477d5a108257295f3a908f56a2fdf95f7c4bf1f7153"
+# XEL4012 and XEL4014 series; Recommended Land Pattern p. 2: pads 0.98 x 3.4, 2.37 mm apart
+redistributable = false

@@ -20,7 +20,7 @@ second_sources = []
 notes = [
   "Land pattern and stencil are TI's example board layout / stencil design for DRC0010J (SBOS727B PDF pp. 35-36), used as given.",
   "Thermal pad 11 is the 1.65 x 2.4 mm pad plus four 0.25 x 0.5 mm tabs (drawn as five copper pads with number 11); pad_count therefore counts 15 pads.",
-  "Thermal vias: TI draws four vias at (0, +/-0.95) and (+/-0.575, 0) and gives only the hole, (0.2) VIA TYP. The via copper diameter 0.4 mm is an OpenDAP choice, UNVERIFIED (not in the drawing). TI note 5: vias are optional; vias under paste should be filled, plugged or tented.",
+  "Thermal vias: TI draws four vias at (0, +/-0.95) and (+/-0.575, 0) and gives only the hole, (0.2) VIA TYP. Via drill 0.254 and copper 0.454 mm are an OpenDAP choice, the smallest resin-filled, capped via in pad the prototype fab publishes; the drawing gives the hole only, (0.2), which is below it. TI note 5: vias are optional; vias under paste should be filled, plugged or tented.",
   "Pad corners (R0.05) TYP on the signal pads -> roundrect, rratio 0.05/0.24 = 0.208. Exposed pad corners drawn square; tab ends rounded R0.05 (rratio 0.2).",
   "Solder mask: non-solder-mask-defined preferred, 0.07 mm max opening all around (PDF p. 35); generator default mask expansion applies (not overridden here).",
   "Thermal pad connects to V- (datasheet p. 3), not to GND.",
@@ -217,7 +217,7 @@ pitch = [0.0, 1.9]
 count = [1, 2]
 drill = 0.254
 diameter = 0.454
-cite = "SBOS727B PDF p. 35: (0.2) VIA TYP, (0.95); diameter 0.4 UNVERIFIED (OpenDAP choice, not in the drawing); drill 0.254 and diameter 0.454 (ring 0.1 mm kept): the smallest resin-filled, capped via in pad the prototype fab publishes (2026-12-31)"
+cite = "SBOS727B PDF p. 35: (0.2) VIA TYP, (0.95); the drawing gives the hole only; drill 0.254 (TI's (0.2) is below it) and diameter 0.454 (ring 0.1 mm kept): the smallest resin-filled, capped via in pad the prototype fab publishes (2026-12-31)"
 
 [[footprint.vias]]
 number = "11"
@@ -226,7 +226,7 @@ pitch = [1.15, 0.0]
 count = [2, 1]
 drill = 0.254
 diameter = 0.454
-cite = "SBOS727B PDF p. 35: (0.2) VIA TYP, (0.575); diameter 0.4 UNVERIFIED (OpenDAP choice, not in the drawing); drill 0.254 and diameter 0.454 (ring 0.1 mm kept): the smallest resin-filled, capped via in pad the prototype fab publishes (2026-12-31)"
+cite = "SBOS727B PDF p. 35: (0.2) VIA TYP, (0.575); the drawing gives the hole only; drill 0.254 (TI's (0.2) is below it) and diameter 0.454 (ring 0.1 mm kept): the smallest resin-filled, capped via in pad the prototype fab publishes (2026-12-31)"
 
 [[checks]]
 kind = "pitch"

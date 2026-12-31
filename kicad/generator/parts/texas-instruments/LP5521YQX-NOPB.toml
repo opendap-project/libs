@@ -20,7 +20,7 @@ notes = [
   "Symbol name LP5521YQX: the MPN's '/NOPB' suffix cannot be part of a KiCad symbol name; the MPN field keeps it.",
   "Land pattern = TI example board layout NJA0024A (SNVS441I p. 49): 24X (0.4) x 24X (0.25) pads, 20X (0.5) pitch, (3.4) between the left and right pad-column centres, (4.4) between the top and bottom pad-row centres, (R0.05) TYP corners; exposed pad 25 (2.4) x (3.4); non-solder-mask-defined preferred (0.07 MAX all around), mask expansion left to the board default.",
   "Orientation as the p. 49 drawing (top view, body 4 mm in x, 5 mm in y): pins 1-7 down the left side, 8-12 along the bottom, 13-19 up the right side, 20-24 along the top (24 top left). The p. 3 pinout figure shows the same package turned by 90 degrees.",
-  "Vias (p. 49): eight (0.2) vias, optional (note 6), filled, plugged or tented under paste. Positions read off the render: centre column at y = +-0.59 and +-1.45 (3X (1.18) between the inner rows, 2X (0.86) to the outer ones), side columns at x = +-0.95 ((0.95) TYP) on the inner rows. Via copper diameter 0.4 mm is an OpenDAP choice (the drawing gives the 0.2 mm hole only): UNVERIFIED.",
+  "Vias (p. 49): eight (0.2) vias, optional (note 6), filled, plugged or tented under paste. Positions read off the render: centre column at y = +-0.59 and +-1.45 (3X (1.18) between the inner rows, 2X (0.86) to the outer ones), side columns at x = +-0.95 ((0.95) TYP) on the inner rows. Via drill 0.254 and copper 0.454 mm are an OpenDAP choice, the smallest resin-filled, capped via in pad the prototype fab publishes; the drawing gives the hole only, (0.2), which is below it.",
   "Stencil (p. 50, 0.1 mm): pads 1:1; exposed pad as 6X (1.06) x (0.98) apertures, columns at x = +-(0.63) TYP, rows at (1.18) TYP pitch centred on the pad, 76 % printed coverage: pad 25 paste = false plus [[footprint.paste]].",
   "Exposed pad 25: soldered to the board (p. 48, note 3); the pin table gives no net. Visible passive pin.",
   "TRIG and CLK_32K are tied to GND when unused (p. 17, §7.3.5.3; p. 17, §7.3.5.5): passive. INT is open drain (p. 4): open_collector. R, G, B are current-source outputs (type A, p. 4): output. Pins 8-12 N/C: visible no_connect pins (CRAFT-125).",
@@ -271,7 +271,7 @@ pitch = [0.0, 2.9]
 count = [1, 2]
 drill = 0.254
 diameter = 0.454
-cite = "SNVS441I p. 49: (0.2) TYP vias, outer centre-column pair at (1.18)/2 + (0.86); diameter 0.4 UNVERIFIED (OpenDAP choice); drill 0.254 and diameter 0.454 (ring 0.1 mm kept): the smallest resin-filled, capped via in pad the prototype fab publishes (2026-12-31)"
+cite = "SNVS441I p. 49: (0.2) TYP vias, outer centre-column pair at (1.18)/2 + (0.86); the drawing gives the hole only; drill 0.254 (TI's (0.2) is below it) and diameter 0.454 (ring 0.1 mm kept): the smallest resin-filled, capped via in pad the prototype fab publishes (2026-12-31)"
 
 [[footprint.vias]]
 number = "25"
@@ -280,7 +280,7 @@ pitch = [0.95, 1.18]
 count = [3, 2]
 drill = 0.254
 diameter = 0.454
-cite = "SNVS441I p. 49: (0.2) TYP vias, inner rows (1.18) apart, columns (0.95) TYP apart; diameter 0.4 UNVERIFIED; drill 0.254 and diameter 0.454 (ring 0.1 mm kept): the smallest resin-filled, capped via in pad the prototype fab publishes (2026-12-31)"
+cite = "SNVS441I p. 49: (0.2) TYP vias, inner rows (1.18) apart, columns (0.95) TYP apart; the drawing gives the hole only; drill 0.254 (TI's (0.2) is below it) and diameter 0.454 (ring 0.1 mm kept): the smallest resin-filled, capped via in pad the prototype fab publishes (2026-12-31)"
 
 [[checks]]
 kind = "pitch"
