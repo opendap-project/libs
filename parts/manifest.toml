@@ -1,7 +1,10 @@
-# External part files: fetched into ~/.cache/opendap/parts/<manufacturer>/<mpn>/ and verified.
+# The part record (opendap.part/v1, tools parts/docs/specs/part-record.md): every external part file, fetched into
+# ~/.cache/opendap/parts/<manufacturer>/<mpn>/ by odw parts sync and verified.
 # Never commit these files unless their licence allows redistribution (ADR 0001).
+# Ids are permanent: odw parts manifest ids parts/manifest.toml --write gives a new entry its id; never edit one.
 #
 # [[file]]
+# id = "cirrus-logic/CS43198-CNZR/datasheet"   # <manufacturer key>/<MPN key>/<kind>[-n]
 # mpn = "CS43198-CNZR"
 # manufacturer = "Cirrus Logic"
 # kind = "datasheet"            # datasheet | step | ibis | spice | touchstone | thermal | other
@@ -11,9 +14,12 @@
 # sha256 = "…"
 # redistributable = false
 
+schema = "opendap.part/v1"
+
 # Parts files (first set, 2026-10-22).
 
 [[file]]
+id = "rockchip/RK3566/datasheet"
 mpn = "RK3566"
 manufacturer = "Rockchip"
 kind = "datasheet"
@@ -23,6 +29,7 @@ sha256 = "1f97b585f023ee6e4183800650af09bf89abf7ec53bcee974674c371932bf697"
 redistributable = false
 
 [[file]]
+id = "rockchip/RK3566/datasheet-2"
 mpn = "RK3566"
 manufacturer = "Rockchip"
 kind = "datasheet"
@@ -34,6 +41,7 @@ sha256 = "a51fff0392e03d35ca39ad3d27e1718395cdd8f48187ce855b025b1169d0b2fe"
 redistributable = false
 
 [[file]]
+id = "rockchip/RK3566/datasheet-3"
 mpn = "RK3566"
 manufacturer = "Rockchip"
 kind = "datasheet"
@@ -45,6 +53,7 @@ sha256 = "1bc4aa39464c3481d1c82a171498104b9ccd34a61110e97fd9678288e7451280"
 redistributable = false
 
 [[file]]
+id = "rockchip/RK3566/datasheet-4"
 mpn = "RK3566"
 manufacturer = "Rockchip"
 kind = "datasheet"
@@ -56,6 +65,7 @@ sha256 = "c8874a165b50e82b199cd13eb620a1ab95c8bd8a0db5cdbfb7b0a7b09156b7d4"
 redistributable = false
 
 [[file]]
+id = "rockchip/RK3566/other"
 mpn = "RK3566"
 manufacturer = "Rockchip"
 kind = "other"
@@ -67,6 +77,7 @@ sha256 = "27063af9183cd9a17f71d9aa66f64eb2514427e490c3cc8f9336e11eacf1d9d1"
 redistributable = false
 
 [[file]]
+id = "rockchip/RK3566/other-2"
 mpn = "RK3566"
 manufacturer = "Rockchip"
 kind = "other"
@@ -78,6 +89,7 @@ sha256 = "ba3b7aa055b641f59688f2fd0133094b71f06bc928786d4e1444c3c63b5ff513"
 redistributable = false
 
 [[file]]
+id = "rockchip/RK3566/other-3"
 mpn = "RK3566"
 manufacturer = "Rockchip"
 kind = "other"
@@ -89,6 +101,7 @@ sha256 = "05452a69c16b1c610ea43aaa4d16d172efc9bbc8eeb135a4097fe4ae3e9e9038"
 redistributable = false
 
 [[file]]
+id = "rockchip/RK3566/other-4"
 mpn = "RK3566"
 manufacturer = "Rockchip"
 kind = "other"
@@ -99,6 +112,7 @@ sha256 = "ba69e1a16ccbd2e90b306a414df945f35b9a2a9241d1dc2e070b5ad99e12ff4c"
 redistributable = false
 
 [[file]]
+id = "rockchip/RK3566/other-5"
 mpn = "RK3566"
 manufacturer = "Rockchip"
 kind = "other"
@@ -109,6 +123,7 @@ sha256 = "f9cefa6110ba5503495304266a3928767d2189427d5e970950468009e9a08622"
 redistributable = false
 
 [[file]]
+id = "rockchip/RK809-5/datasheet"
 mpn = "RK809-5"
 manufacturer = "Rockchip"
 kind = "datasheet"
@@ -119,6 +134,7 @@ sha256 = "3f9b42ed70ec5eac76ce0e7aceed6e31743a35f4773a14489a052ec75908062f"
 redistributable = false
 
 [[file]]
+id = "rockchip/RK860-0/datasheet"
 mpn = "RK860-0"
 manufacturer = "Rockchip"
 kind = "datasheet"
@@ -128,6 +144,7 @@ url = ""
 redistributable = false
 
 [[file]]
+id = "silergy/SYR827PKC/datasheet"
 mpn = "SYR827PKC"
 manufacturer = "Silergy"
 kind = "datasheet"
@@ -138,6 +155,7 @@ sha256 = "e3027f87f758885162dd76a2015f97b2f8cc15508708b4b1fc3e8315e649bd62"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS6286910CRQYR/datasheet"
 mpn = "TPS6286910CRQYR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -149,6 +167,7 @@ sha256 = "62f61d2bbc06f7d030be182838b00ff065a80c0b953b9319e11a4e66c4e6ab5c"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS6286910CRQYR/other"
 mpn = "TPS6286910CRQYR"
 manufacturer = "Texas Instruments"
 kind = "other"
@@ -160,6 +179,7 @@ sha256 = "89087aef7b3bc93e9ce96367d3e20293969f99c32541d4df9ac13a07d6426ff2"
 redistributable = false
 
 [[file]]
+id = "coilcraft/XGL4012-221MEC/datasheet"
 mpn = "XGL4012-221MEC"
 manufacturer = "Coilcraft"
 kind = "datasheet"
@@ -171,6 +191,7 @@ sha256 = "6a22786f346699ace065e8d6fe336a11518f505f56818d9b67e6eab14e2daaf7"
 redistributable = false
 
 [[file]]
+id = "murata/DFE252012F-R47M/datasheet"
 mpn = "DFE252012F-R47M"
 manufacturer = "Murata"
 kind = "datasheet"
@@ -179,6 +200,7 @@ url = "https://www.murata.com/en-us/products/productdetail?partno=DFE252012F-R47
 redistributable = false
 
 [[file]]
+id = "murata/DFE252012F-2R2M/datasheet"
 mpn = "DFE252012F-2R2M"
 manufacturer = "Murata"
 kind = "datasheet"
@@ -187,6 +209,7 @@ url = "https://www.murata.com/en-us/products/productdetail?partno=DFE252012F-2R2
 redistributable = false
 
 [[file]]
+id = "murata/DFE252012F-4R7M/datasheet"
 mpn = "DFE252012F-4R7M"
 manufacturer = "Murata"
 kind = "datasheet"
@@ -195,6 +218,7 @@ url = "https://www.murata.com/en-us/products/productdetail?partno=DFE252012F-4R7
 redistributable = false
 
 [[file]]
+id = "murata/DFE201610E-2R2M/datasheet"
 mpn = "DFE201610E-2R2M"
 manufacturer = "Murata"
 kind = "datasheet"
@@ -203,6 +227,7 @@ url = "https://www.murata.com/en-us/products/productdetail?partno=DFE201610E-2R2
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TLV62569DBVR/datasheet"
 mpn = "TLV62569DBVR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -213,6 +238,7 @@ sha256 = "1ba6f55dfe678d06d563acd6632f1f950a497d812270806021097b55cd81d3c4"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS62A01/datasheet"
 mpn = "TPS62A01"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -223,6 +249,7 @@ sha256 = "cad0b23ab86368916991fc9bb2840df5f9b8013320eb8b62b28ae517e53f6518"
 redistributable = false
 
 [[file]]
+id = "samsung/K4UBE3D4AB-MGCL/datasheet"
 mpn = "K4UBE3D4AB-MGCL"
 manufacturer = "Samsung"
 kind = "datasheet"
@@ -234,6 +261,7 @@ sha256 = "7bb0223d5490109c2ebd9e8f25641e1d2dccd2df0952b04c02553fd078a06e04"
 redistributable = false
 
 [[file]]
+id = "sk-hynix/H9HCNNNCPMMLXR-NEE/datasheet"
 mpn = "H9HCNNNCPMMLXR-NEE"
 manufacturer = "SK hynix"
 kind = "datasheet"
@@ -242,6 +270,7 @@ url = ""
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS7A1006PDSER/datasheet"
 mpn = "TPS7A1006PDSER"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -252,6 +281,7 @@ sha256 = "c2c2c5ff934b44df9fdbbff6e66f5d6397ffd5b78f6d918c91f3ffcb4dd355f9"
 redistributable = false
 
 [[file]]
+id = "samsung/KLMBG2JETD-B041/datasheet"
 mpn = "KLMBG2JETD-B041"
 manufacturer = "Samsung"
 kind = "datasheet"
@@ -263,6 +293,7 @@ sha256 = "f9d8f6f855ee15df6748a388a5287ac8306ab06d250673ace45067d52d9058ca"
 redistributable = false
 
 [[file]]
+id = "samsung/KLMAG1JETD-B041/datasheet"
 mpn = "KLMAG1JETD-B041"
 manufacturer = "Samsung"
 kind = "datasheet"
@@ -274,6 +305,7 @@ sha256 = "015be236158087add125892756a7ef7d63eaa7c0c55969c241597755eb784bd0"
 redistributable = false
 
 [[file]]
+id = "hirose/DM3AT-SF-PEJM5/datasheet"
 mpn = "DM3AT-SF-PEJM5"
 manufacturer = "Hirose"
 kind = "datasheet"
@@ -282,6 +314,7 @@ url = "https://www.hirose.com/en/product/series/DM3"
 redistributable = false
 
 [[file]]
+id = "raspberry-pi/RP2354A/datasheet"
 mpn = "RP2354A"
 manufacturer = "Raspberry Pi"
 kind = "datasheet"
@@ -292,6 +325,7 @@ sha256 = "a638d6780da919162660691bfa02c6dcf7c2a0b6e9f18e2d7519c80b664a2e39"
 redistributable = false
 
 [[file]]
+id = "raspberry-pi/RP2354A/datasheet-2"
 mpn = "RP2354A"
 manufacturer = "Raspberry Pi"
 kind = "datasheet"
@@ -303,6 +337,7 @@ sha256 = "cef88bc7d87e67b4262ee15f2b94b03566667143f4e8daf6931828bef6408059"
 redistributable = false
 
 [[file]]
+id = "abracon/AOTA-B201610S3R3-101-T/datasheet"
 mpn = "AOTA-B201610S3R3-101-T"
 manufacturer = "Abracon"
 kind = "datasheet"
@@ -311,6 +346,7 @@ url = "https://abracon.com/Magnetics/power/AOTA-B201610.pdf"
 redistributable = false
 
 [[file]]
+id = "abracon/ABM8-272-T3/datasheet"
 mpn = "ABM8-272-T3"
 manufacturer = "Abracon"
 kind = "datasheet"
@@ -319,6 +355,7 @@ url = "https://abracon.com/Resonators/ABM8-272.pdf"
 redistributable = false
 
 [[file]]
+id = "yxc/X322524MOB4SI/datasheet"
 mpn = "X322524MOB4SI"
 manufacturer = "YXC"
 kind = "datasheet"
@@ -328,6 +365,7 @@ url = "https://datasheet.lcsc.com/lcsc/2403291504_YXC-X322524MOB4SI_C70590.pdf"
 redistributable = false
 
 [[file]]
+id = "seiko-instruments/SC-32S/datasheet"
 mpn = "SC-32S"
 manufacturer = "Seiko Instruments"
 kind = "datasheet"
@@ -336,6 +374,7 @@ url = "https://www.sii.co.jp/hubfs/SC-32S_Leaflet_e_26.pdf"
 redistributable = false
 
 [[file]]
+id = "microchip/AT24C02D-STUM-T/datasheet"
 mpn = "AT24C02D-STUM-T"
 manufacturer = "Microchip"
 kind = "datasheet"
@@ -344,6 +383,7 @@ url = "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDoc
 redistributable = false
 
 [[file]]
+id = "cirrus-logic/CS43198-CNZR/datasheet"
 mpn = "CS43198-CNZR"
 manufacturer = "Cirrus Logic"
 kind = "datasheet"
@@ -354,6 +394,7 @@ sha256 = "e2da18e07a5683ee9eb134154a31ac7f8a197587c01c250c42286ea604dd351d"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/OPA1622IDRCR/datasheet"
 mpn = "OPA1622IDRCR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -364,6 +405,7 @@ sha256 = "505556d18113e86aed84f20c1dbcfc6b4ad66ccdc5202998bd883f7a7eac9824"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/OPA1622IDRCR/spice"
 mpn = "OPA1622IDRCR"
 manufacturer = "Texas Instruments"
 kind = "spice"
@@ -376,6 +418,7 @@ sha256 = "1bafa50b657ea2ece0c1d3e1ab7684556093d824a7d749aaaf07a933b81e49b8"
 redistributable = false
 
 [[file]]
+id = "ndk/NSC5083D-22.5792M/datasheet"
 mpn = "NSC5083D-22.5792M"
 manufacturer = "NDK"
 kind = "datasheet"
@@ -386,6 +429,7 @@ sha256 = "b818c72bf170e8dac004fcc7e0c5639eb8ffbe22d624f2e851aef9fde8f87825"
 redistributable = false
 
 [[file]]
+id = "ndk/NSC5083D-24.576M/datasheet"
 mpn = "NSC5083D-24.576M"
 manufacturer = "NDK"
 kind = "datasheet"
@@ -396,6 +440,7 @@ sha256 = "b818c72bf170e8dac004fcc7e0c5639eb8ffbe22d624f2e851aef9fde8f87825"
 redistributable = false
 
 [[file]]
+id = "ndk/NX3225GA-24MHZ-STD-CRG-2/datasheet"
 mpn = "NX3225GA-24MHZ-STD-CRG-2"
 manufacturer = "NDK"
 kind = "datasheet"
@@ -406,6 +451,7 @@ sha256 = "09de146de0a99550edc6b898b1a32723fdd4fb0fa4c1b8a334210985dc99c96e"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS65131RGER/datasheet"
 mpn = "TPS65131RGER"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -416,6 +462,7 @@ sha256 = "e8360b9509047317416cfd9163a09d8cdf5c8accbd4e702ad6a43292ef48e0ed"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/LM27762/datasheet"
 mpn = "LM27762"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -426,6 +473,7 @@ sha256 = "465db259d11b3b2fe202661b21e1e664065ff8873056a984aa9f967a9fbdc6e0"
 redistributable = false
 
 [[file]]
+id = "nexperia/PMEG2010AEH/datasheet"
 mpn = "PMEG2010AEH"
 manufacturer = "Nexperia"
 kind = "datasheet"
@@ -434,6 +482,7 @@ url = "https://assets.nexperia.com/documents/data-sheet/PMEG2010AEH.pdf"
 redistributable = false
 
 [[file]]
+id = "onsemi/MBRM120LT1G/datasheet"
 mpn = "MBRM120LT1G"
 manufacturer = "onsemi"
 kind = "datasheet"
@@ -442,6 +491,7 @@ url = "https://www.onsemi.com/pdf/datasheet/mbrm120lt1-d.pdf"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS7A4901DGNR/datasheet"
 mpn = "TPS7A4901DGNR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -452,6 +502,7 @@ sha256 = "f69e957b22bcc2db72149f57c96501aedeb4ed214f016c98f562d71411474182"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS7A2050/datasheet"
 mpn = "TPS7A2050"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -463,6 +514,7 @@ sha256 = "b6c487d79ebed6dd43bf220b07fc5b3ecb9ee55d87e6daa2312acda6546046c0"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS7A3001DGNR/datasheet"
 mpn = "TPS7A3001DGNR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -473,6 +525,7 @@ sha256 = "b60d6fd8d7220e9f8a4dcfeaa7438a5e5e419ef589e1ea85e9d04781f2203ae5"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS7A94/datasheet"
 mpn = "TPS7A94"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -484,6 +537,7 @@ sha256 = "bf9c611825fdcd2b8d0887b64721e5c2cb43be68913385e8538869d62120e4bf"
 redistributable = false
 
 [[file]]
+id = "analog-devices/LT3045/datasheet"
 mpn = "LT3045"
 manufacturer = "Analog Devices"
 kind = "datasheet"
@@ -493,6 +547,7 @@ url = "https://www.analog.com/media/en/technical-documentation/data-sheets/lt304
 redistributable = false
 
 [[file]]
+id = "analog-devices/LT3094/datasheet"
 mpn = "LT3094"
 manufacturer = "Analog Devices"
 kind = "datasheet"
@@ -502,6 +557,7 @@ url = "https://www.analog.com/media/en/technical-documentation/data-sheets/lt309
 redistributable = false
 
 [[file]]
+id = "analog-devices/LT3042/datasheet"
 mpn = "LT3042"
 manufacturer = "Analog Devices"
 kind = "datasheet"
@@ -511,6 +567,7 @@ url = "https://www.analog.com/media/en/technical-documentation/data-sheets/lt304
 redistributable = false
 
 [[file]]
+id = "analog-devices/ADP7182/datasheet"
 mpn = "ADP7182"
 manufacturer = "Analog Devices"
 kind = "datasheet"
@@ -520,6 +577,7 @@ url = "https://www.analog.com/media/en/technical-documentation/data-sheets/adp71
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS62840DLCR/datasheet"
 mpn = "TPS62840DLCR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -530,6 +588,7 @@ sha256 = "b715ae80beb8f08b5c4a417537c5f52e01ad0a52f3791c240146b72fec5f3214"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS7A2018PDBVR/datasheet"
 mpn = "TPS7A2018PDBVR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -540,6 +599,7 @@ sha256 = "b6c487d79ebed6dd43bf220b07fc5b3ecb9ee55d87e6daa2312acda6546046c0"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/LP5907/datasheet"
 mpn = "LP5907"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -549,6 +609,7 @@ sha256 = "f5deda2f0cd6f251622fa0fbb57fd0ddff831b797f96b9a0a53ed35059e1c4ba"
 redistributable = false
 
 [[file]]
+id = "same-sky/SJ2-35954D-SMT-TR/datasheet"
 mpn = "SJ2-35954D-SMT-TR"
 manufacturer = "Same Sky"
 kind = "datasheet"
@@ -563,6 +624,7 @@ sha256 = "58121365a7d044f178d71f8f6929277f63375dd0e188f2abeec4fb6cc9053cb9"
 redistributable = false
 
 [[file]]
+id = "nippon-dics/Pentaconn-4.4-mm-jack/datasheet"
 mpn = "Pentaconn 4.4 mm jack"
 manufacturer = "Nippon DICS"
 kind = "datasheet"
@@ -571,6 +633,7 @@ url = "https://www.ndics.com/brands/pentaconn/"
 redistributable = false
 
 [[file]]
+id = "g-switch/GT-3321667P-01/datasheet"
 mpn = "GT-3321667P-01"
 manufacturer = "G-Switch"
 kind = "datasheet"
@@ -579,6 +642,7 @@ url = "https://www.lcsc.com/product-detail/C2762984.html"
 redistributable = false
 
 [[file]]
+id = "analog-devices/MAX98357AETE-T/datasheet"
 mpn = "MAX98357AETE+T"
 manufacturer = "Analog Devices"
 kind = "datasheet"
@@ -587,6 +651,7 @@ url = "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98
 redistributable = false
 
 [[file]]
+id = "same-sky/CMS-151125-078S-67/datasheet"
 mpn = "CMS-151125-078S-67"
 manufacturer = "Same Sky"
 kind = "datasheet"
@@ -595,6 +660,7 @@ url = "https://www.sameskydevices.com/product/resource/cms-151125-078s-67.pdf"
 redistributable = false
 
 [[file]]
+id = "infineon/IM73D122V01XTMA1/datasheet"
 mpn = "IM73D122V01XTMA1"
 manufacturer = "Infineon"
 kind = "datasheet"
@@ -605,6 +671,7 @@ sha256 = "1a597dbd8ff794b98d09a8b214eb1f9e864f36ae4a05d4eaf0d9c3ba6211ce36"
 redistributable = false
 
 [[file]]
+id = "diodes-inc/DMG1012T-7/datasheet"
 mpn = "DMG1012T-7"
 manufacturer = "Diodes Inc."
 kind = "datasheet"
@@ -613,6 +680,7 @@ sha256 = "2f226aaee67a900773753a79c93d565820d01a300a4b1b7409fd07072da8aa40"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPD1E10B06DPYR/datasheet"
 mpn = "TPD1E10B06DPYR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -623,6 +691,7 @@ sha256 = "77fb9c454aee5b14a220d256b7ee9fa9751572840478f80437393aeed2582f8d"
 redistributable = false
 
 [[file]]
+id = "panasonic/ERA-3AEB-series/datasheet"
 mpn = "ERA-3AEB series"
 manufacturer = "Panasonic"
 kind = "datasheet"
@@ -631,6 +700,7 @@ url = "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C331.pd
 redistributable = false
 
 [[file]]
+id = "texas-instruments/BQ25895RTWR/datasheet"
 mpn = "BQ25895RTWR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -641,6 +711,7 @@ sha256 = "2667a8d185cbf9138aed63f47616d35c0d0d29da877702b32b301caa55f8d404"
 redistributable = false
 
 [[file]]
+id = "coilcraft/XAL4020-102MEC/datasheet"
 mpn = "XAL4020-102MEC"
 manufacturer = "Coilcraft"
 kind = "datasheet"
@@ -649,6 +720,7 @@ sha256 = "b26cf975bd56a807173b05665bddd49ed49323400330eb8f6fa63e24ff6d7d15"
 redistributable = false
 
 [[file]]
+id = "onsemi/FUSB302BMPX/datasheet"
 mpn = "FUSB302BMPX"
 manufacturer = "onsemi"
 kind = "datasheet"
@@ -657,6 +729,7 @@ sha256 = "bdea0857f98f931f42d2522359e9df8a2b83da9e5525efe076cd2091d32ff66a"
 redistributable = false
 
 [[file]]
+id = "analog-devices/MAX17055EWL-T/datasheet"
 mpn = "MAX17055EWL+T"
 manufacturer = "Analog Devices"
 kind = "datasheet"
@@ -665,6 +738,7 @@ url = "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17
 redistributable = false
 
 [[file]]
+id = "yageo/RL0603FR-070R01L/datasheet"
 mpn = "RL0603FR-070R01L"
 manufacturer = "Yageo"
 kind = "datasheet"
@@ -673,6 +747,7 @@ url = "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS259470ARPWR/datasheet"
 mpn = "TPS259470ARPWR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -683,6 +758,7 @@ sha256 = "8f96de389903091650d4f462dcfad3210071c3ae7093623a7978f34baf8a65b4"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS2121RUXR/datasheet"
 mpn = "TPS2121RUXR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -693,6 +769,7 @@ sha256 = "b2f5950f596dc2c4ca33e4ebac27fd35e4dcc68ea63e173466123e1118e91a06"
 redistributable = false
 
 [[file]]
+id = "adafruit/Adafruit-328/datasheet"
 mpn = "Adafruit 328"
 manufacturer = "Adafruit"
 kind = "datasheet"
@@ -703,6 +780,7 @@ sha256 = "826149daa4aa9ba3ab7b635993a022d6521572a44d1d0588171468507b58ecd3"
 redistributable = false
 
 [[file]]
+id = "jst/S2B-PH-SM4-TB/datasheet"
 mpn = "S2B-PH-SM4-TB"
 manufacturer = "JST"
 kind = "datasheet"
@@ -712,6 +790,7 @@ sha256 = "447624f4f2f7d37c58c1eaa7ee314ad757fe7aff48f6186491ef6f69fbc00b96"
 redistributable = false
 
 [[file]]
+id = "jst/S3B-PH-SM4-TB/datasheet"
 mpn = "S3B-PH-SM4-TB"
 manufacturer = "JST"
 kind = "datasheet"
@@ -721,6 +800,7 @@ sha256 = "447624f4f2f7d37c58c1eaa7ee314ad757fe7aff48f6186491ef6f69fbc00b96"
 redistributable = false
 
 [[file]]
+id = "murata/NCP15XH103F03RC/datasheet"
 mpn = "NCP15XH103F03RC"
 manufacturer = "Murata"
 kind = "datasheet"
@@ -729,6 +809,7 @@ url = "https://www.murata.com/en-us/products/productdetail?partno=NCP15XH103F03R
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS22919DCKR/datasheet"
 mpn = "TPS22919DCKR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -739,6 +820,7 @@ sha256 = "743c59b01fb0891d2d0f1faba779161cd2d2b6c18edf68e6d5b3279016240c84"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS22916CYFPR/datasheet"
 mpn = "TPS22916CYFPR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -750,6 +832,7 @@ sha256 = "a4d81b70556d5564aaee9baf455b7651375a94c629448f3f7e7ced2f5c41b33f"
 redistributable = false
 
 [[file]]
+id = "vishay/SiP32431DR3/datasheet"
 mpn = "SiP32431DR3"
 manufacturer = "Vishay"
 kind = "datasheet"
@@ -761,6 +844,7 @@ sha256 = "b65cb9eb72321cc173cef97ffa71be590916dbacb63e4237bd89eab7d178ed59"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS61169DCKR/datasheet"
 mpn = "TPS61169DCKR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -771,6 +855,7 @@ sha256 = "7d0b8ace2459a9fd22fe7145086cbad4ccb3bb43219247459313fcba75230151"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS61160DRVR/datasheet"
 mpn = "TPS61160DRVR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -782,6 +867,7 @@ sha256 = "61b6bd7f86e32f06067896335a65e61f43e822470302c4676a4d6042fdfb3b3b"
 redistributable = false
 
 [[file]]
+id = "murata/LQH3NPN100MJRL/datasheet"
 mpn = "LQH3NPN100MJRL"
 manufacturer = "Murata"
 kind = "datasheet"
@@ -790,6 +876,7 @@ url = "https://www.murata.com/en-us/products/productdetail?partno=LQH3NPN100MJRL
 redistributable = false
 
 [[file]]
+id = "nexperia/PMEG4010CEH/datasheet"
 mpn = "PMEG4010CEH"
 manufacturer = "Nexperia"
 kind = "datasheet"
@@ -798,6 +885,7 @@ url = "https://assets.nexperia.com/documents/data-sheet/PMEG4010CEH.pdf"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/INA236AIDDFR/datasheet"
 mpn = "INA236AIDDFR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -808,6 +896,7 @@ sha256 = "47e4c0976d958a27621450eb4732ba2f1b3b3e7f5606b3f7370ad8ba456ec45d"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/INA226AIDGSR/datasheet"
 mpn = "INA226AIDGSR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -819,6 +908,7 @@ sha256 = "c9b67f886d4a5241a5e070723f7b61867409eeb27eed768b9cdd9cb17e03ca2d"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/INA238/datasheet"
 mpn = "INA238"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -830,6 +920,7 @@ sha256 = "66d47e5eec628369772c7a545c32420c2a0e31225efce08f9fd82aa37640f61d"
 redistributable = false
 
 [[file]]
+id = "murata/LBES5PL2EL-923/datasheet"
 mpn = "LBES5PL2EL-923"
 manufacturer = "Murata"
 kind = "datasheet"
@@ -839,6 +930,7 @@ url = "https://pim.murata.com/asset/pim4/wifiBluetoothModule/TYPE2EL_PDF"
 redistributable = false
 
 [[file]]
+id = "murata/LBES5PL2EL-923/other"
 mpn = "LBES5PL2EL-923"
 manufacturer = "Murata"
 kind = "other"
@@ -850,6 +942,7 @@ sha256 = "aade44c588030b5bc4e9e436b6fe01d5ad21826d369849ede8dae6b3b27476ea"
 redistributable = false
 
 [[file]]
+id = "murata/LBES5PL2EL-923/other-2"
 mpn = "LBES5PL2EL-923"
 manufacturer = "Murata"
 kind = "other"
@@ -861,6 +954,7 @@ sha256 = "eaecfe5d476c7027f4fc3718bb13f727348346eb084c44eb97724ebe447b0443"
 redistributable = false
 
 [[file]]
+id = "murata/LBES5PL2EL-923/other-3"
 mpn = "LBES5PL2EL-923"
 manufacturer = "Murata"
 kind = "other"
@@ -872,6 +966,7 @@ sha256 = "f37a17254d420bedec628e284cc12ac83c48141589ba0de03ce573973e7a69ed"
 redistributable = false
 
 [[file]]
+id = "murata/LBES5PL2EL-923/other-4"
 mpn = "LBES5PL2EL-923"
 manufacturer = "Murata"
 kind = "other"
@@ -883,6 +978,7 @@ sha256 = "73077ec9d01d6661796ac6cf67f796e707f6fad08a4b61156d52323e4b4eb598"
 redistributable = false
 
 [[file]]
+id = "murata/LBES5PL2EL-923/other-5"
 mpn = "LBES5PL2EL-923"
 manufacturer = "Murata"
 kind = "other"
@@ -893,6 +989,7 @@ sha256 = "b9979fee8cb0ad645944f82bdc85baac4b92061e385d450f8130526bcb4c4970"
 redistributable = false
 
 [[file]]
+id = "murata/LBES5PL2EL-923/other-6"
 mpn = "LBES5PL2EL-923"
 manufacturer = "Murata"
 kind = "other"
@@ -903,6 +1000,7 @@ sha256 = "a8387fa54dba76e6f73c261cad7df9bc927cd30fae8b5daa2cf5d9fcd38754f3"
 redistributable = false
 
 [[file]]
+id = "murata/LBES5PL2EL-923/other-7"
 mpn = "LBES5PL2EL-923"
 manufacturer = "Murata"
 kind = "other"
@@ -914,6 +1012,7 @@ sha256 = "b5b0ce7c22855e326151b4923e6a334d0d7eefc48b1558f17c94f1b3c41b4308"
 redistributable = false
 
 [[file]]
+id = "hirose/U.FL-R-SMT-1/datasheet"
 mpn = "U.FL-R-SMT-1"
 manufacturer = "Hirose"
 kind = "datasheet"
@@ -923,6 +1022,7 @@ url = "https://www.hirose.com/en/product/series/U.FL"
 redistributable = false
 
 [[file]]
+id = "molex/146187-0050/datasheet"
 mpn = "146187-0050"
 manufacturer = "Molex"
 kind = "datasheet"
@@ -931,6 +1031,7 @@ url = "https://www.molex.com/en-us/products/part-detail/1461870050"
 redistributable = false
 
 [[file]]
+id = "molex/146153-0050/datasheet"
 mpn = "146153-0050"
 manufacturer = "Molex"
 kind = "datasheet"
@@ -939,6 +1040,7 @@ url = "https://www.molex.com/en-us/products/part-detail/1461530050"
 redistributable = false
 
 [[file]]
+id = "molex/146153-0050/other"
 mpn = "146153-0050"
 manufacturer = "Molex"
 kind = "other"
@@ -950,6 +1052,7 @@ sha256 = "4bb15eb60149c8948841a603aa14e5b46fc2d3eff0d85ce457dd8ce2793d674f"
 redistributable = false
 
 [[file]]
+id = "molex/146153-0050/other-2"
 mpn = "146153-0050"
 manufacturer = "Molex"
 kind = "other"
@@ -961,6 +1064,7 @@ sha256 = "207fd73b2212b4729ad69ff5ea91e635712a97bd8836a9bd20dbf321acd03c8f"
 redistributable = false
 
 [[file]]
+id = "inventek/W24P-U/datasheet"
 mpn = "W24P-U"
 manufacturer = "Inventek"
 kind = "datasheet"
@@ -971,6 +1075,7 @@ sha256 = "68cde1cc9ebc00631efe68414a5c1dce6e3f248c57385f4c0f66edbb11dfecbc"
 redistributable = false
 
 [[file]]
+id = "stmicroelectronics/LSM6DSV16XTR/datasheet"
 mpn = "LSM6DSV16XTR"
 manufacturer = "STMicroelectronics"
 kind = "datasheet"
@@ -979,6 +1084,7 @@ sha256 = "ec53c0e5952fc0c9587ed32b56d066016c2954bc6e9d18355b13a1c4cda17894"
 redistributable = false
 
 [[file]]
+id = "vishay/VEML6030/datasheet"
 mpn = "VEML6030"
 manufacturer = "Vishay"
 kind = "datasheet"
@@ -989,6 +1095,7 @@ sha256 = "46bc766f22f7e933afba4c3d1e84ca836b6f3e013d1c9b73402fbb3447471b56"
 redistributable = false
 
 [[file]]
+id = "gct/USB4105-GF-A/datasheet"
 mpn = "USB4105-GF-A"
 manufacturer = "GCT"
 kind = "datasheet"
@@ -998,6 +1105,7 @@ sha256 = "fb331fbabee8392ed2937ed757c1610cb0f174b84625147c0b580a18eea8c0e5"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPD4E05U06DQAR/datasheet"
 mpn = "TPD4E05U06DQAR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1008,6 +1116,7 @@ sha256 = "c167cf1e72a5473a4d2c59b6a3c0251498701da05b7785919b9ceaae3b3e02c6"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPD6E05U06RVZR/datasheet"
 mpn = "TPD6E05U06RVZR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1018,6 +1127,7 @@ sha256 = "c167cf1e72a5473a4d2c59b6a3c0251498701da05b7785919b9ceaae3b3e02c6"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPD1E04U04DPYR/datasheet"
 mpn = "TPD1E04U04DPYR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1029,6 +1139,7 @@ sha256 = "f48a05822f3f04931d733d809c20d723bc03d3bf3f9b6ae44dab5da22c595d11"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPD4E1U06/datasheet"
 mpn = "TPD4E1U06"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1040,6 +1151,7 @@ sha256 = "aaf78b3eda253f43ce9f7cc6150d88dac876f9aaafe8a4cc0d03a9773660f418"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPD8S300ARUKR/datasheet"
 mpn = "TPD8S300ARUKR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1050,6 +1162,7 @@ sha256 = "2c1d5b68b19430efcd8127f6e425186c88fbf0bbdc268df1d053ec45af8f88f1"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPD4S311A/datasheet"
 mpn = "TPD4S311A"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1061,6 +1174,7 @@ sha256 = "3f206dd65f48b10e3c1c3d4ea9df9566fb7417bb480b2c5abd018f3188229e49"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TVS2200DRVR/datasheet"
 mpn = "TVS2200DRVR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1071,6 +1185,7 @@ sha256 = "84c986c9cc4f323fdb0c6840bff455438802dd6df9af5fd89c73b8bce4dced9e"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TVS0500DRVR/datasheet"
 mpn = "TVS0500DRVR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1081,6 +1196,7 @@ sha256 = "ac7a4dc56da905c36f143d2dc76760d526b9e143bfedaacfacf6c8f5c9541fc7"
 redistributable = false
 
 [[file]]
+id = "harwin/P70-1000045R/datasheet"
 mpn = "P70-1000045R"
 manufacturer = "Harwin"
 kind = "datasheet"
@@ -1089,6 +1205,7 @@ url = "https://www.harwin.com/products/P70-1000045R/"
 redistributable = false
 
 [[file]]
+id = "hirose/FH35C-51S-0.3SHW/datasheet"
 mpn = "FH35C-51S-0.3SHW"
 manufacturer = "Hirose"
 kind = "datasheet"
@@ -1098,6 +1215,7 @@ url = "https://www.hirose.com/en/product/series/FH35C"
 redistributable = false
 
 [[file]]
+id = "ck/KMR221GLFS/datasheet"
 mpn = "KMR221GLFS"
 manufacturer = "C&K"
 kind = "datasheet"
@@ -1106,6 +1224,7 @@ sha256 = "2720f475dd31d921fcb70d1d32dd02bd52de8c88554f63b59809a1b744fb7a26"
 redistributable = false
 
 [[file]]
+id = "ck/PTS815SJM250SMTRLFS/datasheet"
 mpn = "PTS815SJM250SMTRLFS"
 manufacturer = "C&K"
 kind = "datasheet"
@@ -1114,6 +1233,7 @@ sha256 = "858ecdb21e9c8ce7146be4f3512defc531f6ffc4c67dd152d41d80c3a1c5d915"
 redistributable = false
 
 [[file]]
+id = "alps-alpine/SKHHLQA010/datasheet"
 mpn = "SKHHLQA010"
 manufacturer = "Alps Alpine"
 kind = "datasheet"
@@ -1123,6 +1243,7 @@ url = "https://tech.alpsalpine.com/e/products/detail/SKHHLQA010/"
 redistributable = false
 
 [[file]]
+id = "everlight/19-217-GHC-YR1S2-6T/datasheet"
 mpn = "19-217/GHC-YR1S2/6T"
 manufacturer = "Everlight"
 kind = "datasheet"
@@ -1131,6 +1252,7 @@ url = "https://www.lcsc.com/product-detail/C2986059.html"
 redistributable = false
 
 [[file]]
+id = "everlight/19-217-R6C-AL1M2VY-6T/datasheet"
 mpn = "19-217/R6C-AL1M2VY/6T"
 manufacturer = "Everlight"
 kind = "datasheet"
@@ -1139,6 +1261,7 @@ url = "https://www.lcsc.com/product-detail/C2986060.html"
 redistributable = false
 
 [[file]]
+id = "focus-lcds/E35GH-I-MW800-CB/datasheet"
 mpn = "E35GH-I-MW800-CB"
 manufacturer = "Focus LCDs"
 kind = "datasheet"
@@ -1148,6 +1271,7 @@ sha256 = "2912a2ebd90ead827494d9b20842f6da3a1ceb43b620b62f27978a82a52c91df"
 redistributable = false
 
 [[file]]
+id = "goodix/GT911/datasheet"
 mpn = "GT911"
 manufacturer = "Goodix"
 kind = "datasheet"
@@ -1158,6 +1282,7 @@ sha256 = "60c6c2284b482a7acdcd2747c47a9a7d25283235ccda8c688c10e2fd3216a98b"
 redistributable = false
 
 [[file]]
+id = "hirose/FH12-20S-0.5SH/datasheet"
 mpn = "FH12-20S-0.5SH"
 manufacturer = "Hirose"
 kind = "datasheet"
@@ -1167,6 +1292,7 @@ url = "https://www.hirose.com/en/product/series/FH12"
 redistributable = false
 
 [[file]]
+id = "hirose/FH12-6S-0.5SH/datasheet"
 mpn = "FH12-6S-0.5SH"
 manufacturer = "Hirose"
 kind = "datasheet"
@@ -1176,6 +1302,7 @@ url = "https://www.hirose.com/en/product/series/FH12"
 redistributable = false
 
 [[file]]
+id = "radxa/Radxa-ZERO-3W-schematic/datasheet"
 mpn = "Radxa ZERO 3W schematic"
 manufacturer = "Radxa"
 kind = "datasheet"
@@ -1186,6 +1313,7 @@ sha256 = "50f0ca8af531c2c91813fb050bdaf339d37123f7d035d59ca65785df829d28bc"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/CDC6CE024576ADLXR/datasheet"
 mpn = "CDC6CE024576ADLXR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1197,6 +1325,7 @@ sha256 = "6756ca5f8426140c34ca9a98a2ad9a4105c492337e073c96ed619c0368e16404"
 redistributable = false
 
 [[file]]
+id = "seiko-epson/SG-210STF/datasheet"
 mpn = "SG-210STF"
 manufacturer = "Seiko Epson"
 kind = "datasheet"
@@ -1206,6 +1335,7 @@ url = "https://support.epson.biz/td/api/doc_check.php?dl=app_SG-210STF"
 redistributable = false
 
 [[file]]
+id = "shenzhen-sctf/SX2M22.5792M20F30TNN/datasheet"
 mpn = "SX2M22.5792M20F30TNN"
 manufacturer = "Shenzhen SCTF"
 kind = "datasheet"
@@ -1215,6 +1345,7 @@ url = "https://www.lcsc.com/product-detail/C5452663.html"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS61088RHLR/datasheet"
 mpn = "TPS61088RHLR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1223,6 +1354,7 @@ url = "https://www.ti.com/lit/ds/symlink/tps61088.pdf"
 redistributable = false
 
 [[file]]
+id = "coilcraft/XAL4020-152MEC/datasheet"
 mpn = "XAL4020-152MEC"
 manufacturer = "Coilcraft"
 kind = "datasheet"
@@ -1231,6 +1363,7 @@ sha256 = "b26cf975bd56a807173b05665bddd49ed49323400330eb8f6fa63e24ff6d7d15"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TCA6416ARTWR/datasheet"
 mpn = "TCA6416ARTWR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1239,6 +1372,7 @@ sha256 = "a7deab846f35a9f1377c260b3e517fbac90683416bab1aa28028b45e53fc292b"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/PCA9306DCUR/datasheet"
 mpn = "PCA9306DCUR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1247,6 +1381,7 @@ sha256 = "1cd97c734729f2bfca26ccaa93521c04c373568e4ebe6d892267dba2571e21e6"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TCA9406DCUR/datasheet"
 mpn = "TCA9406DCUR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1255,6 +1390,7 @@ url = "https://www.ti.com/lit/ds/symlink/tca9406.pdf"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/SN74AXC8T245PWR/datasheet"
 mpn = "SN74AXC8T245PWR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1263,6 +1399,7 @@ sha256 = "6cf4003c438c0546fb86f0932613896197dd19a75bdb307f385eb6e75535126e"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/SN74AXC4T774PWR/datasheet"
 mpn = "SN74AXC4T774PWR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1271,6 +1408,7 @@ url = "https://www.ti.com/lit/ds/symlink/sn74axc4t774.pdf"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/SN74AXC2T45DCUR/datasheet"
 mpn = "SN74AXC2T45DCUR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1279,6 +1417,7 @@ url = "https://www.ti.com/lit/ds/symlink/sn74axc2t45.pdf"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/SN74AXC1T45DCKR/datasheet"
 mpn = "SN74AXC1T45DCKR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1287,6 +1426,7 @@ url = "https://www.ti.com/lit/ds/symlink/sn74axc1t45.pdf"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS3839G18DBZR/datasheet"
 mpn = "TPS3839G18DBZR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1295,6 +1435,7 @@ sha256 = "a18940237afc63cf6d1a0bb5e1c8c0b2c3274e01c47fa5f27e470a005072621b"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/SN74LVC1G27DCKR/datasheet"
 mpn = "SN74LVC1G27DCKR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1303,6 +1444,7 @@ sha256 = "52eba79ea5ba10a6e4dd1a96de487c4a3c05875ec6da3186794718eb79a7e8af"
 redistributable = false
 
 [[file]]
+id = "nexperia/BAT54/datasheet"
 mpn = "BAT54"
 manufacturer = "Nexperia"
 kind = "datasheet"
@@ -1311,6 +1453,7 @@ sha256 = "40b7447c4bbe3a9153d07a28620275322e1b4a7375c89de312d1f4b8c7325847"
 redistributable = false
 
 [[file]]
+id = "nexperia/215/datasheet"
 mpn = "215"
 manufacturer = "Nexperia"
 kind = "datasheet"
@@ -1319,6 +1462,7 @@ url = "https://assets.nexperia.com/documents/data-sheet/BAT54_SER.pdf"
 redistributable = false
 
 [[file]]
+id = "hirose/DF40C-100DS-DP-0.4V/datasheet"
 mpn = "DF40C-100DS/DP-0.4V"
 manufacturer = "Hirose"
 kind = "datasheet"
@@ -1328,6 +1472,7 @@ url = "https://www.hirose.com/en/product/document?clcode=&productname=&series=DF
 redistributable = false
 
 [[file]]
+id = "hirose/DF40C-30DS-DP-0.4V/datasheet"
 mpn = "DF40C-30DS/DP-0.4V"
 manufacturer = "Hirose"
 kind = "datasheet"
@@ -1339,6 +1484,7 @@ redistributable = false
 # Additions of 2026-10-22. sha256 of the copy downloaded from the URL shown, where it was.
 
 [[file]]
+id = "texas-instruments/TPS61089RNRR/datasheet"
 mpn = "TPS61089RNRR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1349,6 +1495,7 @@ sha256 = "863eda98cbb0853553e7cfd4f199027fcca5b80a5e0fb57448aeccabce061e0d"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS7A2031PDBVR/datasheet"
 mpn = "TPS7A2031PDBVR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1359,6 +1506,7 @@ sha256 = "b6c487d79ebed6dd43bf220b07fc5b3ecb9ee55d87e6daa2312acda6546046c0"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS62A03DRLR/datasheet"
 mpn = "TPS62A03DRLR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1369,6 +1517,7 @@ sha256 = "db38a14c2b2dfcfb6cdd81baa36ab230aca30df836b81cb974d7ec4ed19c9381"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/SN74AXC2T245RSWR/datasheet"
 mpn = "SN74AXC2T245RSWR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1379,6 +1528,7 @@ sha256 = "fd6cf4a6e830e80e76a2cbca4351f067dae9f8e3915d5086104a70e2d72e5d4f"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/SN74AVC2T245RSWR/datasheet"
 mpn = "SN74AVC2T245RSWR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1390,6 +1540,7 @@ sha256 = "2d473c07fce653298ed85fa2b948201ca6bd91616cd2b04eb486760c9de0eb3b"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/SN74LVC2G66DCUR/datasheet"
 mpn = "SN74LVC2G66DCUR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1400,6 +1551,7 @@ sha256 = "27bccaae2be20f940700dd8404252b0b6b4ca622b3d9e3cdd112f9e5e1cb775a"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/SN74LVC1G57DCKR/datasheet"
 mpn = "SN74LVC1G57DCKR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1410,6 +1562,7 @@ sha256 = "078364de617898af0dd4cee99931ab1d36b622824a06e8f9b7fa95087644af24"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/SN74LVC1G58DCKR/datasheet"
 mpn = "SN74LVC1G58DCKR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1420,6 +1573,7 @@ sha256 = "c9f14665a6c5631feeee9a82ccb5328b51a83ad3ea90c49e2d53713520877e8a"
 redistributable = false
 
 [[file]]
+id = "ecs/ECS-2016MV-120-BN-TR/datasheet"
 mpn = "ECS-2016MV-120-BN-TR"
 manufacturer = "ECS Inc."
 kind = "datasheet"
@@ -1430,6 +1584,7 @@ sha256 = "f179ffbc8a8257a363abd72fb03ddc445cfae44fed3edb7e32cd938101c61872"
 redistributable = false
 
 [[file]]
+id = "nexperia/PMEG6010CEH/datasheet"
 mpn = "PMEG6010CEH"
 manufacturer = "Nexperia"
 kind = "datasheet"
@@ -1441,6 +1596,7 @@ date = "2007-03-27"
 redistributable = false
 
 [[file]]
+id = "everlight/19-217-G7C-AN1P2-6T/datasheet"
 mpn = "19-217/G7C-AN1P2/6T"
 manufacturer = "Everlight"
 kind = "datasheet"
@@ -1451,6 +1607,7 @@ sha256 = "9329ea0e5aeb9d40f738f4bc8824cc6f3a6b63ab2bc7fe237d06fa69fac017d5"
 redistributable = false
 
 [[file]]
+id = "radxa/Radxa-ROCK-3C-schematic/datasheet"
 mpn = "Radxa ROCK 3C schematic"
 manufacturer = "Radxa"
 kind = "datasheet"
@@ -1464,6 +1621,7 @@ redistributable = false
 # Additions of 2026-10-22. sha256 of the copy downloaded from the URL shown, where it was.
 
 [[file]]
+id = "texas-instruments/TPS62826DMQR/datasheet"
 mpn = "TPS62826DMQR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1474,6 +1632,7 @@ sha256 = "8a309f2a40486a380242d3f178eb4bda3ef4dca3deca647fa82f763d14866f63"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS62827DMQR/datasheet"
 mpn = "TPS62827DMQR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1484,6 +1643,7 @@ sha256 = "8a309f2a40486a380242d3f178eb4bda3ef4dca3deca647fa82f763d14866f63"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/LP5521YQX-NOPB/datasheet"
 mpn = "LP5521YQX/NOPB"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1494,6 +1654,7 @@ sha256 = "095c9a07852dbef1a85d26afebefc23f2f8f001c7b5d89512bd31d0ebc37011f"
 redistributable = false
 
 [[file]]
+id = "everlight/19-337-R6GHBHC-A01-2T/datasheet"
 mpn = "19-337/R6GHBHC-A01/2T"
 manufacturer = "Everlight"
 kind = "datasheet"
@@ -1504,6 +1665,7 @@ sha256 = "20990b41beab81cbc0da25070fe15e00f4e491f6b905b12110f1e118559cee8e"
 redistributable = false
 
 [[file]]
+id = "littelfuse/045102.5MRL/datasheet"
 mpn = "045102.5MRL"
 manufacturer = "Littelfuse"
 kind = "datasheet"
@@ -1515,6 +1677,7 @@ sha256 = "e6a46c9a12645c68d2004d892bb8b370e3792708fd2d013c8108b7b00f059dd7"
 redistributable = false
 
 [[file]]
+id = "littelfuse/0451007.MRL/datasheet"
 mpn = "0451007.MRL"
 manufacturer = "Littelfuse"
 kind = "datasheet"
@@ -1526,6 +1689,7 @@ sha256 = "e6a46c9a12645c68d2004d892bb8b370e3792708fd2d013c8108b7b00f059dd7"
 redistributable = false
 
 [[file]]
+id = "hirose/DF40C-50DS-DP-0.4V/datasheet"
 mpn = "DF40C-50DS/DP-0.4V"
 manufacturer = "Hirose"
 kind = "datasheet"
@@ -1535,6 +1699,7 @@ url = "https://www.hirose.com/en/product/document?clcode=&productname=&series=DF
 redistributable = false
 
 [[file]]
+id = "analog-devices/LT3045EDD-TRPBF/datasheet"
 mpn = "LT3045EDD#TRPBF"
 manufacturer = "Analog Devices"
 kind = "datasheet"
@@ -1546,6 +1711,7 @@ sha256 = "9132e595759a58a0920e7c63997872df02ca9ce598ead76c6f7a31051405eba6"
 redistributable = false
 
 [[file]]
+id = "analog-devices/LT3094EDD-TRPBF/datasheet"
 mpn = "LT3094EDD#TRPBF"
 manufacturer = "Analog Devices"
 kind = "datasheet"
@@ -1559,6 +1725,7 @@ redistributable = false
 # Additions of 2026-10-22.
 
 [[file]]
+id = "wurth-elektronik/744373240047/datasheet"
 mpn = "744373240047"
 manufacturer = "Wurth Elektronik"
 kind = "datasheet"
@@ -1570,6 +1737,7 @@ sha256 = "18d4780afd61015ea4d7b56a174b1f51405d51a51fd87ca1d1eef86f177af2da"
 redistributable = false
 
 [[file]]
+id = "coilcraft/XFL4015-471MEC/datasheet"
 mpn = "XFL4015-471MEC"
 manufacturer = "Coilcraft"
 kind = "datasheet"
@@ -1580,6 +1748,7 @@ sha256 = "6535ab70d0ef65ba03d4b0800e206fc7867f26464e2d9dfd5dd931a2bcb0c7c1"
 redistributable = false
 
 [[file]]
+id = "yageo/RT0603BRD071KL/datasheet"
 mpn = "RT0603BRD071KL"
 manufacturer = "Yageo"
 kind = "datasheet"
@@ -1591,6 +1760,7 @@ sha256 = "0a729d144519a7021c82a0ef242b064e467c70d44afcf9eabd6c7ffdc4b673a3"
 redistributable = false
 
 [[file]]
+id = "yageo/RT0603BRD071K62L/datasheet"
 mpn = "RT0603BRD071K62L"
 manufacturer = "Yageo"
 kind = "datasheet"
@@ -1602,6 +1772,7 @@ sha256 = "0a729d144519a7021c82a0ef242b064e467c70d44afcf9eabd6c7ffdc4b673a3"
 redistributable = false
 
 [[file]]
+id = "yageo/RT0603BRD0760K4L/datasheet"
 mpn = "RT0603BRD0760K4L"
 manufacturer = "Yageo"
 kind = "datasheet"
@@ -1613,6 +1784,7 @@ sha256 = "0a729d144519a7021c82a0ef242b064e467c70d44afcf9eabd6c7ffdc4b673a3"
 redistributable = false
 
 [[file]]
+id = "yageo/RC0603FR-071RL/datasheet"
 mpn = "RC0603FR-071RL"
 manufacturer = "Yageo"
 kind = "datasheet"
@@ -1624,6 +1796,7 @@ sha256 = "e7dbabb0611925227ccfc429c14c8833a7b1f2c755684444124446f20b22a229"
 redistributable = false
 
 [[file]]
+id = "yageo/RC0603FR-07374RL/datasheet"
 mpn = "RC0603FR-07374RL"
 manufacturer = "Yageo"
 kind = "datasheet"
@@ -1635,6 +1808,7 @@ sha256 = "e7dbabb0611925227ccfc429c14c8833a7b1f2c755684444124446f20b22a229"
 redistributable = false
 
 [[file]]
+id = "yageo/RC0603FR-079K31L/datasheet"
 mpn = "RC0603FR-079K31L"
 manufacturer = "Yageo"
 kind = "datasheet"
@@ -1646,6 +1820,7 @@ sha256 = "e7dbabb0611925227ccfc429c14c8833a7b1f2c755684444124446f20b22a229"
 redistributable = false
 
 [[file]]
+id = "yageo/RC0603FR-07475KL/datasheet"
 mpn = "RC0603FR-07475KL"
 manufacturer = "Yageo"
 kind = "datasheet"
@@ -1657,6 +1832,7 @@ sha256 = "e7dbabb0611925227ccfc429c14c8833a7b1f2c755684444124446f20b22a229"
 redistributable = false
 
 [[file]]
+id = "yageo/RC0603FR-07576KL/datasheet"
 mpn = "RC0603FR-07576KL"
 manufacturer = "Yageo"
 kind = "datasheet"
@@ -1668,6 +1844,7 @@ sha256 = "e7dbabb0611925227ccfc429c14c8833a7b1f2c755684444124446f20b22a229"
 redistributable = false
 
 [[file]]
+id = "yageo/RC0603FR-07100KL/datasheet"
 mpn = "RC0603FR-07100KL"
 manufacturer = "Yageo"
 kind = "datasheet"
@@ -1681,6 +1858,7 @@ redistributable = false
 # Additions of 2026-10-22.
 
 [[file]]
+id = "texas-instruments/BQ25798RQMR/datasheet"
 mpn = "BQ25798RQMR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1691,6 +1869,7 @@ sha256 = "163e45683f62f208545920e1470054b352b4a4b0cdc201e1f19fcb1007f1e222"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/BQ28Z610DRZR-R1/datasheet"
 mpn = "BQ28Z610DRZR-R1"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1701,6 +1880,7 @@ sha256 = "d7506515380a903d0e911d3ce523f950c409848f7f1523874db5379d981c4da0"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/BQ28Z610DRZR-R1/other"
 mpn = "BQ28Z610DRZR-R1"
 manufacturer = "Texas Instruments"
 kind = "other"
@@ -1712,6 +1892,7 @@ sha256 = "5663b323ede0ce095ff6d75ba83701b9d716eb22492e1f0f220a8fcfe2927bd9"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS62136RGXR/datasheet"
 mpn = "TPS62136RGXR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1722,6 +1903,7 @@ sha256 = "b445aeace2de2d6b9f657bb692104d848c17b8158f727f8e15a6ac738a13a70a"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS62136RGXR/spice"
 mpn = "TPS62136RGXR"
 manufacturer = "Texas Instruments"
 kind = "spice"
@@ -1735,6 +1917,7 @@ sha256 = "764f65e3e817b73ef0690637fb1a08ab7fa04ec5a1858b203dc7cf555a04ad99"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS62903RPJR/datasheet"
 mpn = "TPS62903RPJR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1745,6 +1928,7 @@ sha256 = "323bfe650fdef2fa2c361f1264391a4e0d75c30772a49ee46f6741370250dcee"
 redistributable = false
 
 [[file]]
+id = "coilcraft/XGL4020-102MEC/datasheet"
 mpn = "XGL4020-102MEC"
 manufacturer = "Coilcraft"
 kind = "datasheet"
@@ -1756,6 +1940,7 @@ sha256 = "1e050d7e4f44f7e1f3ae3be38de87b15e4d72b2ef463c7b1f4edc292f83ad2c0"
 redistributable = false
 
 [[file]]
+id = "coilcraft/XGL4020-152MEC/datasheet"
 mpn = "XGL4020-152MEC"
 manufacturer = "Coilcraft"
 kind = "datasheet"
@@ -1766,6 +1951,7 @@ sha256 = "1e050d7e4f44f7e1f3ae3be38de87b15e4d72b2ef463c7b1f4edc292f83ad2c0"
 redistributable = false
 
 [[file]]
+id = "coilcraft/XEL4020-152MEC/datasheet"
 mpn = "XEL4020-152MEC"
 manufacturer = "Coilcraft"
 kind = "datasheet"
@@ -1777,6 +1963,7 @@ sha256 = "1c28ca6c85d755ad87bdf5c258131d6706d60572d592b5647810efd8bab2c3be"
 redistributable = false
 
 [[file]]
+id = "littelfuse/0451004.MRL/datasheet"
 mpn = "0451004.MRL"
 manufacturer = "Littelfuse"
 kind = "datasheet"
@@ -1788,6 +1975,7 @@ sha256 = "e6a46c9a12645c68d2004d892bb8b370e3792708fd2d013c8108b7b00f059dd7"
 redistributable = false
 
 [[file]]
+id = "vishay/WSL12065L000FEA/datasheet"
 mpn = "WSL12065L000FEA"
 manufacturer = "Vishay"
 kind = "datasheet"
@@ -1798,6 +1986,7 @@ sha256 = "96c2dc89ae1e3039815ed6c41f566a6e9f6b53035f8e45ea2ada1697935a44dc"
 redistributable = false
 
 [[file]]
+id = "vishay/WSL12063L000FEA/datasheet"
 mpn = "WSL12063L000FEA"
 manufacturer = "Vishay"
 kind = "datasheet"
@@ -1808,6 +1997,7 @@ sha256 = "96c2dc89ae1e3039815ed6c41f566a6e9f6b53035f8e45ea2ada1697935a44dc"
 redistributable = false
 
 [[file]]
+id = "vishay/WSL2512R0100FEA/datasheet"
 mpn = "WSL2512R0100FEA"
 manufacturer = "Vishay"
 kind = "datasheet"
@@ -1818,6 +2008,7 @@ sha256 = "96c2dc89ae1e3039815ed6c41f566a6e9f6b53035f8e45ea2ada1697935a44dc"
 redistributable = false
 
 [[file]]
+id = "vishay/WSL2010R0200FEA/datasheet"
 mpn = "WSL2010R0200FEA"
 manufacturer = "Vishay"
 kind = "datasheet"
@@ -1828,6 +2019,7 @@ sha256 = "96c2dc89ae1e3039815ed6c41f566a6e9f6b53035f8e45ea2ada1697935a44dc"
 redistributable = false
 
 [[file]]
+id = "vishay/WSL1206R1000FEA/datasheet"
 mpn = "WSL1206R1000FEA"
 manufacturer = "Vishay"
 kind = "datasheet"
@@ -1838,6 +2030,7 @@ sha256 = "96c2dc89ae1e3039815ed6c41f566a6e9f6b53035f8e45ea2ada1697935a44dc"
 redistributable = false
 
 [[file]]
+id = "vishay/WSL1206R0200FEA/datasheet"
 mpn = "WSL1206R0200FEA"
 manufacturer = "Vishay"
 kind = "datasheet"
@@ -1848,6 +2041,7 @@ sha256 = "96c2dc89ae1e3039815ed6c41f566a6e9f6b53035f8e45ea2ada1697935a44dc"
 redistributable = false
 
 [[file]]
+id = "molex/43650-0400/datasheet"
 mpn = "43650-0400"
 manufacturer = "Molex"
 kind = "datasheet"
@@ -1856,6 +2050,7 @@ url = "https://www.molex.com/en-us/products/part-detail/436500400"
 redistributable = false
 
 [[file]]
+id = "littelfuse/0451005.MRL/datasheet"
 mpn = "0451005.MRL"
 manufacturer = "Littelfuse"
 kind = "datasheet"
@@ -1869,6 +2064,7 @@ redistributable = false
 # Additions of 2026-10-22.
 
 [[file]]
+id = "texas-instruments/LMR33630CRNXR/datasheet"
 mpn = "LMR33630CRNXR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1879,6 +2075,7 @@ sha256 = "3b0920a4e56a0b3f5f214a6317d3c06cff6e541e5054024adc31c30acc50c04a"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/LMR33630CRNXR/other"
 mpn = "LMR33630CRNXR"
 manufacturer = "Texas Instruments"
 kind = "other"
@@ -1890,6 +2087,7 @@ sha256 = "806345f00ea5d4bd5148149e96a73941d791c04746f12b0316d5f983c47c3478"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/LMR33630CRNXR/spice"
 mpn = "LMR33630CRNXR"
 manufacturer = "Texas Instruments"
 kind = "spice"
@@ -1903,6 +2101,7 @@ sha256 = "bf3d8f3b2d33a7e957147972194555b7883da88efde2ba4275be0a23c69bc2b7"
 redistributable = false
 
 [[file]]
+id = "coilcraft/XGL4020-222MEC/datasheet"
 mpn = "XGL4020-222MEC"
 manufacturer = "Coilcraft"
 kind = "datasheet"
@@ -1913,6 +2112,7 @@ sha256 = "1e050d7e4f44f7e1f3ae3be38de87b15e4d72b2ef463c7b1f4edc292f83ad2c0"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS3808G01DBVR/datasheet"
 mpn = "TPS3808G01DBVR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1923,6 +2123,7 @@ sha256 = "74d889c0f68af88032f1633c26381817cc03e10d9fd3b4c177a044ad3ed86eed"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/CSD17575Q3/datasheet"
 mpn = "CSD17575Q3"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1933,6 +2134,7 @@ sha256 = "77a41b522836eb087795c7f9ecdd85794fdb8117fdd8295efede8e24537e869a"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/CSD17575Q3/other"
 mpn = "CSD17575Q3"
 manufacturer = "Texas Instruments"
 kind = "other"
@@ -1944,6 +2146,7 @@ sha256 = "a653d3bae48cf0f0cc9f705968d309b90e1f003d50f51b53bee273e874bebfbd"
 redistributable = false
 
 [[file]]
+id = "diodes-inc/DMP3099L-7/datasheet"
 mpn = "DMP3099L-7"
 manufacturer = "Diodes Inc."
 kind = "datasheet"
@@ -1954,6 +2157,7 @@ sha256 = "06f3030318ba16b229928e1766aa85ade37b92dba7cdcb99a06b6eb9566b442c"
 redistributable = false
 
 [[file]]
+id = "murata/GRM32ER71E226KE15L/datasheet"
 mpn = "GRM32ER71E226KE15L"
 manufacturer = "Murata"
 kind = "datasheet"
@@ -1965,6 +2169,7 @@ redistributable = false
 # Clock dividers and oscillators (2026-10-24).
 
 [[file]]
+id = "texas-instruments/SN74AUC1G74DCUR/datasheet"
 mpn = "SN74AUC1G74DCUR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -1975,6 +2180,7 @@ sha256 = "78ef342668836a8c3bffdb203769e9e4404e1914badcff849016b7ff429445c6"
 redistributable = false
 
 [[file]]
+id = "ndk/NSC5083D-45.158M/datasheet"
 mpn = "NSC5083D-45.158M"
 manufacturer = "NDK"
 kind = "datasheet"
@@ -1985,6 +2191,7 @@ sha256 = "b818c72bf170e8dac004fcc7e0c5639eb8ffbe22d624f2e851aef9fde8f87825"
 redistributable = false
 
 [[file]]
+id = "ndk/NSC5083D-49.152M/datasheet"
 mpn = "NSC5083D-49.152M"
 manufacturer = "NDK"
 kind = "datasheet"
@@ -1997,6 +2204,7 @@ redistributable = false
 # Battery contacts (2026-10-24).
 
 [[file]]
+id = "kyocera-avx/70-9258-001-120-006/datasheet"
 mpn = "70-9258-001-120-006"
 manufacturer = "KYOCERA AVX"
 kind = "datasheet"
@@ -2008,6 +2216,7 @@ sha256 = "1b4e30aff4b7bf7a02d4c77edf9b6cca8020bf4094d9256b975ae5c8362bb34c"
 redistributable = false
 
 [[file]]
+id = "kyocera-avx/70-9258-001-120-006/other"
 mpn = "70-9258-001-120-006"
 manufacturer = "KYOCERA AVX"
 kind = "other"
@@ -2021,6 +2230,7 @@ redistributable = false
 # LPDDR4X (2026-10-25).
 
 [[file]]
+id = "micron/MT53E1G32D2FW-046/datasheet"
 mpn = "MT53E1G32D2FW-046"
 manufacturer = "Micron"
 kind = "datasheet"
@@ -2032,6 +2242,7 @@ sha256 = "da659aad98344f65c8568cc6861177502906b109fa9453a0cc92fbb8cff17e39"
 redistributable = false
 
 [[file]]
+id = "cxmt/CXDB5CBAM-MA-B/datasheet"
 mpn = "CXDB5CBAM-MA-B"
 manufacturer = "CXMT"
 kind = "datasheet"
@@ -2043,6 +2254,7 @@ sha256 = "becc7fc20e65a8c72cd6b31535867a6456309e6c0a8a06b119411bb1b0609f7a"
 redistributable = false
 
 [[file]]
+id = "rockchip/RK3566/other-6"
 mpn = "RK3566"
 manufacturer = "Rockchip"
 kind = "other"
@@ -2056,6 +2268,7 @@ redistributable = false
 # Analog switch (2026-10-25).
 
 [[file]]
+id = "texas-instruments/TMUXHS4412IRUAR/datasheet"
 mpn = "TMUXHS4412IRUAR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -2069,6 +2282,7 @@ redistributable = false
 # USB, display and I/O parts; added 2026-10-25.
 
 [[file]]
+id = "infineon/SLB9673XU20FW2613XTMA1/datasheet"
 mpn = "SLB9673XU20FW2613XTMA1"
 manufacturer = "Infineon"
 kind = "datasheet"
@@ -2080,6 +2294,7 @@ sha256 = "ad36569ed82a15841bcb5abeb5daf53d3e750731b5ecb1465699f64ab1ebf184"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/DRV2605LDGSR/datasheet"
 mpn = "DRV2605LDGSR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -2091,6 +2306,7 @@ sha256 = "0597de48de2dd1d08d3d2a801ced819c1c756f152916367608b9146c927bb290"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS22945DCKR/datasheet"
 mpn = "TPS22945DCKR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -2102,6 +2318,7 @@ sha256 = "b5668708867c75e761024274abd05d5a37b2c7ad036e8c9843ef1abffbc00223"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS22950YBHR/datasheet"
 mpn = "TPS22950YBHR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -2113,6 +2330,7 @@ sha256 = "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS22916CYFPR/datasheet-2"
 mpn = "TPS22916CYFPR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -2124,6 +2342,7 @@ sha256 = "a4d81b70556d5564aaee9baf455b7651375a94c629448f3f7e7ced2f5c41b33f"
 redistributable = false
 
 [[file]]
+id = "texas-instruments/TPS62870Z4WRXSR/datasheet"
 mpn = "TPS62870Z4WRXSR"
 manufacturer = "Texas Instruments"
 kind = "datasheet"
@@ -2135,6 +2354,7 @@ sha256 = "7d9d4bd016674fa6dc55e655f8f3e81080b486fdf659d6e17e36b997d6e2ce48"
 redistributable = false
 
 [[file]]
+id = "nxp/NT3H2111W0FHKH/datasheet"
 mpn = "NT3H2111W0FHKH"
 manufacturer = "NXP"
 kind = "datasheet"
@@ -2146,6 +2366,7 @@ sha256 = "44a7cbee1220999138538341392aacde5a87aed7a284974328e8297b132a20c8"
 redistributable = false
 
 [[file]]
+id = "nxp/PN7160A1HN-C100E/datasheet"
 mpn = "PN7160A1HN/C100E"
 manufacturer = "NXP"
 kind = "datasheet"
@@ -2157,6 +2378,7 @@ sha256 = "8c662109d7f0d186a9bc5e9844b5cc88c3ef292aede23ad45aaa150029c648fc"
 redistributable = false
 
 [[file]]
+id = "nxp/PN7160A1HN-C100E/other"
 mpn = "PN7160A1HN/C100E"
 manufacturer = "NXP"
 kind = "other"

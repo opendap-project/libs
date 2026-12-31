@@ -20,7 +20,7 @@ Each maker has one key in lowercase kebab case (`texas-instruments`, `diodes-inc
 | KiCad libraries | `kicad/symbols/<key>.kicad_sym`, `kicad/footprints/<key>.pretty/`, `kicad/3dmodels/<key>.3dshapes/` |
 | Library ids in schematics and boards | `<key>:<symbol or footprint>`, for example `texas-instruments:Texas_DBV0005A_SOT-23-5_1.6x2.9mm_P0.95mm` |
 | Generator data | `kicad/generator/parts/<key>/`, `kicad/generator/bga/<key>/`, `library = "<key>"` |
-| Spec sheets | `parts/<key>/<MPN>.md` |
+| Part record ids | `<key>/<MPN key>/<kind>` in `parts/manifest.toml`, for example `ecs/ECS-2016MV-120-BN-TR/datasheet` (a maker with no library yet: its name in lower-case kebab case; a later library takes that key) |
 
 The maker's display name is a field, never a key: `manufacturer` in the part data and in `parts/manifest.toml`, and the `Manufacturer` field of each symbol (`Texas Instruments`). The local parts cache follows the display name (`~/.cache/opendap/parts/<manufacturer>/<MPN>/`, named by `odw parts sync`); the `pdf` path in a BGA part's `[check]` is relative to its maker's cache folder.
 

@@ -40,6 +40,8 @@ repos:
         args: [--data, kicad/generator, --out, kicad]
       - id: fpctail-current
         args: [--data, kicad/generator, --out, kicad]
+      # The part record: parts/manifest.toml as opendap.part/v1, ids unique and on the library keys (HL-14).
+      - id: part-record
   - repo: https://github.com/DavidAnson/markdownlint-cli2
     rev: v0.24.0
     hooks:
