@@ -21,6 +21,7 @@ notes = [
   "Box symbol: the generator draws rectangular bodies only; pin 1 left, pin 2 right.",
 ]
 lifecycle = { status = "Active", source = "SLLSEB1G Packaging Information, TPD1E10B06DPYR", read = "2026-12-22" }
+second_sources = []
 
 [[pins]]
 number = "1"

@@ -52,7 +52,7 @@ Top-level tables: `[part]` (MPN, manufacturer, library, datasheet and its revisi
 
 ### Lifecycle and second sources (`[part]`, PLIB-003)
 
-Optional in `[part]` of a part here or in `bga/`; the library tests check their shape and that every part that carried them still does:
+Required in `[part]` of every part here and in `bga/` (P-58, 2026-12-31): `odw library kigen --check` refuses a part without either and checks their shape. The status is the manufacturer's own word, read on its product page or in a notice and cited with the date; `"Not stated"` when the page gives none, `"Not read"` with the URL and the date when the maker's site refused automated access:
 
 ```toml
 lifecycle = { status = "Active", source = "TI product page", read = "2026-10-24" }   # as the manufacturer states it; note = "..." optional
