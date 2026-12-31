@@ -20,10 +20,19 @@
 #   Pad length (Z - G)/2 = 0.78; pad centre (Z + G)/4 = 2.445; width 0.19. Copper gap 0.21.
 #   Inner pad edge 2.055 vs EP edge 1.75: 0.305 clearance. Corner: row end 1.80 + 0.095 = 1.895 < 2.055.
 #
-# Exposed pad: land = nominal EP 3.5 x 3.5 ("matching copper pad", §8.4 p. 121).
-# EP paste: 2 x 2 apertures 1.25 x 1.25 at 1.70 pitch = 6.25 / 12.25 mm^2 = 51 % (OpenDAP choice).
-# Vias: 5 (plus pattern) in the 0.45 mm paste-free cross between apertures, drill 0.20, diameter 0.40
-#   (OpenDAP choice; §8.4 requires vias but gives no count or size).
+# Exposed pad: copper 3.6 x 3.6, the die paddle's maximum (J = K max 3.6), and the solder mask overlapping its edges by
+# 0.1 mm (opening 3.4 x 3.4, the paddle's minimum): Cirrus Logic WAN_0118 Rev. 2.5 (September 2014), "Guidelines on How to Use QFN Packages and Create
+# Associated PCB Footprints", p. 5 (thermal landing "equal in size to the maximum size of the device thermal die
+# paddle") and p. 8 (the solder mask "should overlap the thermal pad outer edges by at least 100um"). Copper gap from
+# the EP edge (1.80) to the terminals' inner edge (2.055): 0.255.
+# EP paste: 2 x 2 apertures 1.25 x 1.25 at 1.70 pitch = 6.25 / 11.56 mm^2 of the mask opening = 54 % (OpenDAP choice).
+# Vias: 5 (plus pattern, 1.2 mm pitch) in the paste-free cross between apertures, drill 0.254, diameter 0.454.
+#   Cirrus Logic WAN_0118 Rev. 2.5 (September 2014) p. 5 sets the pitch at 0.74 to 1.27 mm (met) and draws 3 x 3 vias for 5 x 5 packages (Figures 8, 9,
+#   14, "not to scale"); a 3 x 3 grid puts its corner vias inside the 2 x 2 paste apertures, which p. 8 (Figure 14)
+#   keeps off the vias, so the plus pattern stays. p. 8 asks for untented vias against voids and outgassing; these are
+#   resin-filled and capped (via in pad), which removes the open hole that guidance addresses.
+#   Perimeter stencil 1:1, as p. 8 allows ("1:1 or 90% of the PCB pad size"). WAN_0118 gives no land for 0.4 mm
+#   pitch, so the terminals keep the IPC-7351B derivation.
 
 [part]
 mpn = "CS43198-CNZR"
@@ -39,7 +48,7 @@ lifecycle = { status = "Active", source = "Cirrus Logic product page, https://ww
 second_sources = []
 notes = [
   "Land pattern derived per IPC-7351B nominal density from DS1156F2 Table 10-1 (p. 134): no recommended land pattern in the datasheet. J values UNVERIFIED against the standard text.",
-  "Exposed-pad paste (2 x 2, 1.25 mm at 1.70 mm, 51 %) and the 5-via plus pattern (0.20/0.40 mm) are an OpenDAP choice; DS1156F2 §8.4 (p. 121) only requires a matching copper pad with vias to inner ground planes.",
+  "Exposed pad 3.6 mm copper with the mask 0.1 mm over its edges, vias at 1.2 mm pitch and a divided paste pattern clear of the vias follow Cirrus Logic WAN_0118 Rev. 2.5 (September 2014) pp. 5 and 8. Paste coverage (2 x 2, 1.25 mm at 1.70 mm) and the 5-via plus pattern (0.254/0.454 mm, filled and capped) are an OpenDAP choice within it; see the comments for the 3 x 3 grid of its figures.",
   "Table 10-1 notes 'X/Y Dimensions are estimates' and describe b as a 'solder sphere diameter' (copied from a WLCSP note): UNVERIFIED how this affects the QFN values.",
   "Pins 28 and 27 carry an overbar in Figure 1-1 (p. 4) (RESET, INT active low); the sheet writes RESET and INT without a bar, so the symbol keeps the sheet names.",
   "Minus signs: the sheet writes FILT−, −VA, VCP_FILT− with U+2212; symbol uses ASCII '-' and sheet_name keeps the sheet text.",
@@ -338,24 +347,25 @@ gap = true
 sheet_name = "Thermal pad"
 
 [footprint]
-name = "QFN-40-1EP_5x5mm_P0.4mm_EP3.5x3.5mm_ThermalVias"
-description = "QFN-40 5 x 5 mm, 0.4 mm pitch, exposed pad 3.5 x 3.5 mm, thermal vias; land pattern derived per IPC-7351B nominal from Cirrus Logic DS1156F2 p. 134"
+name = "QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm_ThermalVias"
+description = "QFN-40 5 x 5 mm, 0.4 mm pitch, exposed pad 3.6 x 3.6 mm (mask 3.4) per Cirrus Logic WAN_0118 Rev. 2.5 (September 2014), thermal vias; terminals derived per IPC-7351B nominal from Cirrus Logic DS1156F2 p. 134"
 tags = "QFN 40 0.4 CS43198 DAC"
 attr = "smd"
 courtyard_class = "default"
 land_pattern = "ipc7351b"
-land_pattern_cite = "DS1156F2 p. 134, Table 10-1 (package dimensions); IPC-7351B nominal derivation in comments"
+land_pattern_cite = "DS1156F2 p. 134, Table 10-1 (package dimensions); IPC-7351B nominal derivation in comments; exposed pad, mask and vias per Cirrus Logic WAN_0118 Rev. 2.5 (September 2014) pp. 5 and 8"
 body = { x = 5.0, y = 5.0, z = 0.75, standoff = 0.035, cite = "DS1156F2 p. 134, Figure 10-1 / Table 10-1, D = E = 5 BSC, A nom 0.75, A1 nom 0.035" }
 body_offset = [0.0, 0.0]
 
 [[footprint.pads]]
 number = "EP"
 at = [0.0, 0.0]
-size = [3.5, 3.5]
+size = [3.6, 3.6]
 shape = "rect"
 type = "smd"
 paste = false
-cite = "DS1156F2 p. 134, Figure 10-1 / Table 10-1, J = K nom 3.5; DS1156F2 §8.4 p. 121 'matching copper pad'"
+mask_margin = -0.1
+cite = "DS1156F2 p. 134, Figure 10-1 / Table 10-1, J = K max 3.6, min 3.4; Cirrus Logic WAN_0118 Rev. 2.5 (September 2014) p. 5 (thermal landing the paddle's maximum) and p. 8 (mask overlaps the thermal pad edges by at least 100 um)"
 
 [[footprint.rows]]
 first = 1
@@ -410,7 +420,7 @@ start = [-0.85, -0.85]
 pitch = [1.7, 1.7]
 count = [2, 2]
 size = [1.25, 1.25]
-cite = "OpenDAP choice (datasheet gives no stencil): 51 % EP paste coverage"
+cite = "OpenDAP choice within Cirrus Logic WAN_0118 Rev. 2.5 p. 8 (divided die-paddle stencil, clear of the vias): 6.25 mm2, 54 % of the 3.4 x 3.4 mask opening"
 
 [[footprint.vias]]
 number = "EP"
@@ -467,8 +477,8 @@ cite = "IPC-7351B derivation from DS1156F2 p. 134, Figure 10-1 / Table 10-1: (Z 
 [[checks]]
 kind = "pad_size"
 a = "EP"
-value = [3.5, 3.5]
-cite = "DS1156F2 p. 134, Figure 10-1 / Table 10-1, J = K nom 3.5"
+value = [3.6, 3.6]
+cite = "DS1156F2 p. 134, Figure 10-1 / Table 10-1, J = K max 3.6; Cirrus Logic WAN_0118 Rev. 2.5 (September 2014) p. 5"
 
 [[checks]]
 kind = "pad_count"
