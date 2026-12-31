@@ -22,9 +22,9 @@ packaging_cite = "accepted: reels, cut tape, tubes, trays, loose parts, P8; whic
 msl_handled_max = "3"
 msl_cite = "MSL handling not published (UNVERIFIED: MSL 3 taken as handled without a bake)"
 
-reflow_peak_c = 260
+reflow_peak_min_c = 235
 reflow_passes = 2
-reflow_cite = "profile not published (UNVERIFIED: 260 °C, the J-STD-020 lead-free classification peak for the thinnest packages, standard text not read)"
+reflow_cite = "profile and paste not published (UNVERIFIED: 235 °C, the lowest SAC alloy peak in paste makers' data sheets, Kester NP505-HR 235-250 °C and Indium SiPaste C312HF 235-260 °C, read as search summaries only)"
 
 [second_side]
 max_mg_per_mm2 = 46.5
