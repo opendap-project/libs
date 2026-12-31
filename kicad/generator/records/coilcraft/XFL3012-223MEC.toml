@@ -1,0 +1,10 @@
+# Coilcraft XFL3012-223MEC: lifecycle and second sources (PLIB-003); placed with a generic symbol on a land or a stock
+# footprint, so it has no generator data. Lifecycle as the manufacturer states it on its own page.
+
+[part]
+mpn = "XFL3012-223MEC"
+manufacturer = "Coilcraft"
+datasheet = "https://www.coilcraft.com/getmedia/f76a3c9b-4fff-4397-8028-ef8e043eb200/xfl3012.pdf"
+datasheet_rev = "Document 747"
+lifecycle = { status = "Not stated", source = "Coilcraft product page XFL3012-223 (no lifecycle status printed; the part is offered)", read = "2026-12-31" }
+second_sources = []

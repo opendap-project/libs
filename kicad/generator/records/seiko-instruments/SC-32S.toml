@@ -1,0 +1,10 @@
+# Seiko Instruments SC-32S: lifecycle and second sources (PLIB-003); placed with a generic symbol on a land or a stock
+# footprint, so it has no generator data. Lifecycle as the manufacturer states it on its own page.
+
+[part]
+mpn = "SC-32S"
+manufacturer = "Seiko Instruments"
+datasheet = "https://www.sii.co.jp/hubfs/SC-32S_Leaflet_e_26.pdf"
+lifecycle = { status = "Not stated", source = "SII product page SC-32S (no lifecycle status printed; in the current quartz lineup)", read = "2026-12-31" }
+second_sources = []
+notes = ["The 20 ppm tolerance and 7 pF load are listed options; SII asks to be contacted for the available tolerance and load combinations."]

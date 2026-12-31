@@ -1,0 +1,10 @@
+# Coilcraft XGL4020-222MEC: lifecycle and second sources (PLIB-003); placed with a generic symbol on a land or a stock
+# footprint, so it has no generator data. Lifecycle as the manufacturer states it on its own page.
+
+[part]
+mpn = "XGL4020-222MEC"
+manufacturer = "Coilcraft"
+datasheet = "https://www.coilcraft.com/getmedia/76c9c081-4945-4c85-9129-9356e1ad6734/xgl4020.pdf"
+datasheet_rev = "Document 1529"
+lifecycle = { status = "Not stated", source = "Coilcraft product page XGL4020-222 (no lifecycle status printed; the part is offered)", read = "2026-12-31" }
+second_sources = []

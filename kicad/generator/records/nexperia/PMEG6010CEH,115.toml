@@ -1,0 +1,10 @@
+# Nexperia PMEG6010CEH,115: lifecycle and second sources (PLIB-003); placed with a generic symbol on a land or a stock
+# footprint, so it has no generator data. Lifecycle as the manufacturer states it on its own page.
+
+[part]
+mpn = "PMEG6010CEH,115"
+manufacturer = "Nexperia"
+datasheet = "https://assets.nexperia.com/documents/data-sheet/PMEG6010CEH_PMEG6010CEJ.pdf"
+datasheet_rev = "Rev. 02"
+lifecycle = { status = "Active", source = "Nexperia product page PMEG6010CEH (ordering table, PMEG6010CEH,115; product status Production)", read = "2026-12-31" }
+second_sources = [{ part = "PMEG6010CEH-Q", note = "Nexperia's automotive alternative, SOD123F" }]

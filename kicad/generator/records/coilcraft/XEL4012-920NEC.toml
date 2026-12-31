@@ -1,0 +1,9 @@
+# Coilcraft XEL4012-920NEC: lifecycle and second sources (PLIB-003); placed with a generic symbol on a land or a stock
+# footprint, so it has no generator data. Lifecycle as the manufacturer states it on its own page.
+
+[part]
+mpn = "XEL4012-920NEC"
+manufacturer = "Coilcraft"
+lifecycle = { status = "Not stated", source = "Coilcraft product page XEL4012-920 (no lifecycle status printed; the part is offered)", read = "2026-12-31" }
+second_sources = []
+notes = ["Coilcraft names the XGL4012 series as the drop-in replacement for the XEL4012 series; its lowest value is 100 nH, so it has no 92 nH part.", "Coilcraft lists only the N (±30 %) tolerance for this value."]

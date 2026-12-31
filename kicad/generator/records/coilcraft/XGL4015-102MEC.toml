@@ -1,0 +1,10 @@
+# Coilcraft XGL4015-102MEC: lifecycle and second sources (PLIB-003); placed with a generic symbol on a land or a stock
+# footprint, so it has no generator data. Lifecycle as the manufacturer states it on its own page.
+
+[part]
+mpn = "XGL4015-102MEC"
+manufacturer = "Coilcraft"
+datasheet = "https://www.coilcraft.com/getmedia/c5d04454-742d-473e-8b80-06c97338c587/xgl4015.pdf"
+datasheet_rev = "Document 1660-1"
+lifecycle = { status = "Not stated", source = "Coilcraft product page XGL4015-102 (no lifecycle status printed; the part is offered)", read = "2026-12-31" }
+second_sources = []

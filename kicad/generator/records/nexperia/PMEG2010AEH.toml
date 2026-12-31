@@ -1,0 +1,10 @@
+# Nexperia PMEG2010AEH: lifecycle and second sources (PLIB-003); placed with a generic symbol on a land or a stock
+# footprint, so it has no generator data. Lifecycle as the manufacturer states it on its own page.
+
+[part]
+mpn = "PMEG2010AEH"
+manufacturer = "Nexperia"
+datasheet = "https://assets.nexperia.com/documents/data-sheet/PMEG2010AEH.pdf"
+datasheet_rev = "v.5"
+lifecycle = { status = "Production", source = "Nexperia product page PMEG2010AEH (product status; ordering table: PMEG2010AEH,115 Active)", read = "2026-12-31" }
+second_sources = [{ part = "PMEG2010AEH-Q", note = "Nexperia's automotive alternative, SOD123F" }]

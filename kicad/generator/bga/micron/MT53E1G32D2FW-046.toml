@@ -22,6 +22,7 @@ description = "LPDDR4X SDRAM, 32 Gb (4 GB), 2 x 16 Gb single-channel dies, 2 cha
 keywords = "LPDDR4X LPDDR4 SDRAM DRAM Micron 200FBGA TFBGA"
 datasheet = "https://4donline.ihs.com/images/VipMasterIC/IC/MICT/MICT-S-A0017683454/MICT-S-A0017683454-1.pdf?hkey=6D3A4C79FDBF58556ACFDE234799DDF0"
 second_sources = [{ part = "WT:C", note = "same data sheet and package" }, { part = "AAT:C", note = "once its data sheet confirms the FW package" }]
+lifecycle = { status = "Production", source = "Micron part catalog, MT53E1G32D2FW-046 IT:C (Part Status Code)", read = "2026-12-31", note = "Micron PCN 36209 (2026-02-02) ends the AUT:C grade of the same Z42N die; IT:C is not on its list" }
 pins = "MT53E1G32D2FW-046-pins.csv"          # DS p. 32, Figure 9, 200-ball dual-channel single-rank ballout (names verbatim)
 ballmap = "MT53E1G32D2FW-046-ballmap.txt"    # DS p. 43, Figure 15, bottom view
 

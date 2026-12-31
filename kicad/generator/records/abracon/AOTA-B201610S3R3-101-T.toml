@@ -1,0 +1,10 @@
+# Abracon AOTA-B201610S3R3-101-T: lifecycle and second sources (PLIB-003); placed with a generic symbol on a land or a stock
+# footprint, so it has no generator data. Lifecycle as the manufacturer states it on its own page.
+
+[part]
+mpn = "AOTA-B201610S3R3-101-T"
+manufacturer = "Abracon"
+datasheet = "https://abracon.com/datasheets/AOTA-B201610S3R3-101-T.pdf"
+datasheet_rev = "A"
+lifecycle = { status = "Active", source = "Abracon product page AOTA-B201610S3R3-101-T (Part Status)", read = "2026-12-31" }
+second_sources = []

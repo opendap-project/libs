@@ -61,6 +61,10 @@ second_sources = [{ part = "TPS628691ARQYR", note = "on the same land" }]       
 
 `status = "Not stated"` may leave out `source` and `read`. The part data carries no `second_source` string: the alternative a BOM chooses belongs to that BOM (the library tests reject it, with the rest of the product content: BOM lines, product ADRs, a product's use of a part).
 
+### Part records (`records/<key>/<part>.toml`, PLIB-003)
+
+A part a design places with a generic symbol on a land or a stock footprint (an inductor, a Schottky, a fuse, a switch) has no generator data, so its lifecycle and second sources live in a part record: one `[part]` table with `mpn`, `manufacturer`, `datasheet` and `datasheet_rev` (as the part record of `parts/manifest.toml` gives them), `lifecycle` and `second_sources` (both required, the shape above) and optional `notes`, and nothing else. A part that has generator data keeps the fields there, and a record of it is refused. `odw library kigen --check` checks the records with the other data. Generic capacitors and resistors chosen by value are not records.
+
 ### Pin table (`parts/<key>/pins/<part>.toml`)
 
 A second reading of the datasheet for the pin check, kept apart from the data that builds the symbol (the same split as the BGA parts' `<Part>-pins.csv`). The file has the part's file name and three keys, and the test rejects any other shape:

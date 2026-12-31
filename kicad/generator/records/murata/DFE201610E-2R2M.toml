@@ -1,0 +1,10 @@
+# Murata DFE201610E-2R2M: lifecycle and second sources (PLIB-003); placed with a generic symbol on a land or a stock
+# footprint, so it has no generator data. Lifecycle as the manufacturer states it on its own page.
+
+[part]
+mpn = "DFE201610E-2R2M"
+manufacturer = "Murata"
+datasheet = "https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-0001_PDF_INDUCTOR"
+datasheet_rev = "J(E)TE243A-0001E-01"
+lifecycle = { status = "In Production", source = "Murata product page DFE201610E-2R2M=P2", read = "2026-12-31", note = "orderable part DFE201610E-2R2M=P2 (=P2 is the packaging code)" }
+second_sources = []

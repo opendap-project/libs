@@ -1,0 +1,10 @@
+# Littelfuse 0451005.MRL: lifecycle and second sources (PLIB-003); placed with a generic symbol on a land or a stock
+# footprint, so it has no generator data. Lifecycle as the manufacturer states it on its own page.
+
+[part]
+mpn = "0451005.MRL"
+manufacturer = "Littelfuse"
+datasheet = "https://datasheet.lcsc.com/datasheet/pdf/ecd74ee295e2e3d7ddb74e9193c5d222.pdf"
+datasheet_rev = "451/453 Series, Revised 06/15/17"
+lifecycle = { status = "Active", source = "Littelfuse product page 0451005. (Product Status, 451 Series)", read = "2026-12-31", note = "the status is given for 0451005.; .MRL is the packing suffix" }
+second_sources = []
