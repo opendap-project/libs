@@ -1,0 +1,160 @@
+# MP34DT06JTR - ST digital PDM MEMS microphone, top port, HCLGA 4-lead 3 x 4 x 1 mm
+# Sources: DS12698 Rev 3 (MP34DT06J datasheet, July 2021), p. 1 (order code MP34DT06JTR, tape and reel),
+# p. 2 (Figure 1 pin connections, bottom view; Table 1 pin description), p. 3 (Table 2 acoustic and electrical
+# characteristics), p. 14 (Figure 11 package outline, Table 8 outer dimensions), p. 15 (Figure 12 land pattern).
+
+[part]
+mpn = "MP34DT06JTR"
+manufacturer = "STMicroelectronics"
+library = "stmicroelectronics"
+symbol = "MP34DT06JTR"
+reference = "MK"
+description = "Digital PDM MEMS microphone, top port, 64 dB(A) SNR, -26 dBFS, 122.5 dBSPL AOP, 1.6-3.6 V, HCLGA-4 (3 x 4 x 1 mm)"
+keywords = "microphone MEMS PDM digital top port MP34DT06J HCLGA"
+datasheet = "https://www.st.com/resource/en/datasheet/mp34dt06j.pdf"
+datasheet_rev = "DS12698 Rev 3"
+lifecycle = { status = "Not read", source = "ST product page, https://www.st.com/en/audio-ics/mp34dt06j.html", read = "2027-01-01", note = "site refused automated access (HTTP/2 stream error)" }
+second_sources = []
+notes = [
+  "Top port: the sound inlet is in the cap (Figure 11 top view, AP 0.25 +/- 0.05 mm), so the land has no PCB acoustic port. Port centre 0.78 from the body centre along the 4 mm side, away from pin 1 (Figure 11 top view: (0.78) and 1.22 to the far edge); in this footprint's frame (Figure 12, 4 mm along y) the port is at (0, -0.78).",
+  "Land pattern = ST's, Figure 12 (p. 15), top view, the 4 mm side along y: four signal pads 0.40 x 0.95; the GND ring (pin 5) as four bars, top and bottom 1.30 x 0.35, left and right 0.35 x 2.30 (0.85 from the body outline to each bar's end). Figure 12 dimensions the pads' sizes and the bars' ends; the pad centres and the bars' outer edges are the package lands of Figure 11 (p. 14): pad pitch 1.35 (along the 4 mm side) and 0.85 (along the 3 mm side), the ring 3.8 / 3.1 by 2.8 / 2.1, turned to Figure 12's frame.",
+  "Pin positions (top view): Figure 12 labels them, CLK upper left, LR upper right, DOUT lower left, Vdd lower right; the mirror of Figure 1's bottom view (LR, CLK above; Vdd, DOUT below), pin 1 = Vdd.",
+  "Paste equals the pads: Figure 12 marks every land 'Pad + solder paste'. No separate mask opening is given; the pads open the mask at the copper size.",
+  "Body z = 1.10 mm, the maximum height (Table 8: 1.00 +/- 0.1); x/y nominal 3 +/- 0.1 x 4 +/- 0.1.",
+]
+
+[[pins]]
+number = "3"
+name = "CLK"
+type = "input"
+side = "left"
+
+[[pins]]
+number = "2"
+name = "LR"
+type = "input"
+side = "left"
+
+[[pins]]
+number = "4"
+name = "DOUT"
+type = "tri_state"
+side = "right"
+
+[[pins]]
+number = "1"
+name = "Vdd"
+type = "power_in"
+side = "top"
+
+[[pins]]
+number = "5"
+name = "GND"
+type = "power_in"
+side = "bottom"
+
+[footprint]
+name = "ST_HCLGA-4_3x4mm_TopPort"
+description = "ST HCLGA 4-lead top-port MEMS microphone, 3 x 4 x 1 mm body, ST recommended land (MP34DT06J DS12698 Figure 12)"
+tags = "HCLGA LGA MEMS microphone top port ST"
+attr = "smd"
+courtyard_class = "default"
+land_pattern = "manufacturer"
+land_pattern_cite = "DS12698 Rev 3 p. 15, Figure 12"
+body = { x = 3.0, y = 4.0, z = 1.1, standoff = 0.0, cite = "DS12698 Rev 3 p. 14, Table 8: 3 +/- 0.1 x 4 +/- 0.1, height 1.00 +/- 0.1 (1.10 max)" }
+body_offset = [0.0, 0.0]
+
+[[footprint.pads]]
+number = "3"
+at = [-0.425, -0.675]
+size = [0.4, 0.95]
+shape = "rect"
+type = "smd"
+cite = "Figure 12: CLK upper left, 0.40 x 0.95; centre from Figure 11, pitch 0.85 x 1.35"
+
+[[footprint.pads]]
+number = "2"
+at = [0.425, -0.675]
+size = [0.4, 0.95]
+shape = "rect"
+type = "smd"
+cite = "Figure 12: LR upper right, 0.40 x 0.95"
+
+[[footprint.pads]]
+number = "4"
+at = [-0.425, 0.675]
+size = [0.4, 0.95]
+shape = "rect"
+type = "smd"
+cite = "Figure 12: DOUT lower left"
+
+[[footprint.pads]]
+number = "1"
+at = [0.425, 0.675]
+size = [0.4, 0.95]
+shape = "rect"
+type = "smd"
+cite = "Figure 12: Vdd lower right; Table 1: pin 1"
+
+[[footprint.pads]]
+number = "5"
+at = [0.0, -1.725]
+size = [1.3, 0.35]
+shape = "rect"
+type = "smd"
+cite = "Figure 12: GND top bar 1.30 x 0.35, 0.85 from the outline to its ends; outer edge on the ring's 3.8 (Figure 11)"
+
+[[footprint.pads]]
+number = "5"
+at = [0.0, 1.725]
+size = [1.3, 0.35]
+shape = "rect"
+type = "smd"
+cite = "Figure 12: GND bottom bar"
+
+[[footprint.pads]]
+number = "5"
+at = [-1.225, 0.0]
+size = [0.35, 2.3]
+shape = "rect"
+type = "smd"
+cite = "Figure 12: GND left bar 0.35 x 2.30; outer edge on the ring's 2.8 (Figure 11)"
+
+[[footprint.pads]]
+number = "5"
+at = [1.225, 0.0]
+size = [0.35, 2.3]
+shape = "rect"
+type = "smd"
+cite = "Figure 12: GND right bar 0.35 x 2.30, 0.85 from the outline to its ends"
+
+[[checks]]
+kind = "dx"
+a = "3"
+b = "2"
+value = 0.85
+cite = "Figure 11, 0.85"
+
+[[checks]]
+kind = "dy"
+a = "3"
+b = "4"
+value = 1.35
+cite = "Figure 11, 1.35"
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [0.4, 0.95]
+cite = "Figure 12, 0.40 x 0.95"
+
+[[checks]]
+kind = "pad_size"
+a = "5"
+value = [0.35, 2.3]
+cite = "Figure 12, 0.35 and 2.30 (the largest GND bar)"
+
+[[checks]]
+kind = "pad_count"
+value = 8
+cite = "Figure 12: four signal pads and four GND bars"

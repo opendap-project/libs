@@ -1,0 +1,19 @@
+{
+  "boxes": [
+    {
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        3.0,
+        4.0,
+        1.1
+      ]
+    }
+  ],
+  "library": "stmicroelectronics",
+  "name": "ST_HCLGA-4_3x4mm_TopPort",
+  "source": "envelope from DS12698 Rev 3 p. 14, Table 8: 3 +/- 0.1 x 4 +/- 0.1, height 1.00 +/- 0.1 (1.10 max)"
+}

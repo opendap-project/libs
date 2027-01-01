@@ -1154,6 +1154,17 @@ sha256 = "ec53c0e5952fc0c9587ed32b56d066016c2954bc6e9d18355b13a1c4cda17894"
 redistributable = false
 
 [[file]]
+id = "stmicroelectronics/mp34dt06jtr/datasheet"
+mpn = "MP34DT06JTR"
+manufacturer = "STMicroelectronics"
+kind = "datasheet"
+url = "https://www.st.com/resource/en/datasheet/mp34dt06j.pdf"
+revision = "DS12698 Rev 3"
+date = "2021-07"
+sha256 = "ae28f866c0e95686555ff7d3c3ec8359ed4507ce22bfebac36231537e83b0680"
+redistributable = false
+
+[[file]]
 id = "vishay/veml6030/datasheet"
 mpn = "VEML6030"
 manufacturer = "Vishay"
