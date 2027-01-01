@@ -181,7 +181,7 @@ All pages fetched on 2026-10-22.
 | P17 | Assembly order form, PCB section (track/space options, HDI from 4 layers): <https://www.pcbway.com/quotesmt.aspx> |
 | P18 | SMT Assembly Capabilities: <https://www.pcbway.com/pcb_prototype/SMT_Assembly_Capabilities.html> |
 | P19 | Assembly order form, assembly options: <https://www.pcbway.com/quotesmt.aspx> |
-| P20 | PCB Assembly Special Reminders: <https://www.pcbway.com/assembly-special-remind.html> |
+| P20 | PCB Assembly Special Reminders: <https://www.pcbway.com/assembly-special-remind.html> (its "1.Parts Overages" section read 2027-01-01) |
 | P21 | SMT stencil: <https://www.pcbway.com/pcb_prototype/SMT_stencil_and_Laser_Stencil.html> |
 | P22 | CNC machining: <https://www.pcbway.com/rapid-prototyping/cnc-machining/> |
 | P23 | Surface finishing: <https://www.pcbway.com/rapid-prototyping/Surface-Finishing.html> |

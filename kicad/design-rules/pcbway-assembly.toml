@@ -34,3 +34,26 @@ cite = "not published (UNVERIFIED: the 30 g/in² mass to pad area rule of thumb,
 published = false
 bga_pitch_min_mm = 0.4
 cite = "flex and rigid-flex assembly offered, limits not published ('contact service'), P8, P19; BGA 0.4 mm on flex, P8"
+
+# Parts the customer supplies (odw pcb fab --consign): PCBWay's PCB Assembly Special Reminders [P20], section
+# "1.Parts Overages", read 2027-01-01. Rules in order, first match on the footprint name wins.
+[consignment]
+packaging = "SMT parts not on reels on one continuous strip of tape, not cut into strips"
+packaging_cite = "\"SMT parts which are not supplied on reels should be on one continuous strip of tape\", P20"
+
+[[consignment.attrition]]
+patterns = ["^[A-Za-z]+_(0201|0402)_", "MiniMELF"]
+minimum = 100
+extra = 50
+cite = "0201, 0402, miniMelf and miniature packages: \"a minimum of 100 pieces\", 50 over the required quantity, P20"
+
+[[consignment.attrition]]
+patterns = ["^[A-Za-z]+_(0603|0805|1206|2225)_", "^SOT-", "^SOD-", "MELF"]
+minimum = 50
+extra = 30
+cite = "0603, 0805, 1206, 2225, SOT, SOD, MELF: \"a minimum of 50 pieces\", 30 over the required quantity, P20"
+
+[[consignment.attrition]]
+patterns = [".*"]
+extra = 5
+cite = "IC, BGA, QFP, connectors and other parts: \"1-5 pieces based on the total quantity of assemblies\", P20; 5, the upper figure (UNVERIFIED: which figure applies to a given order is the house's call)"
