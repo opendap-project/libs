@@ -5,6 +5,10 @@
 # Each entry: key (maker library), name (the STEP file name; a consumer's footprint references
 # ${OPENDAP_KICAD_3DMODELS}/<key>.3dshapes/<name>.step), cite (document, revision, page; maxima
 # used), boxes (size [x, y, z] and at [x, y, z0], mm, footprint frame, +y down, z from the board).
+# An envelope for a KiCad stock footprint whose KiCad 10 library ships no model names it in stock
+# ("<Lib>:<Footprint>"): a board writes the envelope in place of the stock model (tools
+# electronics/library/stockmodels.py). Where one stock land carries parts of several heights, each of
+# its envelopes lists the parts it fits in mpns (a code, or a series prefix ending in *), from its cite.
 # Frames: x and y as the footprint named in `land` lays out its pads.
 
 version = 1
@@ -43,6 +47,8 @@ name = "L_Coilcraft_XxL4020_H1.2"
 land = "KiCad Inductor_SMD:L_Coilcraft_XxL4020, pads along x"
 cite = "Coilcraft XGL4012 (Document 1718, revised 08/27/26) and XEL4012: 4.0 +- 0.3 mm square (XGL4020 Document 1529 drawing), 1.2 mm max"
 boxes = [{ size = [4.3, 4.3, 1.2], at = [0.0, 0.0, 0.0] }]
+stock = "Inductor_SMD:L_Coilcraft_XxL4020"
+mpns = ["XGL4012-*", "XEL4012-*"]
 
 [[envelope]]
 key = "coilcraft"
@@ -50,6 +56,8 @@ name = "L_Coilcraft_XxL4020_H1.5"
 land = "KiCad Inductor_SMD:L_Coilcraft_XxL4020, pads along x"
 cite = "Coilcraft XGL4015 (Document 1660): 4.0 +- 0.3 mm square (XGL4020 Document 1529 drawing), 1.5 mm max"
 boxes = [{ size = [4.3, 4.3, 1.5], at = [0.0, 0.0, 0.0] }]
+stock = "Inductor_SMD:L_Coilcraft_XxL4020"
+mpns = ["XGL4015-*"]
 
 [[envelope]]
 key = "coilcraft"
@@ -57,6 +65,8 @@ name = "L_Coilcraft_XxL4020_H2.1"
 land = "KiCad Inductor_SMD:L_Coilcraft_XxL4020, pads along x"
 cite = "Coilcraft XGL4020 and XAL4020 (Document 1529, revised 02/19/26): 4.0 +- 0.3 mm square, 2.1 mm max"
 boxes = [{ size = [4.3, 4.3, 2.1], at = [0.0, 0.0, 0.0] }]
+stock = "Inductor_SMD:L_Coilcraft_XxL4020"
+mpns = ["XGL4020-*", "XAL4020-*"]
 
 [[envelope]]
 key = "ck"
@@ -92,6 +102,7 @@ name = "Fuse_Littelfuse-NANO2-451_453"
 land = "KiCad Fuse:Fuse_Littelfuse-NANO2-451_453, terminals along x"
 cite = "Littelfuse 451/453 NANO2: 0.240 x 0.106 x 0.106 in (6.10 x 2.69 x 2.69 mm), catalog figure UNVERIFIED (the data sheet download was refused 2026-10-28)"
 boxes = [{ size = [6.10, 2.69, 2.69], at = [0.0, 0.0, 0.0] }]
+stock = "Fuse:Fuse_Littelfuse-NANO2-451_453"
 
 [[envelope]]
 key = "texas-instruments"
@@ -106,6 +117,7 @@ name = "SOT-523"
 land = "KiCad Package_TO_SOT_SMD:SOT-523, leads along x (pins 1-2 at x -0.645, pin 3 at +0.645)"
 cite = "Diodes DS31783 Rev. 8-2 (DMG1012T) SOT523 table: D 1.70, E1 0.85, E 1.75, A1 + A2 0.90 mm (maxima); lead height c 0.20"
 boxes = [{ size = [0.85, 1.70, 0.90], at = [0.0, 0.0, 0.0] }, { size = [1.75, 1.30, 0.20], at = [0.0, 0.0, 0.0] }]
+stock = "Package_TO_SOT_SMD:SOT-523"
 
 # Shield-can frames made to order (two-piece: frame and lid), sized by the board that orders them
 # (its shields.toml, 2026-10-28): outer land size, the 0.4 mm land as the wall, 1.5 mm with the 0.1 mm lid.
