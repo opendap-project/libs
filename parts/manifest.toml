@@ -1285,6 +1285,15 @@ url = "https://www.hirose.com/en/product/series/FH35C"
 redistributable = false
 
 [[file]]
+id = "hirose/fh35c-9s-0-3shw/datasheet"
+mpn = "FH35C-9S-0.3SHW"
+manufacturer = "Hirose"
+kind = "datasheet"
+url = "https://www.hirose.com/en/product/series/FH35C"
+# the FH35C series catalog, the same document as FH35C-51S-0.3SHW's: row FH35C-9S-0.3SHW(50), pp. 3 to 5
+redistributable = false
+
+[[file]]
 id = "ck/kmr221glfs/datasheet"
 mpn = "KMR221GLFS"
 manufacturer = "C&K"

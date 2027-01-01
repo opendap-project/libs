@@ -1,0 +1,206 @@
+# FH35C-9S-0.3SHW: Hirose FH35C dual-sided FPC connector, 9 contacts, 0.3 mm pitch (staggered 2 x 0.6 mm rows),
+# 0.9 mm high, back-flip actuator, horizontal SMT. Ordered as FH35C-9S-0.3SHW(50), HRS No. CL580-2910-5-50.
+# Source: FH35C cat. = Hirose FH35C Series catalog 2013.11 (Aug. 1, 2019 stamp), sha256 8e389661...f789, the copy the
+# FH35C-51S-0.3SHW record cites.
+#   p. 3 Connector Dimensions table, row FH35C-9S-0.3SHW(50): A 4.3, B 1.8, C 2.4, D 3.03, E 3.73;
+#   p. 4 Recommended Land Dimensions table, same row: B 1.8, C 2.4;
+#   p. 5 Recommended FPC Dimensions table, same row: B 1.8, C 2.4, F 3.
+#   The rows were read from the catalogue's text layer (2027-01-01).
+# Every other dimension (land sizes, row gap, fittings, stencil) is the series drawing's on p. 3 and p. 4, the same
+# for every n, transcribed and checked in FH35C-51S-0.3SHW.toml; only the spans change with n:
+#   R1 (rear, even contacts): (n-1)/2 = 4 lands, 0.3 x 0.65, 0.6 pitch, span B = 1.8, centre y -1.525.
+#   R2 (front, odd contacts): (n+1)/2 = 5 lands, 0.3 x 0.8, 0.6 pitch, span C = 2.4, centre y 1.35.
+#   Fittings: 0.4 x 0.95, inner edge 0.5 outboard of the last R2 land centre: x = +/-(1.2 + 0.5 + 0.2) = +/-1.9,
+#   centre y 1.075.
+#   Body: A = 4.3 wide, depth (3) reference, height 0.9; origin and orientation as the 51-contact record.
+# Numbering: as FH35C-51S-0.3SHW (odd contacts on the 5-land row, pin 1 at its +x end under the p. 3 polarity mark);
+#   contact 1's position is not dimensioned in the catalog (UNVERIFIED), the same open point as the 51-contact part.
+
+[part]
+mpn = "FH35C-9S-0.3SHW"
+manufacturer = "Hirose"
+library = "hirose"
+symbol = "FH35C-9S-0.3SHW"
+reference = "J"
+description = "FH35C dual-sided FPC connector, 9 contacts, 0.3 mm pitch staggered (2 rows at 0.6 mm), 0.9 mm high, back-flip actuator, horizontal SMT"
+keywords = "connector FPC FFC FH35C 0.3mm 9 back-flip dual-sided Hirose"
+datasheet = "https://www.hirose.com/en/product/series/FH35C"
+datasheet_rev = "FH35C catalog 2013.11 (Aug. 1, 2019 copyright stamp)"
+lifecycle = { status = "Not read", source = "Hirose product page, https://www.hirose.com/en/product/search?q=FH35C-9S-0.3SHW", read = "2027-01-01", note = "site refused automated access (403)" }
+orderable = ["FH35C-9S-0.3SHW(50)"]
+second_sources = []
+sheet_pins = "none: the sheet lists no per-contact table; contact numbering from the drawing (UNVERIFIED), checked by pad_count"
+notes = [
+  "Orderable code is FH35C-9S-0.3SHW(50) (HRS No. CL580-2910-5-50, catalog p. 3 table). mpn kept without the packaging suffix; a design's BOM names the ordered code.",
+  "Contact 1 position UNVERIFIED (not in the catalog; the sheet says the same). Chosen: odd contacts on the 5-land row (n+1)/2, even on the 4-land row, pin 1 at the +x end below the p. 3 polarity mark. Confirm against Hirose's drawing for approval before release.",
+  "Sheet has no pin table with names: symbol pins named Pin_1 ... Pin_9 (passive).",
+  "Body y extent (3.0) and the 0.35 rear offset are reference dimensions ((3), (0.35)); the body centroid origin depends on them.",
+  "Metal-fitting lands are unnumbered (no net); the sheet does not list them as pins.",
+  "Stencil from p. 4 (t = 0.1 mm): 0.23 x 0.55 (4-land row), 0.23 x 0.65 (5-land row), fittings 0.3 x 0.7; not encoded, generator default 1:1 applies. Encode if the generator gains per-row paste apertures.",
+]
+
+[[pins]]
+number = "1"
+name = "Pin_1"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "2"
+name = "Pin_2"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "3"
+name = "Pin_3"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "4"
+name = "Pin_4"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "5"
+name = "Pin_5"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "6"
+name = "Pin_6"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "7"
+name = "Pin_7"
+type = "passive"
+side = "left"
+gap = false
+
+[[pins]]
+number = "8"
+name = "Pin_8"
+type = "passive"
+side = "right"
+gap = false
+
+[[pins]]
+number = "9"
+name = "Pin_9"
+type = "passive"
+side = "left"
+gap = false
+
+[footprint]
+name = "Hirose_FH35C-9S-0.3SHW_1x09-1MP_P0.3mm_Horizontal"
+description = "Hirose FH35C-9S-0.3SHW FPC connector, 9 contacts, 0.3 mm pitch staggered rows (0.6 mm per row), back-flip, dual-sided (FH35C catalog p. 4)"
+tags = "connector Hirose FH35C FPC 0.3mm 9 staggered horizontal"
+attr = "smd"
+courtyard_class = "connector"
+land_pattern = "manufacturer"
+land_pattern_cite = "FH35C catalog 2013.11 p. 4, Recommended Land Dimensions (n = 9: B 1.8, C 2.4)"
+body = { x = 4.3, y = 3.0, z = 0.9, standoff = 0.0, cite = "FH35C cat. p. 3: A = 4.3 (n = 9), depth (3) reference, height 0.9 +/- 0.1; p. 4 outline 0.35 inside the 4-land row edge" }
+body_offset = [0.0, 0.0]
+
+[[footprint.rows]]
+first = 1
+count = 5
+step = 2
+start = [1.2, 1.35]
+pitch = [-0.6, 0.0]
+size = [0.3, 0.8]
+shape = "rect"
+type = "smd"
+cite = "FH35C cat. p. 4: (n+1)/2 lands 0.3 +/- 0.02 x 0.8 +/- 0.03, pitch 0.6, span C = 2.4 (n = 9)"
+
+[[footprint.rows]]
+first = 2
+count = 4
+step = 2
+start = [0.9, -1.525]
+pitch = [-0.6, 0.0]
+size = [0.3, 0.65]
+shape = "rect"
+type = "smd"
+cite = "FH35C cat. p. 4: (n-1)/2 lands 0.3 +/- 0.02 x 0.65 +/- 0.03, pitch 0.6, span B = 1.8 (n = 9), 2.15 +/- 0.03 row gap"
+
+[[footprint.pads]]
+number = ""
+at = [-1.9, 1.075]
+size = [0.4, 0.95]
+shape = "rect"
+type = "smd"
+paste = true
+cite = "FH35C cat. p. 4: fitting 0.4 +/- 0.03 x 0.95 +/- 0.03, 0.5 +/- 0.03 from C end, 0.2 +/- 0.03 above the long-land bottom edge"
+
+[[footprint.pads]]
+number = ""
+at = [1.9, 1.075]
+size = [0.4, 0.95]
+shape = "rect"
+type = "smd"
+paste = true
+cite = "FH35C cat. p. 4: fitting 0.4 +/- 0.03 x 0.95 +/- 0.03, 0.5 +/- 0.03 from C end, 0.2 +/- 0.03 above the long-land bottom edge"
+
+[[checks]]
+kind = "pitch"
+a = "1"
+b = "3"
+value = 0.6
+cite = "FH35C cat. p. 4: 0.6 pitch within a row"
+
+[[checks]]
+kind = "dx"
+a = "1"
+b = "2"
+value = -0.3
+cite = "FH35C cat. p. 4: rows staggered by half the row pitch (B centred in C; (C - B)/2 = 0.3); contact pitch 0.3"
+
+[[checks]]
+kind = "dx"
+a = "9"
+b = "1"
+value = 2.4
+cite = "FH35C cat. p. 4 table: C = 2.4 for FH35C-9S-0.3SHW(50)"
+
+[[checks]]
+kind = "dx"
+a = "8"
+b = "2"
+value = 1.8
+cite = "FH35C cat. p. 4 table: B = 1.8 for FH35C-9S-0.3SHW(50)"
+
+[[checks]]
+kind = "dy"
+a = "2"
+b = "1"
+value = 2.875
+cite = "FH35C cat. p. 4: row centres 0.65/2 + 2.15 + 0.8/2 = 2.875 (overall (3.6))"
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [0.3, 0.8]
+cite = "FH35C cat. p. 4: 0.3 +/- 0.02 x 0.8 +/- 0.03"
+
+[[checks]]
+kind = "pad_size"
+a = "2"
+value = [0.3, 0.65]
+cite = "FH35C cat. p. 4: 0.3 +/- 0.02 x 0.65 +/- 0.03"
+
+[[checks]]
+kind = "pad_count"
+value = 9
+cite = "FH35C cat. p. 3 table: 9 contacts (fittings unnumbered)"

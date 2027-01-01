@@ -1,9 +1,9 @@
 # Flex tail mating the Hirose FH35C-9S-0.3SHW(50): 9 fingers in two staggered rows, 0.3 mm contact pitch.
 # Source: FH35C cat. = Hirose FH35C Series catalog, edition 2013.11 (Aug. 1, 2019 stamp; the copy cached for
 #   FH35C-51S-0.3SHW, libs parts manifest), p. 5 "Recommended FPC Dimensions" (figure and table; n = 9: B 1.8,
-#   C 2.4, F 3.0, as the figure's rules give them: C = 0.6 (n-1)/2, B = C - 0.6, F = C + 0.6, which give the n = 51 row's 15, 14.4 and 15.6), p. 2 (FPC thickness 0.2 +/- 0.03
-#   at the mating area), p. 6 (no back copper in the mating area).
-#   The figure was read for the n = 51 tail from 130 and 400 dpi renders; the n = 9 row is UNVERIFIED here.
+#   C 2.4, F 3, read from the table's row FH35C-9S-0.3SHW(50) in the catalogue's text layer, 2027-01-01), p. 2
+#   (FPC thickness 0.2 +/- 0.03 at the mating area), p. 6 (no back copper in the mating area).
+#   The figure was read for the n = 51 tail from 130 and 400 dpi renders; the same figure serves every n.
 # Geometry, tip at y = 0, the tail running toward +y:
 #   Outline width F = 3.0 +/- 0.05; tip corners MAX R0.2 (0.15 drawn, inside the maximum).
 #   Front row (the (n+1)/2 = 5 fingers nearest the tip): centres 0.3 +/- 0.07 from each side (span C = 2.4),
