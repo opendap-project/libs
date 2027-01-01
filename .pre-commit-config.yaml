@@ -67,6 +67,14 @@ repos:
         language: system
         files: ^kicad/(templates/(generate\.py|test_generate\.py|feature-block/)|examples/load-switch/|drawing-sheets/)
         pass_filenames: false
+      # The generator data's own checks (tools library tests, test_symbols: the pin tables, the series records, and
+      # no product content in a part's data such as a board's ADRs or BOM lines), about 2 s.
+      - id: library-data-tests
+        name: Library data tests (odw library test test_symbols)
+        entry: nice -n 10 odw library test --data kicad/generator --out kicad test_symbols
+        language: system
+        files: ^kicad/generator/
+        pass_filenames: false
       - id: requirements-current-kicad
         name: kicad requirements README rendered (odw req render --check)
         entry: odw req render kicad/docs/requirements/requirements.toml --check
