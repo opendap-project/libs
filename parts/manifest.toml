@@ -1841,6 +1841,18 @@ sha256 = "18d4780afd61015ea4d7b56a174b1f51405d51a51fd87ca1d1eef86f177af2da"
 redistributable = false
 
 [[file]]
+id = "wurth-elektronik/9774010633r/datasheet"
+mpn = "9774010633R"
+manufacturer = "Wurth Elektronik"
+kind = "datasheet"
+url = "https://www.we-online.com/components/products/datasheet/9774010633RX.pdf"
+revision = "001.000"
+date = "2025-12-30"
+sha256 = "0a85e554ca86ea0c93d331e230d98ae50749399be4183e8cf1d2a5350670e522"
+# WA-SMSI M1.6, L 1 mm: dimensions, land pattern, stencil, properties (sheet 1/5), reflow (sheet 3/5)
+redistributable = false
+
+[[file]]
 id = "coilcraft/xfl4015-471mec/datasheet"
 mpn = "XFL4015-471MEC"
 manufacturer = "Coilcraft"

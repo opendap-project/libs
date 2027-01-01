@@ -1,0 +1,31 @@
+{
+  "boxes": [
+    {
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        3.3,
+        3.3,
+        1.0
+      ]
+    },
+    {
+      "at": [
+        0.0,
+        0.0,
+        -0.7
+      ],
+      "size": [
+        1.9,
+        1.9,
+        0.7
+      ]
+    }
+  ],
+  "library": "wurth-elektronik",
+  "name": "Wurth_9774010633R_SMT-Spacer_M1.6_D3.3mm_L1.0mm",
+  "source": "envelope from 9774010633RX sheet 1/5: phi 3.3; Length L 1 mm +/-0.1"
+}

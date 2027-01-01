@@ -1,0 +1,89 @@
+# Wurth Elektronik 9774010633R: WA-SMSI SMT steel spacer, M1.6 internal thread, length 1 mm, tape and reel.
+# Primary source: datasheet 9774010633RX, revision 001.000, 2025-12-30 (sheet 1/5: dimensions, recommended land
+# pattern, stencil suggestion, properties; sheet 3/5: reflow profile), from
+# https://www.we-online.com/components/products/datasheet/9774010633RX.pdf (sha256 0a85e554...e522). Rendered and read.
+
+[part]
+mpn = "9774010633R"
+manufacturer = "Wurth Elektronik"
+library = "wurth-elektronik"
+symbol = "9774010633R"
+reference = "H"
+description = "SMT steel spacer, internal thread M1.6, length 1.0 mm, phi 3.3 mm, phi 1.9 x 0.7 mm spigot, tin, reflow, tape and reel"
+keywords = "SMT spacer standoff nut M1.6 internal thread reflow Wurth WA-SMSI"
+datasheet = "https://www.we-online.com/components/products/datasheet/9774010633RX.pdf"
+datasheet_rev = "9774010633RX revision 001.000, 2025-12-30"
+lifecycle = { status = "Active", source = "Wurth product page, https://www.we-online.com/en/components/products/SMSI_SMT_STEEL_SPACER_M1_6_INTERNAL_THREAD", read = "2027-01-01", note = "the page states: Production is active. Expected lifetime: >10 years." }
+second_sources = []
+sheet_pins = "none: a mechanical part, its one solder land"
+notes = [
+  "Land pattern = manufacturer 'Recommended Land Pattern': a solder pad ring phi 2.1 inside, phi 4.0 outside, around a non-plated through hole phi 2.1.",
+  "Paste = the datasheet's 'Stencil Suggestion': four ring sectors, phi 2.2 to phi 3.8, 0.4 mm parallel gaps on the two centre lines.",
+  "Body: phi 3.3 x L 1.0 +/-0.1 above the board; a phi 1.9 spigot 0.7 long enters the hole (dimensions and section A-A). The spigot is longer than a board thinner than 0.7 mm: it stands past the far face.",
+  "Thread M1.6 through the body and the spigot (section A-A). The usable thread length is not stated for the codes of 3 mm and shorter: about 1.7 mm (body and spigot) is UNVERIFIED.",
+  "Reflow: sheet 3/5, classification profile (TL 217 C, 60 to 150 s above TL, Tp <= Tc); MSL 1; solder cream 120 um minimum; tightening torque 0.1 N m maximum (sheet 1/5).",
+  "The symbol's one pin is the solder land; tie it to the net the design grounds the spacer to, or leave it unconnected.",
+]
+
+[[pins]]
+number = "1"
+name = "MOUNT"
+type = "passive"
+side = "left"
+
+[footprint]
+name = "Wurth_9774010633R_SMT-Spacer_M1.6_D3.3mm_L1.0mm"
+description = "Wurth Elektronik WA-SMSI 9774010633R SMT steel spacer M1.6, L 1.0 mm: solder ring phi 2.1 / 4.0 around a phi 2.1 NPTH (datasheet 9774010633RX rev 001.000)"
+tags = "Wurth WA-SMSI SMT spacer standoff nut M1.6"
+attr = "smd"
+courtyard_class = "default"
+land_pattern = "manufacturer"
+land_pattern_cite = "9774010633RX rev 001.000 sheet 1/5, Recommended Land Pattern"
+body = { x = 3.3, y = 3.3, z = 1.0, standoff = 0.0, cite = "9774010633RX sheet 1/5: phi 3.3; Length L 1 mm +/-0.1" }
+body_offset = [0.0, 0.0]
+
+[[footprint.pads]]
+number = ""
+at = [0.0, 0.0]
+size = [2.1, 2.1]
+drill = 2.1
+shape = "circle"
+type = "np_thru_hole"
+cite = "9774010633RX sheet 1/5, Recommended Land Pattern: non plated through hole phi 2.1"
+
+[[footprint.rings]]
+number = "1"
+center = [0.0, 0.0]
+inner = 1.05
+outer = 2.0
+cite = "9774010633RX sheet 1/5, Recommended Land Pattern: solder pad phi 2.1 (inside) to phi 4.0 (outside)"
+
+[[footprint.paste_sectors]]
+center = [0.0, 0.0]
+inner = 1.1
+outer = 1.9
+count = 4
+gap = 0.4
+first_gap = 0.0
+cite = "9774010633RX sheet 1/5, Stencil Suggestion: phi 2.2 and phi 3.8, four sectors, 0.4 gaps on the horizontal and vertical centre lines"
+
+[[footprint.model]]
+size = [3.3, 3.3, 1.0]
+at = [0.0, 0.0, 0.0]
+cite = "9774010633RX sheet 1/5: phi 3.3 body, Length L 1 mm (an envelope box)"
+
+[[footprint.model]]
+size = [1.9, 1.9, 0.7]
+at = [0.0, 0.0, -0.7]
+cite = "9774010633RX sheet 1/5: phi 1.9 spigot, 0.7 below the body, in the hole"
+
+[[checks]]
+kind = "ring"
+a = "1"
+value = [1.05, 2.0]
+cite = "9774010633RX sheet 1/5, phi 2.1 and phi 4.0"
+
+[[checks]]
+kind = "pad_count"
+value = 1
+cite = "9774010633RX sheet 1/5, Recommended Land Pattern (one solder pad)"
