@@ -58,6 +58,7 @@ tags = "SOT-23-5 DBV0005A DBV Texas"
 attr = "smd"
 courtyard_class = "default"
 land_pattern = "manufacturer"
+datasheet = "https://www.ti.com/lit/ds/symlink/tps7a20.pdf"   # the land's drawing (4214839) as cited below; shared by every DBV0005A part
 land_pattern_cite = "SBVS338H p. 57, DBV0005A example board layout (4214839/K 08/2024); stencil p. 58"
 body = { x = 1.6, y = 2.9, z = 1.45, standoff = 0.0, cite = "SBVS338H p. 56, DBV0005A outline: body 1.45-1.75 x 2.75-3.05, 1.45 max height" }
 body_offset = [0.0, 0.0]
