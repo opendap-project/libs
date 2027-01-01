@@ -29,6 +29,7 @@ keywords = "connector FPC FFC FH12 0.5mm 20 bottom contact flip-lock Hirose"
 datasheet = "https://www.hirose.com/en/product/series/FH12"
 datasheet_rev = "FH12 catalog, Jan. 1, 2021 stamp (pp. 4, 10)"
 lifecycle = { status = "Not read", source = "Hirose product page, https://www.hirose.com/en/product/search?q=FH12-20S-0.5SH", read = "2026-12-31", note = "site refused automated access (403)" }
+orderable = ["FH12-20S-0.5SH(55)"]
 second_sources = []
 sheet_pins = "none: the catalog lists no per-contact table; contacts numbered 1-20 from the polarizing-mark end (UNVERIFIED), checked by pad_count"
 notes = [
