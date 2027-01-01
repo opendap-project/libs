@@ -57,6 +57,17 @@
 			)
 		)
 	)
+	(property "Craft_Exempt" "CRAFT-13: staggered fingers; contact 1 is in the row at the tip, behind the next row's lands from all of the board outside the tail, so the triangle past the tail's end marks contact 1's side"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(attr smd board_only exclude_from_pos_files exclude_from_bom)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
@@ -165,6 +176,19 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
+	)
+	(fp_poly
+		(pts
+			(xy 6.925 3.8)
+			(xy 7.225 4.3)
+			(xy 6.625 4.3)
+		)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
 	)
 	(zone
 		(net 0)
