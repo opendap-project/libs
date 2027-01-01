@@ -2972,3 +2972,14 @@ date = "2026-05-04"
 sha256 = "fcddbe33b4ca428975e92477d5a108257295f3a908f56a2fdf95f7c4bf1f7153"
 # XEL4012 and XEL4014 series; Recommended Land Pattern p. 2: pads 0.98 x 3.4, 2.37 mm apart
 redistributable = false
+
+[[file]]
+id = "texas-instruments/tlv7041dbvr/datasheet"
+mpn = "TLV7041DBVR"
+manufacturer = "Texas Instruments"
+kind = "datasheet"
+url = "https://www.ti.com/lit/ds/symlink/tlv7041.pdf"
+revision = "SLVSE13J"
+date = "2024-11"
+sha256 = "07d13b021bc79045f1ca5798bd7f96186b5d0944973f1fc51041d1f30bd8a8e8"
+redistributable = false

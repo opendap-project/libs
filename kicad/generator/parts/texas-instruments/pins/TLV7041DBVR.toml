@@ -1,0 +1,12 @@
+# TLV7041DBVR: the datasheet's pinning, transcribed as printed (a second reading for odw library test,
+# test_pins_match_datasheet; the symbol's pins come from ../TLV7041DBVR.toml).
+
+datasheet_rev = "SLVSE13J"
+cite = "Table 4-1, TLV7031/TLV7041 SOT-23 column, and Figure 4-1 (p. 3)"
+
+[pins]
+"1" = "OUT"
+"2" = "V-"
+"3" = "IN+"
+"4" = "IN-"
+"5" = "V+"
