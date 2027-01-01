@@ -368,6 +368,7 @@ Rules checked partly by a tool and partly by review are listed under the tool.
 - **CRAFT-70:** the production mask, silk and finish: the maintainers' decision.
 - **CRAFT-23:** whether to seek OSHWA certification.
 - **The OpenDAP mark as a footprint:** kicad/ has no `OpenDAP_Mark` footprint yet; it is to be generated from the brand's flat SVGs ([OpenDAP brand](https://github.com/opendap-project/workspace/blob/main/assets/brand/README.md)), with the print minimum sizes, which the brand marks **UNVERIFIED** until a first print run.
+- **Pin 1 on an FPC tail** (CRAFT-13): no mark on the board can be next to contact 1 by the rule when the tail's fingers are staggered (the next row's lands stand between contact 1 and all of the board outside the tail, whose fabrication outline spans the flex's width) or when contact 1 stands nearer the tail's side than the silk's edge clearance (CRAFT-08) allows. Proposed: for such tails, pin 1 is marked by side, beyond the tail's end, on contact 1's side. Until the rule says so, tools' `odw library fpctail` draws that mark and gives the footprint a `Craft_Exempt` field for CRAFT-13 with the reason.
 - **Underfill** under the BGAs: a reliability decision after drop testing.
 - **Pick-and-place convention per fab** (CRAFT-15): the prototype fab's convention is not published on its capability pages (**UNVERIFIED**).
 - **Title-block typeface** (CRAFT-102): **decided (maintainers, 2026-10-24):** KiCad's stroke font now; IBM Plex Sans at Q4, once KiCad documents that fonts embedded in a schematic serve its drawing sheet.
