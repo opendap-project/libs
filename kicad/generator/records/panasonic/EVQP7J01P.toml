@@ -1,0 +1,14 @@
+# Panasonic EVQP7J01P: lifecycle and second sources (PLIB-003); placed with a generic symbol on the SW_Panasonic_EVQ-P7
+# land. Lifecycle as the manufacturer states it on its own page.
+
+[part]
+mpn = "EVQP7J01P"
+manufacturer = "Panasonic"
+datasheet = "https://industry.panasonic.com/ac/cdn/e/control/switch/light-touch/catalog/sw_lt_eng_3529s_side.pdf"
+datasheet_rev = "ANCTB21E 202507"
+lifecycle = { status = "Not stated", source = "Panasonic product pages (na.industrial.panasonic.com series 79247, industry.panasonic.com number page: no status field); listed in the maker's catalogue ANCTB21E dated 2025-07", read = "2027-01-01" }
+second_sources = []
+notes = [
+  "Side-operational, snap action, SPST; operating force 1.6 N, push travel 0.2 mm, push strength 30 N for 1 minute; life 100,000 cycles min.; rating 10 uA 2 V DC to 50 mA 12 V DC; -20 to +70 C (ANCTB21E 202507 pp. 1-2). Tolerances of the force and the travel are not stated.",
+  "No second source on the same land is known; Omron B3U-3000P (side-actuated, data sheet A162-E1-03) is an alternate on its own 4.2 x 2.6 mm land.",
+]

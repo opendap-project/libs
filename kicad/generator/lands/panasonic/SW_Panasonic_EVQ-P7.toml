@@ -1,0 +1,47 @@
+# SW_Panasonic_EVQ-P7: Panasonic EVQ-P7 side-operational SMD tactile switch land (EVQP7A / EVQP7J: straight
+# terminals, without boss)
+# Sources: Panasonic "Tactile Switches 3.5 mm x 2.9 mm Side-operational SMD", ANCTB21E 202507, p. 2 (EVQP7A/EVQP7J
+# external dimensions, circuit diagram, PWB land pattern for reference)
+
+[land]
+datasheet = "https://industry.panasonic.com/ac/cdn/e/control/switch/light-touch/catalog/sw_lt_eng_3529s_side.pdf"
+polarised = false
+notes = [
+  "Four pads 1.4 x 1.05 mm: outer edges 5.0 +- 0.1 and inner edges 2.2 +- 0.1 apart along x, 2.5 +- 0.1 overall and 0.4 +- 0.1 between the rows along y (p. 2, 'PWB land pattern for reference'), centred on the body.",
+  "Body 3.5 x 2.9 x 1.35 mm, 4.7 mm over the terminals; the knob, 1.7 mm wide, stands 0.65 mm out of the body's +y face (3.55 - 2.9), the side the switch is pushed from (p. 2; general tolerance +- 0.2).",
+  "The circuit diagram (same page) joins terminals 1 and 1' and terminals 2 and 2', switching between the pairs: 1 and 1' are pad 1 (-y row), 2 and 2' pad 2 (+y row), the two pins of KiCad's SW_Push. No polarity: no pin-1 mark.",
+  "No silk outline (silk_outline = false): the switch is mounted with its knob face on the board edge, the knob past it.",
+]
+
+[footprint]
+name = "SW_Panasonic_EVQ-P7"
+description = "Panasonic EVQ-P7 side-operational SMD tactile switch, 3.5 x 2.9 x 1.35 mm, knob toward +y; land per ANCTB21E 202507 p. 2"
+tags = "switch tactile push side Panasonic EVQ-P7 EVQP7A EVQP7J"
+attr = "smd"
+courtyard_class = "default"
+land_pattern = "manufacturer"
+land_pattern_cite = "Panasonic ANCTB21E 202507 p. 2, PWB land pattern for reference"
+body = { x = 3.5, y = 2.9, z = 1.35, standoff = 0.0, cite = "Panasonic ANCTB21E 202507 p. 2: 3.5 x 2.9 mm, height 1.35 mm" }
+envelope = "SW_Panasonic_EVQ-P7"
+silk_outline = false   # the knob face stands on the board edge: no outline to clip there
+pads = [
+  { number = "1", at = [-1.8, -0.725], size = [1.4, 1.05], shape = "rect", type = "smd" },
+  { number = "1", at = [1.8, -0.725], size = [1.4, 1.05], shape = "rect", type = "smd" },
+  { number = "2", at = [-1.8, 0.725], size = [1.4, 1.05], shape = "rect", type = "smd" },
+  { number = "2", at = [1.8, 0.725], size = [1.4, 1.05], shape = "rect", type = "smd" },
+]
+
+[[checks]]
+kind = "pad_count"
+value = 4
+
+[[checks]]
+kind = "dy"
+a = "1"
+b = "2"
+value = 1.45
+
+[[checks]]
+kind = "pad_size"
+a = "1"
+value = [1.4, 1.05]

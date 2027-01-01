@@ -1294,6 +1294,17 @@ sha256 = "2720f475dd31d921fcb70d1d32dd02bd52de8c88554f63b59809a1b744fb7a26"
 redistributable = false
 
 [[file]]
+id = "panasonic/evqp7j01p/datasheet"
+mpn = "EVQP7J01P"
+manufacturer = "Panasonic"
+kind = "datasheet"
+url = "https://industry.panasonic.com/ac/cdn/e/control/switch/light-touch/catalog/sw_lt_eng_3529s_side.pdf"
+revision = "ANCTB21E 202507"
+date = "2025-07-01"
+sha256 = "47036e54a689d303c75644598b8a66e90fe8067d9e8f1c03f9b02e9f2f6abca5"
+redistributable = false
+
+[[file]]
 id = "ck/pts815sjm250smtrlfs/datasheet"
 mpn = "PTS815SJM250SMTRLFS"
 manufacturer = "C&K"

@@ -76,6 +76,13 @@ cite = "C&K PTS 815 data sheet (8 Apr 21) p. B-44: body 4.2 x 3.2 mm, 4.6 mm ove
 boxes = [{ size = [4.2, 3.2, 2.7], at = [0.0, 0.0, 0.0] }, { size = [4.6, 2.85, 0.3], at = [0.0, 0.0, 0.0] }]
 
 [[envelope]]
+key = "panasonic"
+name = "SW_Panasonic_EVQ-P7"
+land = "four pads at (+-1.8, +-0.725), the knob toward +y"
+cite = "Panasonic ANCTB21E 202507 p. 2: body 3.5 x 2.9 x 1.35 mm, 4.7 mm over the terminals, the knob 1.7 mm wide standing 0.65 mm out of the +y face (its height not dimensioned: the body's taken, UNVERIFIED)"
+boxes = [{ size = [3.5, 2.9, 1.35], at = [0.0, 0.0, 0.0] }, { size = [4.7, 2.5, 0.3], at = [0.0, 0.0, 0.0] }, { size = [1.7, 0.65, 1.35], at = [0.0, 1.775, 0.0] }]
+
+[[envelope]]
 key = "vishay"
 name = "R_Vishay_WSL1206"
 land = "Vishay WSL1206 lands (doc 30100 pad table), terminals along x"
