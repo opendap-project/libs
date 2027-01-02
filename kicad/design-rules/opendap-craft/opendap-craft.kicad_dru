@@ -4,7 +4,7 @@
 # Standard: docs/specs/pcb-craft-standard.md (CRAFT-xx IDs). Every rule name
 # carries its CRAFT ID and its quality level (RFC 0010): Q0-Q1 rules are
 # errors, Q2-Q4 rules are warnings. The rest of the standard is checked by
-# `odw craft check` (toolkit-hardware) or by review.
+# `odw craft check` (Developer Toolkit, tools electronics/) or by review.
 #
 # Composition: these rules sit after a fab rule set and before the product
 # rules in a board's <project>.dru.toml (odw dru compose). They only use
