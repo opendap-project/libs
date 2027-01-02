@@ -5,6 +5,7 @@
 | PLIB-001 | Every part in an OpenDAP BOM shall have its external files (datasheet, models) listed in the manifest, and, where the libraries draw it, generator data citing the datasheet page for every value (ADR 0002). | must | Confirmed |
 | PLIB-002 | Manufacturer files shall not be committed unless their licence allows redistribution; they are fetched into the local cache and verified by sha256. | must | Confirmed |
 | PLIB-003 | Every part in an OpenDAP BOM shall record its lifecycle status as its manufacturer states it (active, NRND, last time buy, obsolete), with the source and the date it was read, and shall name its second sources (form-, fit- and function-compatible parts on the same land) where they exist, as fields of its generator data (ADR 0002). Stock, prices, distributors and quotes are not recorded in the parts library. | must | Confirmed |
+| PLIB-004 | Every rule and check the parts library applies shall carry the lowest quality level at which it is mandatory, written `[Qn]` next to its ID; an item without one is Q1 ([RFC 0010](https://github.com/opendap-project/rfcs/blob/main/text/0010-quality-levels.md) §2). | must | Confirmed (open: not yet met) |
 
 ## Context
 
